@@ -1,30 +1,61 @@
 {% extends "base.html" %}
+{% block title %}{{ site_name }} · 每日洞察 | 每日副业与选品风口扫描{% endblock %}
+{% block desc %}{{ description or tagline }}{% endblock %}
 {% block content %}
-<header class="hero">
-  <h1>{{ tagline }}</h1>
-  <p class="muted">Weekly scan of GitHub's fastest-growing open-source projects,
-     analyzed for what a solo builder can learn — and build next.
-     Every pick is data-backed (real star snapshots, no hype),
-     and every "build adjacent" call gets a public 30-day review.</p>
+<section class="hero">
+  <p class="kicker">Daily Opportunity Radar</p>
+  <h1>每天早上 9 点，扫一遍昨天的风口</h1>
+  <p class="lede">{{ site_name }}每日扫描最近 24–72 小时新出现的副业、选品、自媒体、AI 工具与独立开发机会，覆盖五条线。每条标注<strong>触发日期</strong>与原始来源，未验证数字注明存疑；每条机会 30 天后公开复盘——拼账本，不拼文章。</p>
   <div class="stats">
-    <span><strong>{{ stats.issues }}</strong> issues</span>
-    <span><strong>{{ stats.repos }}</strong> repos tracked</span>
-    <span><strong>{{ stats.insights }}</strong> analyses</span>
-    <span><strong>{{ stats.build_adjacent }}</strong> build-adjacent calls</span>
+    <div class="stat s1"><i></i><b>{{ stats.issues }} 期</b><span>已连发</span></div>
+    <div class="stat s2"><i></i><b>{{ stats.opportunities }} 条</b><span>累计机会</span></div>
+    <div class="stat s3"><i></i><b>30 天</b><span>逐条公开复盘</span></div>
+    <div class="stat s4"><i></i><b>{{ stats.categories }} 条线</b><span>选品 / 自媒体 / AI / 副业 / 开发者</span></div>
   </div>
-  {% if subscribe_embed %}
-  <div class="subscribe">{{ subscribe_embed | safe }}</div>
-  {% else %}
-  <p class="subscribe"><a class="btn" href="{{ base_path }}/rss.xml">Subscribe via RSS</a></p>
-  {% endif %}
-</header>
+</section>
 
-{% if latest_week %}
-<h2>Latest issue · {{ latest_week }} <a href="{{ base_path }}/issues/{{ latest_week }}/" class="muted">permalink →</a></h2>
-{% include "cards.html" %}
+{% if latest %}
+<div class="issue-head">
+  <h2>最新一期</h2>
+  <span class="meta">{{ site_name }} · 第 {{ latest.issue_no }} 期 {{ latest.issue_date }}{% if latest.window_start %}（窗口 {{ latest.window_start }} ~ {{ latest.window_end }}）{% endif %} · {{ latest.cards|length }} 条机会 · <a href="{{ base_path }}/issues/{{ latest.issue_date }}/">本期链接 →</a></span>
+</div>
+{% for g in latest_groups %}
+<section class="col col-{{ g.cat.key }}">
+  <h3 class="col-title">{{ g.cat.name }}<a href="{{ base_path }}/categories/{{ g.cat.key }}/">全部 →</a></h3>
+  <div class="grid">{% set cards = g.cards %}{% include "cards.html" %}</div>
+</section>
+{% endfor %}
 {% else %}
-<p class="muted">No issues yet — the radar publishes weekly once enough data accumulates.</p>
+<p class="empty-note">还没有发布任何一期。采集与分析完成后会自动生成，也可以在 GitHub Actions 手动触发工作流。</p>
 {% endif %}
 
-<p class="muted"><a href="{{ base_path }}/issues/">Browse all {{ stats.issues }} issues →</a></p>
+{% if topics %}
+<section class="col">
+  <h3 class="col-title">按专题看机会<a href="{{ base_path }}/topics/">全部专题 →</a></h3>
+  <div class="topics">
+  {% for t in topics %}<a class="chip" href="{{ base_path }}/topics/{{ t.slug }}/">{{ t.name }}<span>{{ t.cnt }} 条</span></a>{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="col faq">
+  <h2>常见问题</h2>
+  <h3>{{ site_name }}是什么？</h3>
+  <p>每天早上 9 点（北京时间）自动扫描最近 24–72 小时新出现的副业与选品机会，覆盖跨境电商/独立站选品、自媒体/内容创业、软件开发/AI 工具、副业/新消费、开发者/独立开发五条线。截至最新一期已连发 {{ stats.issues }} 期、累计 {{ stats.opportunities }} 条机会。</p>
+  <h3>信息从哪里来？</h3>
+  <p>多源采集：Product Hunt、Hacker News、GitHub 新晋项目、中文科技/电商媒体 RSS、Google News 新闻检索等；每条机会都附来源链接，收入、销量等自述数字未经核实的注明存疑。</p>
+  <h3>每条机会包含什么？</h3>
+  <p>为什么现在火、需求证据、供给层、目标人群、赚钱切入点、风险六层分析，并标注触发日期与星级。AI 辅助生成、仅作信息参考，不构成商业或投资建议。</p>
+  <h3>什么是 30 天公开复盘？</h3>
+  <p>每条机会发布 30 天后进入<a href="{{ base_path }}/reviews/">复盘账本</a>，逐条标记命中、降温或未命中，公开可查。方法与口径见<a href="{{ base_path }}/about/">方法与账本</a>。</p>
+</section>
+
+{% if subscribe_embed %}
+<section class="col"><h2>订阅更新</h2><div class="subscribe">{{ subscribe_embed | safe }}</div></section>
+{% else %}
+<div class="cta"><strong>不想每天手动刷新？</strong> 用 RSS 订阅，每天北京时间 9 点自动推送新一期。<br><a href="{{ base_path }}/rss.xml">RSS 订阅 →</a></div>
+{% endif %}
+{% if recent_issues %}
+<p class="more"><a href="{{ base_path }}/issues/">查看全部 {{ stats.issues }} 期 →</a></p>
+{% endif %}
 {% endblock %}

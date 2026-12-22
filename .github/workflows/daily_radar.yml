@@ -1,8 +1,8 @@
-name: weekly-radar
+name: daily-radar
 
 on:
   schedule:
-    - cron: '0 1 * * 6'    # 每周六 UTC 01:00（北京 09:00）
+    - cron: '0 1 * * *'    # 每天 UTC 01:00（北京 09:00）
   workflow_dispatch: {}    # 支持 Actions 页面 / API 手动触发
 
 permissions:
@@ -11,7 +11,7 @@ permissions:
   id-token: write          # deploy-pages OIDC
 
 concurrency:
-  group: weekly-radar      # 防止手动触发与定时任务并发写库
+  group: daily-radar
   cancel-in-progress: false
 
 jobs:
@@ -31,20 +31,16 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Radar pipeline (collect -> analyze -> sitegen)
+      - name: Daily radar (collect -> LLM analyze -> sitegen)
         env:
-          # 雷达专用库：随仓库提交，跨周保留快照（与本地 goi.db 互不影响）
           GOI_DB_PATH: data/radar.db
-          # Actions 内置 token：同仓库 1000 次/小时，足够分桶轮询
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # 在仓库 Settings -> Secrets and variables -> Actions 配置
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
           LLM_MODEL_MAIN: ${{ vars.LLM_MODEL_MAIN }}
           LLM_MODEL_CHEAP: ${{ vars.LLM_MODEL_CHEAP }}
         run: |
-          python main.py radar-collect
-          python main.py radar-analyze
+          python main.py daily-run
           python main.py sitegen --output dist
 
       - name: Commit site and radar DB
@@ -55,7 +51,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "no changes"
           else
-            git commit -m "weekly radar $(date -u +'%Y-%m-%d')"
+            git commit -m "daily radar $(date -u +'%Y-%m-%d')"
             git push
           fi
 

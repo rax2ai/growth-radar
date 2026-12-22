@@ -1,18 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Topics{% endblock %}
+{% block title %}专题 · {{ site_name }}{% endblock %}
+{% block canonical %}{{ base_url }}/topics/{% endblock %}
 {% block content %}
-<h1>Topics</h1>
-<p class="muted">Analyzed projects grouped by primary language.</p>
-{% for lang, rows in topics.items() %}
-<h2>{{ lang }} <span class="muted">({{ rows|length }})</span></h2>
-<ul>
-  {% for ins in rows %}
-  <li><a href="{{ base_path }}/repos/{{ ins.full_name }}/">{{ ins.full_name }}</a>
-      <span class="muted">★{{ ins.stars or '—' }} · {{ ins.week }} ·
-      {{ verdict_label.get(ins.verdict, ins.verdict) }}</span></li>
-  {% endfor %}
-</ul>
-{% else %}
-<p class="muted">No data yet.</p>
-{% endfor %}
+<div class="page-head">
+  <h1>专题</h1>
+  <p class="meta">按主题聚合机会 · 共 {{ topics|length }} 个专题</p>
+</div>
+<div class="topics">
+{% for t in topics %}<a class="chip" href="{{ base_path }}/topics/{{ t.slug }}/">{{ t.name }}<span>{{ t.cnt }} 条</span></a>{% endfor %}
+</div>
+{% if not topics %}<p class="empty-note">还没有专题标签。</p>{% endif %}
 {% endblock %}

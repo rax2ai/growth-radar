@@ -237,6 +237,78 @@ CREATE TABLE IF NOT EXISTS gh_radar_exclusions (
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 
+-- ============ 每日机会雷达（V0.5 公开内容站） ============
+-- daily_signals：多源原始线索（RSS / HN / Product Hunt / Google News / GitHub）
+-- daily_issues / daily_opportunities：每日一期、按 A-E 分类编号的公开机会卡片
+CREATE TABLE IF NOT EXISTS daily_signals (
+    id INTEGER PRIMARY KEY,
+    source TEXT NOT NULL,
+    category_hint TEXT,
+    external_id TEXT,
+    url TEXT,
+    title TEXT NOT NULL,
+    summary TEXT,
+    published_at TEXT,
+    fetched_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(source, external_id)
+);
+
+CREATE TABLE IF NOT EXISTS daily_issues (
+    id INTEGER PRIMARY KEY,
+    issue_date TEXT UNIQUE NOT NULL,
+    issue_no INTEGER,
+    window_start TEXT,
+    window_end TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS daily_opportunities (
+    id INTEGER PRIMARY KEY,
+    issue_id INTEGER REFERENCES daily_issues(id),
+    issue_date TEXT NOT NULL,
+    category TEXT NOT NULL,
+    code TEXT NOT NULL,
+    title TEXT NOT NULL,
+    rating INTEGER DEFAULT 3,
+    trigger_date TEXT,
+    why_now TEXT,
+    demand_evidence TEXT,
+    supply_layer TEXT,
+    target_audience TEXT,
+    monetization TEXT,
+    risks TEXT,
+    sources_json TEXT,
+    topics_json TEXT,
+    analysis_method TEXT DEFAULT 'llm',
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(issue_date, code)
+);
+
+CREATE TABLE IF NOT EXISTS daily_topics (
+    slug TEXT PRIMARY KEY,
+    name TEXT UNIQUE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS daily_opportunity_topics (
+    opp_id INTEGER NOT NULL,
+    slug TEXT NOT NULL,
+    PRIMARY KEY (opp_id, slug)
+);
+
+CREATE TABLE IF NOT EXISTS daily_reviews (
+    id INTEGER PRIMARY KEY,
+    opp_id INTEGER REFERENCES daily_opportunities(id),
+    stage TEXT,
+    due_date TEXT,
+    outcome TEXT DEFAULT 'pending',
+    note TEXT,
+    reviewed_at TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_daily_opps_date ON daily_opportunities(issue_date);
+CREATE INDEX IF NOT EXISTS idx_daily_opps_cat ON daily_opportunities(category);
+CREATE INDEX IF NOT EXISTS idx_daily_signals_fetched ON daily_signals(fetched_at);
+
 CREATE INDEX IF NOT EXISTS idx_documents_source ON documents(source_id);
 CREATE INDEX IF NOT EXISTS idx_documents_processed ON documents(processed, quality_keep);
 CREATE INDEX IF NOT EXISTS idx_pain_points_opp ON pain_points(opportunity_id);

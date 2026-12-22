@@ -1,0 +1,84 @@
+# 每日机会雷达配置（V0.5）
+# 每日一期，五条线：
+#   A 跨境电商/独立站选品  B 自媒体/内容创业  C 软件开发/AI工具
+#   D 副业/新消费          E 开发者/独立开发（扩展线）
+
+counts:
+  selection: 3
+  creator: 3
+  software: 4
+  side_hustle: 3
+  dev: 3
+
+max_signals_per_category: 16
+signal_max_age_hours: 72
+
+sources:
+  producthunt:
+    enabled: true
+    url: "https://www.producthunt.com/feed"
+    category_hint: software
+    limit: 25
+
+  hackernews:
+    enabled: true
+    tags: ["show_hn", "ask_hn"]
+    limit: 20
+    category_hint: software
+
+  github:
+    enabled: true
+    min_stars: 60
+    days: 4
+    limit: 18
+    category_hint: dev
+
+  rss:
+    - name: sspai
+      enabled: true
+      url: "https://sspai.com/feed"
+      category_hint: software
+      limit: 8
+    - name: ifanr
+      enabled: true
+      url: "https://www.ifanr.com/feed"
+      category_hint: software
+      limit: 10
+    - name: tmtpost
+      enabled: true
+      url: "https://www.tmtpost.com/feed"
+      category_hint: software
+      limit: 10
+    - name: juejin
+      enabled: true
+      url: "https://juejin.cn/rss"
+      category_hint: dev
+      limit: 12
+    - name: lobsters
+      enabled: true
+      url: "https://lobste.rs/rss"
+      category_hint: dev
+      limit: 10
+    - name: hn_show
+      enabled: true
+      url: "https://hnrss.org/show?points=15"
+      category_hint: dev
+      limit: 10
+
+  google_news:
+    enabled: true
+    per_query_limit: 12
+    queries:
+      - { q: "跨境电商 选品 when:3d", hint: selection }
+      - { q: "TikTok Shop 入驻 when:3d", hint: selection }
+      - { q: "独立站 选品 when:3d", hint: selection }
+      - { q: "小红书 变现 创作者 when:3d", hint: creator }
+      - { q: "短视频 创作者 扶持 when:3d", hint: creator }
+      - { q: "内容创作 平台 政策 when:3d", hint: creator }
+      - { q: "AI 工具 发布 when:3d", hint: software }
+      - { q: "AI 应用 产品 上线 when:3d", hint: software }
+      - { q: "副业 新消费 when:3d", hint: side_hustle }
+      - { q: "消费券 活动 when:3d", hint: side_hustle }
+      - { q: "宠物经济 春节 when:3d", hint: side_hustle }
+      - { q: "独立开发者 产品 when:3d", hint: dev }
+      - { q: "开源项目 爆火 when:3d", hint: dev }

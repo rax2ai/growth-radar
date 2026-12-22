@@ -1,36 +1,33 @@
 {% extends "base.html" %}
-{% block title %}{{ repo_row.full_name }}{% endblock %}
+{% block title %}{{ repo_row.full_name }} · {{ site_name }}{% endblock %}
+{% block mainclass %}narrow{% endblock %}
 {% block content %}
+<p class="crumb"><a href="{{ base_path }}/">首页</a> / GitHub 项目库 / {{ repo_row.full_name }}</p>
 <h1><a href="{{ repo_row.url }}" target="_blank" rel="noopener">{{ repo_row.full_name }}</a></h1>
-<p class="muted">
-  ★{{ repo_row.stars }} · forks {{ repo_row.forks }}
+<p class="meta">
+  ⭐{{ repo_row.stars }} · forks {{ repo_row.forks }}
   {% if repo_row.language %} · {{ repo_row.language }}{% endif %}
   {% if repo_row.repo_created_at %} · created {{ repo_row.repo_created_at[:10] }}{% endif %}
 </p>
 {% if repo_row.description %}<p>{{ repo_row.description }}</p>{% endif %}
 {{ spark | safe }}
 {% if snaps %}
-<p class="muted">Star history: {{ snaps[0].stars }} ({{ snaps[0].captured_at[:10] }})
-   → {{ snaps[-1].stars }} ({{ snaps[-1].captured_at[:10] }}), {{ snaps|length }} snapshots.</p>
+<p class="meta">Star 曲线：{{ snaps[0].stars }}（{{ snaps[0].captured_at[:10] }}）→ {{ snaps[-1].stars }}（{{ snaps[-1].captured_at[:10] }}），共 {{ snaps|length }} 次快照。</p>
 {% endif %}
-
-<h2>Radar analyses</h2>
+<h2>雷达分析</h2>
 {% for ins in insights %}
-<article class="card">
-  <h3>{{ ins.week }} <span class="badge badge-{{ ins.verdict }}">{{ verdict_label.get(ins.verdict, ins.verdict) }}</span></h3>
-  {% if ins.inspiration %}<p><strong>💡 Idea:</strong> {{ ins.inspiration }}</p>{% endif %}
-  <details>
-    <summary>Full analysis</summary>
-    <dl>
-      {% if ins.problem_solved %}<dt>Problem it solves</dt><dd>{{ ins.problem_solved }}</dd>{% endif %}
-      {% if ins.why_now %}<dt>Why it's hot now</dt><dd>{{ ins.why_now }}</dd>{% endif %}
-      {% if ins.transferable_form %}<dt>Transferable form</dt><dd>{{ ins.transferable_form }}</dd>{% endif %}
-      {% if ins.blind_spots %}<dt>Blind spots / angles</dt><dd>{{ ins.blind_spots }}</dd>{% endif %}
-      {% if ins.feasibility_for_solo %}<dt>Solo feasibility</dt><dd>{{ ins.feasibility_for_solo }}</dd>{% endif %}
-    </dl>
-  </details>
+<article class="article-card">
+  <h3>{{ ins.week }} <span class="badge">{{ ins.verdict }}</span></h3>
+  {% if ins.inspiration %}<p><strong>副业启发：</strong>{{ ins.inspiration }}</p>{% endif %}
+  <dl>
+    {% if ins.problem_solved %}<dt>解决的问题</dt><dd>{{ ins.problem_solved }}</dd>{% endif %}
+    {% if ins.why_now %}<dt>为什么现在火</dt><dd>{{ ins.why_now }}</dd>{% endif %}
+    {% if ins.transferable_form %}<dt>形态可迁移点</dt><dd>{{ ins.transferable_form }}</dd>{% endif %}
+    {% if ins.blind_spots %}<dt>盲区 / 切入口</dt><dd>{{ ins.blind_spots }}</dd>{% endif %}
+    {% if ins.feasibility_for_solo %}<dt>单人可行性</dt><dd>{{ ins.feasibility_for_solo }}</dd>{% endif %}
+  </dl>
 </article>
 {% else %}
-<p class="muted">Tracked but not analyzed yet.</p>
+<p class="empty-note">已收录但尚未分析。</p>
 {% endfor %}
 {% endblock %}

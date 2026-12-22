@@ -300,6 +300,35 @@ def cmd_radar_include(args):
     log.info("已恢复监控：%s（下次 radar-collect 起重新入库）", args.repo)
 
 
+def cmd_daily_collect(args):
+    """每日机会雷达：多源采集（Product Hunt / HN / GitHub / RSS / Google News）。"""
+    from daily.collectors import collect_all
+
+    repo = get_repo()
+    cfg = load_yaml("daily.yaml")
+    stats = collect_all(repo.conn, cfg)
+    log.info("每日雷达采集完成：%s", json.dumps(stats, ensure_ascii=False))
+    print(json.dumps(stats, ensure_ascii=False))
+
+
+def cmd_daily_analyze(args):
+    """每日机会雷达：把线索提炼成结构化机会并写成一期。"""
+    from daily.analyzer import generate_daily_issue
+
+    repo = get_repo()
+    cfg = load_yaml("daily.yaml")
+    budget_cfg = load_yaml("budget.yaml")
+    result = generate_daily_issue(repo, cfg, budget_cfg, issue_date=args.date)
+    log.info("每日雷达分析完成：%s", json.dumps(result, ensure_ascii=False))
+    print(json.dumps(result, ensure_ascii=False))
+
+
+def cmd_daily_run(args):
+    """每日雷达全流程：daily-collect → daily-analyze。"""
+    cmd_daily_collect(args)
+    cmd_daily_analyze(args)
+
+
 def cmd_sitegen(args):
     """生成公开静态站（雷达内容站），可选直接 git push 触发托管平台部署。"""
     from sitegen.generator import SiteGenerator, git_push
@@ -421,6 +450,12 @@ def main():
     p.add_argument("--text", help="抓取失败时手动粘贴的正文")
 
     add("import-eml", cmd_import_eml)
+
+    add("daily-collect", cmd_daily_collect, help="每日机会雷达：多源采集线索")
+    p = add("daily-analyze", cmd_daily_analyze, help="每日机会雷达：LLM 生成一期机会")
+    p.add_argument("--date", default=None, help="期号日期 YYYY-MM-DD（默认北京时间今天）")
+    p = add("daily-run", cmd_daily_run, help="每日雷达全流程：collect → analyze")
+    p.add_argument("--date", default=None, help="期号日期 YYYY-MM-DD（默认北京时间今天）")
 
     add("radar-collect", cmd_radar_collect, help="GitHub 高增长雷达：采集快照（每周）")
     p = add("radar-analyze", cmd_radar_analyze, help="高增长项目副业启发分析")

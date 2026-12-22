@@ -1,12 +1,22 @@
 {% extends "base.html" %}
-{% block title %}All issues{% endblock %}
+{% block title %}全部期数 · {{ site_name }}{% endblock %}
+{% block desc %}{{ site_name }}全部期数归档：{{ issues|length }} 期每日副业与选品机会。{% endblock %}
+{% block canonical %}{{ base_url }}/issues/{% endblock %}
 {% block content %}
-<h1>All issues</h1>
-<ul class="issue-list">
-  {% for w in weeks %}
-  <li><a href="{{ base_path }}/issues/{{ w }}/">{{ w }}</a>{% if loop.first %} <span class="badge">latest</span>{% endif %}</li>
-  {% else %}
-  <li class="muted">No issues yet.</li>
-  {% endfor %}
-</ul>
+<div class="page-head">
+  <h1>全部期数</h1>
+  <p class="meta">共 {{ issues|length }} 期 · 每日北京时间 9 点更新</p>
+</div>
+<div class="issue-list">
+{% for b in bundles %}
+<a class="issue-row" href="{{ base_path }}/issues/{{ b.issue_date }}/">
+  <span class="issue-no">第 {{ b.issue_no }} 期</span>
+  <span class="issue-date">{{ b.issue_date }}</span>
+  <span class="issue-count">{{ b.cards|length }} 条机会</span>
+  <span class="issue-cats">{% for g in b.groups %}{{ g.cat.short }} {{ g.cards|length }}{% if not loop.last %} · {% endif %}{% endfor %}</span>
+</a>
+{% else %}
+<p class="empty-note">还没有任何一期。</p>
+{% endfor %}
+</div>
 {% endblock %}

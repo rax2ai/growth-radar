@@ -1,11 +1,9 @@
-"""静态站点生成：雷达数据 → HTML/RSS/sitemap 输出到 dist 目录。
+"""每日机会雷达静态站生成器（V0.5，对标「风口雷达」形态）。
 
-设计要点：
-- 零新增依赖：复用 Jinja2（autoescape 开启，防 README 内容注入）
-- dist 目录即 git 工作区：渲染前清理除 .git 外的所有内容，
-  sitegen --push 直接 add/commit/push，触发 Pages/Vercel 自动部署
-- 全部 URL 为目录式（/issues/2026-W51/），与主流静态托管约定一致
-- 剔除名单（gh_radar_exclusions）的内容一律不输出（Repository 层已过滤）
+- 数据：daily_issues / daily_opportunities（多源采集 + LLM 分析）
+- 视觉：中文玻璃拟态 + 渐变封面卡片 + 期号/分类/专题/复盘账本
+- 全部 URL 为目录式，支持子路径部署（GitHub Pages 项目站 /growth-radar/）
+- 模板 Jinja2 autoescape 全开，AI 生成内容同样转义
 """
 from __future__ import annotations
 
@@ -18,17 +16,26 @@ from urllib.parse import urlparse
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from daily import store as daily_store
+from daily.constants import CATEGORIES, CATEGORY_BY_KEY
 from storage.repository import Repository
 
 log = logging.getLogger("goi.site")
 
 TEMPLATE_DIR = Path(__file__).resolve().parent / "templates"
 
-_VERDICT_LABEL = {"build_adjacent": "🛠 Build adjacent", "watch": "👀 Watch", "skip": "⏭ Skip"}
+FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#6084fb"/><stop offset="1" stop-color="#a278ff"/></linearGradient></defs>
+<rect width="64" height="64" rx="18" fill="url(#g)"/>
+<circle cx="32" cy="32" r="15" fill="rgba(255,255,255,.92)"/>
+<circle cx="32" cy="32" r="7" fill="#865eff"/>
+</svg>
+"""
 
 
 def sparkline_svg(points: list[int], width: int = 240, height: int = 48) -> str:
-    """把 star 序列画成内联 SVG 折线（零前端依赖）。"""
+    """把 star 序列画成内联 SVG 折线（GitHub 项目页用）。"""
     if len(points) < 2:
         return ""
     lo, hi = min(points), max(points)
@@ -44,25 +51,12 @@ def sparkline_svg(points: list[int], width: int = 240, height: int = 48) -> str:
             f"</svg>")
 
 
-def _review_outcome(stars_then: int | None, stars_now: int | None) -> tuple[str, str]:
-    """30 天复盘判定：涨 >20% 为命中，±5% 内为持平，其余为未命中。"""
-    if not stars_then or stars_now is None:
-        return "⏳ pending", "pending"
-    if stars_now >= stars_then * 1.2:
-        return "🎯 confirmed", "hit"
-    if stars_now <= stars_then * 1.05:
-        return "❌ missed", "miss"
-    return "➖ flat", "flat"
-
-
 class SiteGenerator:
     def __init__(self, repo: Repository, config: dict):
         self.repo = repo
         self.cfg = config.get("site", {})
         self.subscribe_cfg = config.get("subscribe", {})
         self.base_url = self.cfg.get("base_url", "").rstrip("/")
-        # 子路径部署支持（如 GitHub Pages 项目站 https://user.github.io/repo/）：
-        # 从 base_url 的路径部分推导前缀，模板内链统一加 {{ base_path }}。
         self.base_path = urlparse(self.base_url).path.rstrip("/")
         self.now = datetime.now(timezone.utc)
         self.env = Environment(
@@ -70,17 +64,16 @@ class SiteGenerator:
             autoescape=select_autoescape(("html", "xml")),
         )
         self.env.globals.update(
-            site_name=self.cfg.get("name", "GitHub Growth Radar"),
+            site_name=self.cfg.get("name", "GOI 风口雷达"),
             tagline=self.cfg.get("tagline", ""),
+            description=self.cfg.get("description", ""),
             base_url=self.base_url,
             base_path=self.base_path,
             subscribe_embed=self.subscribe_cfg.get("embed_html", "").strip(),
             generated_at=self.now.strftime("%Y-%m-%d %H:%M UTC"),
-            verdict_label=_VERDICT_LABEL,
+            categories=CATEGORIES,
         )
-        self.written: list[str] = []  # 相对路径清单（sitemap 用）
-
-    # ---------- 渲染辅助 ----------
+        self.written: list[Path] = []
 
     def _render(self, template: str, out: Path, **ctx):
         html = self.env.get_template(template).render(**ctx)
@@ -89,107 +82,144 @@ class SiteGenerator:
         self.written.append(out)
 
     def _url(self, path: Path, dist: Path) -> str:
-        """dist 内文件 → 公开 URL（目录式）。"""
         r = path.relative_to(dist)
         if r.name == "index.html":
             r = r.parent
         s = "" if str(r) in (".", "") else str(r).replace("\\", "/").strip("/")
         return f"{self.base_url}/{s}/" if s else f"{self.base_url}/"
 
-    # ---------- 各页面 ----------
-
-    def _insight_cards(self, rows) -> list[dict]:
-        cards = []
-        for ins in rows:
-            snaps = self.repo.radar_snapshots(ins["full_name"])
-            cards.append({
-                "ins": ins,
-                "spark": sparkline_svg([s["stars"] for s in snaps]),
-                "repo_path": f"{self.base_path}/repos/{ins['full_name']}/",
-            })
-        return cards
+    def _cards(self, opps: list[dict]) -> list[dict]:
+        out = []
+        for o in opps:
+            c = dict(o)
+            c["href"] = f"{self.base_path}/opportunities/{o['slug']}/"
+            out.append(c)
+        return out
 
     def build(self, dist: Path) -> dict:
         if dist.exists():
-            # 清理旧产物但保留 .git（dist 即 git 工作区）
             for item in dist.iterdir():
                 if item.name == ".git":
                     continue
                 shutil.rmtree(item) if item.is_dir() else item.unlink()
         dist.mkdir(parents=True, exist_ok=True)
 
-        weeks = self.repo.radar_weeks()
-        latest_week = weeks[0] if weeks else None
-        stats = self.repo.radar_stats_site()
+        conn = self.repo.conn
+        issues = daily_store.list_issues(conn)
+        stats = daily_store.site_stats(conn)
+        topics = daily_store.list_topics(conn, limit=14)
 
-        # 首页：最新一期 + 统计
-        latest_cards = self._insight_cards(
-            self.repo.radar_insights(week=latest_week, limit=50)) if latest_week else []
-        self._render("index.html", dist / "index.html",
-                     cards=latest_cards, latest_week=latest_week,
-                     weeks=weeks, stats=stats)
+        # 载入每期完整内容
+        bundles: list[dict] = []
+        all_opps: list[dict] = []
+        for iss in issues:
+            b = daily_store.get_issue(conn, iss["issue_date"])
+            if not b:
+                continue
+            b["cards"] = self._cards(b["opps"])
+            b["groups"] = [
+                {"cat": cat, "cards": [c for c in b["cards"] if c["category"] == cat["key"]]}
+                for cat in CATEGORIES if any(c["category"] == cat["key"] for c in b["cards"])
+            ]
+            bundles.append(b)
+            all_opps.extend(b["opps"])
 
-        # 期号归档 + 单期
-        self._render("issues.html", dist / "issues" / "index.html", weeks=weeks)
-        for week in weeks:
-            cards = self._insight_cards(self.repo.radar_insights(week=week, limit=100))
-            self._render("issue_detail.html", dist / "issues" / week / "index.html",
-                         week=week, cards=cards, is_latest=(week == latest_week))
+        latest = bundles[0] if bundles else None
 
-        # 单项目页
+        # 首页
+        self._render(
+            "index.html", dist / "index.html",
+            latest=latest, latest_cards=self._cards(latest["opps"]) if latest else [],
+            latest_groups=latest["groups"] if latest else [],
+            recent_issues=bundles[1:4],
+            issues=issues, stats=stats, topics=topics,
+        )
+
+        # 全部期数
+        self._render("issues.html", dist / "issues" / "index.html",
+                     issues=issues, bundles=bundles)
+
+        # 单期页
+        for b in bundles:
+            self._render("issue_detail.html", dist / "issues" / b["issue_date"] / "index.html",
+                         issue=b, groups=b["groups"], cards=b["cards"])
+
+        # 单条机会详情页
+        for b in bundles:
+            codes = [o["slug"] for o in b["opps"]]
+            for idx, o in enumerate(b["opps"]):
+                prev_o = b["opps"][idx - 1] if idx > 0 else None
+                next_o = b["opps"][idx + 1] if idx + 1 < len(b["opps"]) else None
+                related_raw = [x for x in daily_store.list_opportunities(
+                    conn, category=o["category"], limit=6) if x["slug"] != o["slug"]][:4]
+                self._render(
+                    "opportunity.html", dist / "opportunities" / o["slug"] / "index.html",
+                    o=o, card=self._cards([o])[0], prev=prev_o, next=next_o,
+                    related=self._cards(related_raw),
+                    same_issue=b,
+                )
+
+        # 分类页
+        for cat in CATEGORIES:
+            cat_opps = daily_store.list_opportunities(conn, category=cat["key"], limit=200)
+            self._render("category.html", dist / "categories" / cat["key"] / "index.html",
+                         cat=cat, cards=self._cards(cat_opps))
+
+        # 专题页
+        self._render("topics.html", dist / "topics" / "index.html",
+                     topics=daily_store.list_topics(conn, limit=200))
+        for t in daily_store.list_topics(conn, limit=200):
+            t_opps = daily_store.list_opportunities(conn, topic_slug=t["slug"], limit=200)
+            self._render("topic.html", dist / "topics" / t["slug"] / "index.html",
+                         topic=t, cards=self._cards(t_opps))
+
+        # 30 天复盘账本
+        due = daily_store.reviews_due(conn)
+        self._render("reviews.html", dist / "reviews" / "index.html",
+                     due=self._cards(due) if due else [])
+
+        # 方法 / 隐私
+        self._render("about.html", dist / "about" / "index.html", stats=stats)
+        self._render("privacy.html", dist / "privacy" / "index.html")
+
+        # GitHub 项目库（保留旧雷达仓库页）
         repo_pages = 0
-        for row in self.repo.conn.execute(
-                """SELECT r.* FROM gh_radar_repos r
-                   WHERE NOT EXISTS (SELECT 1 FROM gh_radar_exclusions e
-                                     WHERE e.full_name = r.full_name)""").fetchall():
+        rows = conn.execute(
+            """SELECT r.* FROM gh_radar_repos r
+               WHERE NOT EXISTS (SELECT 1 FROM gh_radar_exclusions e
+                                 WHERE e.full_name = r.full_name)"""
+        ).fetchall()
+        for row in rows:
             snaps = self.repo.radar_snapshots(row["full_name"])
-            insights = [i for i in self.repo.conn.execute(
+            insights = [dict(i) for i in conn.execute(
                 "SELECT * FROM gh_radar_insights WHERE full_name = ? ORDER BY created_at DESC",
                 (row["full_name"],)).fetchall()]
             owner, name = row["full_name"].split("/", 1)
             self._render(
                 "repo.html", dist / "repos" / owner / name / "index.html",
-                repo_row=row, snaps=snaps,
+                repo_row=dict(row), snaps=snaps,
                 spark=sparkline_svg([s["stars"] for s in snaps], width=560, height=120),
                 insights=insights)
             repo_pages += 1
 
-        # 专题（按语言聚合）
-        topics: dict[str, list] = {}
-        for row in self.repo.radar_insights(limit=1000):
-            lang = row["language"] or "Other"
-            topics.setdefault(lang, []).append(row)
-        topics = dict(sorted(topics.items(), key=lambda kv: -len(kv[1])))
-        self._render("topics.html", dist / "topics" / "index.html", topics=topics)
-
-        # 30 天复盘
-        reviews = []
-        for r in self.repo.radar_reviews(days=30):
-            label, key = _review_outcome(r["stars_then"], r["stars_now"])
-            reviews.append({"row": r, "label": label, "key": key})
-        self._render("reviews.html", dist / "reviews" / "index.html", reviews=reviews)
-
-        # 关于 / 隐私
-        self._render("about.html", dist / "about" / "index.html", stats=stats)
-        self._render("privacy.html", dist / "privacy" / "index.html")
-
         # RSS / sitemap / robots
-        rss_items = [(w, self.repo.radar_insights(week=w, limit=1)) for w in weeks[:20]]
-        self._render("rss.xml", dist / "rss.xml", rss_items=rss_items)
+        self._render("rss.xml", dist / "rss.xml", rss_issues=bundles[:20])
         self._render("sitemap.xml", dist / "sitemap.xml",
                      urls=[self._url(p, dist) for p in self.written])
         (dist / "robots.txt").write_text(
-            f"User-agent: *\nAllow: /\nSitemap: {self.base_url}/sitemap.xml\n",
-            encoding="utf-8")
+            f"User-agent: *\nAllow: /\nSitemap: {self.base_url}/sitemap.xml\n", encoding="utf-8")
 
+        # 静态资源
         assets = dist / "assets"
         assets.mkdir(exist_ok=True)
         shutil.copy2(TEMPLATE_DIR / "style.css", assets / "style.css")
+        (dist / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
 
         pages = len(self.written)
-        log.info("站点生成完成：%d 页（%d 期、%d 项目页）→ %s",
-                 pages, len(weeks), repo_pages, dist)
-        return {"pages": pages, "issues": len(weeks), "repo_pages": repo_pages}
+        log.info("站点生成完成：%d 页（%d 期、%d 条机会、%d 个项目页）→ %s",
+                 pages, len(bundles), len(all_opps), repo_pages, dist)
+        return {"pages": pages, "issues": len(bundles), "opportunities": len(all_opps),
+                "repo_pages": repo_pages}
 
 
 def git_push(dist: Path, message: str) -> bool:
@@ -197,7 +227,6 @@ def git_push(dist: Path, message: str) -> bool:
     try:
         subprocess.run(["git", "-C", str(dist), "add", "-A"], check=True,
                        capture_output=True, timeout=120)
-        # 无变更时 commit 会返回非零，属正常
         subprocess.run(["git", "-C", str(dist), "commit", "-m", message],
                        capture_output=True, timeout=120)
         result = subprocess.run(["git", "-C", str(dist), "push"],

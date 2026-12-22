@@ -1,16 +1,17 @@
-# 公开内容站配置（V0.4）
+# 公开内容站配置（V0.5 每日机会雷达）
 # 生成：python main.py sitegen [--push]
-# 部署：dist/ 目录即 git 工作区，push 后由 Cloudflare Pages / Vercel 自动构建
+# 部署：GitHub Pages（Actions 部署），或 Cloudflare Pages / Vercel
 
 site:
-  name: "GitHub Growth Radar"
-  tagline: "Side-hustle ideas from GitHub's fastest-growing repos, weekly."
+  name: "GOI 风口雷达"
+  tagline: "每日扫描全球副业、选品与独立开发机会"
+  description: "每日扫描跨境电商选品、自媒体、AI 工具、副业新消费与独立开发五条线的副业机会，标注真实触发日期，30 天公开复盘。"
   # 绑定自定义域名后改成正式地址（影响 RSS/sitemap/canonical，结尾不要带 /）
   base_url: "https://rax2ai.github.io/growth-radar"
 
 subscribe:
-  # 在 Beehiiv 后台 Audience → Subscribe Forms 复制嵌入代码粘贴到这里（多行用 | 保持缩进）
-  # 留空则首页显示 RSS 订阅按钮作为兜底
+  # 在 Beehiiv 等后台复制嵌入代码粘贴到这里（多行用 | 保持缩进）
+  # 留空则显示 RSS 订阅按钮作为兜底
   embed_html: ""
 
 deploy:

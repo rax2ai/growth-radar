@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ o.title }} · {{ site_name }}{% endblock %}
+{% block desc %}{{ o.issue_date }} {{ o.cat.name }}机会深挖：{{ o.why_now }}{% endblock %}
+{% block ogtitle %}{{ o.title }} · {{ site_name }}{% endblock %}
+{% block canonical %}{{ base_url }}/opportunities/{{ o.slug }}/{% endblock %}
+{% block mainclass %}narrow{% endblock %}
+{% block content %}
+<div class="banner cov-{{ o.cat.key }}">
+  <span class="pill">{{ o.cat.name }}</span>
+  <span class="bdate">{{ o.issue_date }}</span>
+  <span class="code">{{ o.code }}</span>
+</div>
+<p class="crumb"><a href="{{ base_path }}/">首页</a> / <a href="{{ base_path }}/issues/{{ o.issue_date }}/">第 {{ same_issue.issue_no }} 期 {{ o.issue_date }}</a> / {{ o.code }}</p>
+<h1>{{ o.title }} <span class="stars">{{ '★' * o.rating }}<span class="stars-off">{{ '☆' * (5 - o.rating) }}</span></span></h1>
+<p class="meta">触发日期：{{ o.trigger_date }} · 分类：{{ o.cat.name }}{% if o.analysis_method == 'heuristic' %} · 离线整理{% endif %}</p>
+<article class="article-card">
+<ul class="deep-list">
+  {% if o.why_now %}<li><strong>为什么现在火：</strong>{{ o.why_now }}</li>{% endif %}
+  {% if o.demand_evidence %}<li><strong>需求证据：</strong>{{ o.demand_evidence }}</li>{% endif %}
+  {% if o.supply_layer %}<li><strong>供给层：</strong>{{ o.supply_layer }}</li>{% endif %}
+  {% if o.target_audience %}<li><strong>目标人群：</strong>{{ o.target_audience }}</li>{% endif %}
+  {% if o.monetization %}<li><strong>赚钱切入点：</strong>{{ o.monetization }}</li>{% endif %}
+  {% if o.risks %}<li><strong>风险与注意：</strong>{{ o.risks }}</li>{% endif %}
+  {% if o.sources %}<li><strong>来源：</strong>{% for s in o.sources %}<a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.url }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</li>{% endif %}
+</ul>
+</article>
+{% if o.topics %}
+<h2>所属专题</h2>
+<div class="topics">{% for t in o.topics %}<a class="chip" href="{{ base_path }}/topics/{{ t.slug }}/">{{ t.name }}</a>{% endfor %}</div>
+{% endif %}
+<p class="meta prevnext">
+  {% if prev %}<a href="{{ base_path }}/opportunities/{{ prev.slug }}/">← 上一条：{{ prev.title[:34] }}</a>{% endif %}
+  {% if next %}<a href="{{ base_path }}/opportunities/{{ next.slug }}/">下一条：{{ next.title[:34] }} →</a>{% endif %}
+</p>
+<div class="cta"><strong>每天 9 点，自动扫一遍风口</strong>：不想错过下一期？用 RSS 订阅，新一期发布自动推送。<br><a href="{{ base_path }}/rss.xml">RSS 订阅 →</a></div>
+{% if related %}
+<h2>同线最新机会</h2>
+<div class="grid">{% set cards = related %}{% include "cards.html" %}</div>
+<p class="meta"><a href="{{ base_path }}/categories/{{ o.cat.key }}/">查看{{ o.cat.name }}全部机会 →</a></p>
+{% endif %}
+{% endblock %}
