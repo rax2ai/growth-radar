@@ -6,13 +6,8 @@ site:
   name: "GOI 全球需求与产品机会发现系统"
   tagline: "每天自动整理值得动手的副业、产品与开发机会"
   description: "每天自动扫描跨境选品、内容创作、AI 软件、轻副业与独立开发五条线的最新机会，标注来源与触发时间，30 天后公开回看。"
-  # 绑定自定义域名后改成正式地址（影响 RSS/sitemap/canonical，结尾不要带 /）
+  # 绑定自定义域名后改成正式地址（影响 sitemap/canonical，结尾不要带 /）
   base_url: "https://rax2ai.github.io/growth-radar"
-
-subscribe:
-  # 在 Beehiiv 等后台复制嵌入代码粘贴到这里（多行用 | 保持缩进）
-  # 留空则显示 RSS 订阅按钮作为兜底
-  embed_html: ""
 
 deploy:
   # sitegen --push 时提交信息前缀

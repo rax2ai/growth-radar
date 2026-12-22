@@ -55,7 +55,6 @@ class SiteGenerator:
     def __init__(self, repo: Repository, config: dict):
         self.repo = repo
         self.cfg = config.get("site", {})
-        self.subscribe_cfg = config.get("subscribe", {})
         self.base_url = self.cfg.get("base_url", "").rstrip("/")
         self.base_path = urlparse(self.base_url).path.rstrip("/")
         self.now = datetime.now(timezone.utc)
@@ -72,7 +71,6 @@ class SiteGenerator:
             description=self.cfg.get("description", ""),
             base_url=self.base_url,
             base_path=self.base_path,
-            subscribe_embed=self.subscribe_cfg.get("embed_html", "").strip(),
             generated_at=self.now.strftime("%Y-%m-%d %H:%M UTC"),
             categories=CATEGORIES,
         )
@@ -181,9 +179,10 @@ class SiteGenerator:
         self._render("reviews.html", dist / "reviews" / "index.html",
                      due=self._cards(due) if due else [])
 
-        # 方法 / 隐私
+        # 方法 / 隐私 / 订阅（邮件订阅筹备页）
         self._render("about.html", dist / "about" / "index.html", stats=stats)
         self._render("privacy.html", dist / "privacy" / "index.html")
+        self._render("subscribe.html", dist / "subscribe" / "index.html")
 
         # GitHub 项目库（保留旧雷达仓库页）
         repo_pages = 0
@@ -205,8 +204,7 @@ class SiteGenerator:
                 insights=insights)
             repo_pages += 1
 
-        # RSS / sitemap / robots
-        self._render("rss.xml", dist / "rss.xml", rss_issues=bundles[:20])
+        # sitemap / robots
         self._render("sitemap.xml", dist / "sitemap.xml",
                      urls=[self._url(p, dist) for p in self.written])
         (dist / "robots.txt").write_text(

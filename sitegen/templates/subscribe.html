@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}邮件订阅 · {{ site_name }}{% endblock %}
+{% block desc %}{{ site_name }}邮件订阅即将上线。{% endblock %}
+{% block canonical %}{{ base_url }}/subscribe/{% endblock %}
+{% block mainclass %}narrow{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>邮件订阅</h1>
+  <p class="meta">即将上线</p>
+</div>
+<article class="article-card">
+<p><strong>邮件订阅正在筹备中。</strong>后续会以邮件形式发送每期精选内容，并计划提供付费订阅方案；目前暂未开放注册，也不收集任何邮箱地址。</p>
+<p>正式上线后，本页面会开放订阅入口，并说明订阅方案与价格。</p>
+<h2>届时你能获得什么</h2>
+<ul>
+  <li>每期精选机会摘要，直接发送到邮箱；</li>
+  <li>按你关注的方向筛选的重点更新；</li>
+  <li>可随时取消的订阅管理。</li>
+</ul>
+<p class="meta">本站点为纯静态页面，不使用 Cookie，也不包含任何追踪脚本。</p>
+</article>
+{% endblock %}

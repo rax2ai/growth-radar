@@ -1,4 +1,4 @@
-"""每日机会雷达静态站测试（V0.5）。全部离线：临时库造数据 → 渲染到临时目录。"""
+"""每日机会简报静态站测试（V0.5）。全部离线：临时库造数据 → 渲染到临时目录。"""
 import sys
 from pathlib import Path
 
@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import xml.etree.ElementTree as ET
 
-from daily.store import save_issue, today_beijing
+from daily.store import save_issue
 from sitegen.generator import SiteGenerator, sparkline_svg
 
 
@@ -35,23 +35,15 @@ def _seed_daily(repo):
              topics=["AI 工具", "合规"]),
         _opp("E1", "dev", "bob 两天冲上 2,365 星：零依赖 3D 引擎"),
     ])
-    # 40 天前的一期，用于复盘账本
+    # 40 天前的一期，用于回看账本
     save_issue(repo.conn, "2025-11-01", [
         _opp("C1", "software", "旧机会：40 天前发布的工具"),
     ])
 
 
-def _seed_radar(repo):
-    repo.upsert_radar_repo({
-        "full_name": "acme/pdf-wizard", "url": "https://github.com/acme/pdf-wizard",
-        "description": "PDF to data", "language": "Python", "stars": 500})
-    repo.radar_snapshot("acme/pdf-wizard", 500, 10, 2) if hasattr(repo, "radar_snapshot") else None
-
-
 def _cfg(base_url="https://radar.example.com"):
     return {"site": {"name": "Test Radar", "tagline": "test tagline",
-                     "description": "test desc", "base_url": base_url},
-            "subscribe": {"embed_html": ""}}
+                     "description": "test desc", "base_url": base_url}}
 
 
 def test_sparkline_edge_cases():
@@ -72,16 +64,14 @@ def test_build_daily_site_pages_and_escaping(repo, tmp_path):
         "categories/selection/index.html", "categories/software/index.html",
         "categories/creator/index.html", "categories/side_hustle/index.html",
         "categories/dev/index.html",
-        "topics/index.html", "topics/t-ec5244e4/index.html",
+        "topics/index.html",
         "reviews/index.html", "about/index.html", "privacy/index.html",
-        "rss.xml", "sitemap.xml", "robots.txt", "assets/style.css", "favicon.svg",
+        "subscribe/index.html",
+        "sitemap.xml", "robots.txt", "assets/style.css", "favicon.svg",
     ]
     for rel in expected:
-        if rel.startswith("topics/t-"):
-            # 中文专题 slug 为 t-<hash>，只要存在任一专题页即可
-            assert any((out / "topics").glob("t-*/index.html")), "缺少专题页"
-            continue
         assert (out / rel).is_file(), f"缺少 {rel}"
+    assert any((out / "topics").glob("*/index.html")), "缺少主题页"
     assert result["issues"] == 2 and result["opportunities"] == 4
 
     # XSS：AI 生成标题必须转义
@@ -92,21 +82,28 @@ def test_build_daily_site_pages_and_escaping(repo, tmp_path):
     assert "<script>alert(1)</script>" not in detail
     assert "触发背景" in detail and "可落地玩法" in detail
 
-    # RSS / sitemap 合法 XML
-    ET.parse(out / "rss.xml")
+    # sitemap 合法 XML，robots 指向 sitemap
     sitemap = ET.parse(out / "sitemap.xml")
     urls = [e.text for e in sitemap.getroot().iter() if e.tag.endswith("loc")]
     assert "https://radar.example.com/" in urls
     assert "https://radar.example.com/opportunities/2026-12-21-c1/" in urls
     assert "https://radar.example.com/sitemap.xml" in (out / "robots.txt").read_text()
 
-    # 复盘账本：40 天前的机会进入待复盘列表
+    # 回看账本：40 天前的机会进入待回看列表
     reviews = (out / "reviews/index.html").read_text(encoding="utf-8")
     assert "旧机会：40 天前发布的工具" in reviews and "待回看" in reviews
 
-    # 首页包含五条线导航与统计
-    assert "GOI" not in html  # 站点名来自测试配置
-    assert "Test Radar" in html and "第 1 期" in html or "第 2 期" in html or "期" in html
+    # 不提供 RSS、不泄露源码链接、不展示数据源清单
+    about = (out / "about/index.html").read_text(encoding="utf-8")
+    for page in (html, about, detail):
+        assert "rss.xml" not in page.lower() and "RSS" not in page
+        assert "github.com/rax2ai/growth-radar" not in page
+        assert "源码" not in page
+    for leaked in ("Product Hunt", "Hacker News", "Google News", "少数派", "爱范儿", "钛媒体", "Lobsters"):
+        assert leaked not in about, f"方法说明泄露数据源：{leaked}"
+    assert not (out / "rss.xml").exists()
+    sub = (out / "subscribe/index.html").read_text(encoding="utf-8")
+    assert "邮件订阅" in sub and "即将上线" in sub
 
 
 def test_subpath_base_url_links(repo, tmp_path):
@@ -116,20 +113,10 @@ def test_subpath_base_url_links(repo, tmp_path):
     SiteGenerator(repo, _cfg("https://rax2ai.github.io/growth-radar")).build(out)
     html = (out / "index.html").read_text(encoding="utf-8")
     assert 'href="/growth-radar/assets/style.css?v=' in html
-    assert 'href="/growth-radar/rss.xml"' in html
+    assert 'href="/growth-radar/subscribe/"' in html
     assert 'href="/growth-radar/opportunities/2026-12-21-c1/"' in html
     assert 'href="/growth-radar/issues/2026-12-21/"' in html
     assert 'href="/repos/' not in html
-
-
-def test_subscribe_embed_rendered_raw(repo, tmp_path):
-    _seed_daily(repo)
-    cfg = _cfg()
-    cfg["subscribe"]["embed_html"] = '<form action="https://beehiiv.com/x"><input></form>'
-    out = tmp_path / "dist"
-    SiteGenerator(repo, cfg).build(out)
-    html = (out / "index.html").read_text(encoding="utf-8")
-    assert '<form action="https://beehiiv.com/x">' in html
 
 
 def test_excluded_radar_repo_never_published(repo, tmp_path):

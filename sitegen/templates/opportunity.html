@@ -32,7 +32,7 @@
   {% if prev %}<a href="{{ base_path }}/opportunities/{{ prev.slug }}/">← 上一条：{{ prev.title[:34] }}</a>{% endif %}
   {% if next %}<a href="{{ base_path }}/opportunities/{{ next.slug }}/">下一条：{{ next.title[:34] }} →</a>{% endif %}
 </p>
-<div class="cta"><strong>每天 9 点，一份新的机会简报</strong>：不想错过下一期？用 RSS 订阅，新一期发布自动推送。<br><a href="{{ base_path }}/rss.xml">RSS 订阅 →</a></div>
+<div class="cta"><strong>每天 9 点，一份新的机会简报</strong>：邮件订阅即将上线，后续每期精选会直接发送到你的邮箱。<br><a href="{{ base_path }}/subscribe/">了解邮件订阅 →</a></div>
 {% if related %}
 <h2>同类最新机会</h2>
 <div class="grid">{% set cards = related %}{% include "cards.html" %}</div>

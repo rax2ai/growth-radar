@@ -8,7 +8,6 @@
   <link rel="canonical" href="{% block canonical %}{{ base_url }}/{% endblock %}">
   <meta name="theme-color" content="#f6f1e8">
   <link rel="icon" href="{{ base_path }}/favicon.svg" type="image/svg+xml">
-  <link rel="alternate" type="application/rss+xml" title="{{ site_name }}" href="{{ base_path }}/rss.xml">
   <link rel="stylesheet" href="{{ base_path }}/assets/style.css?v={{ asset_version }}">
   <meta property="og:title" content="{% block ogtitle %}{{ site_name }}{% endblock %}">
   <meta property="og:description" content="{{ description or tagline }}">
@@ -31,7 +30,7 @@
       <a href="{{ base_path }}/reviews/">效果回看</a>
       <a href="{{ base_path }}/about/">方法说明</a>
     </nav>
-    <a class="sub-btn" href="{{ base_path }}/rss.xml">RSS 订阅</a>
+    <a class="sub-btn" href="{{ base_path }}/subscribe/">邮件订阅</a>
   </div>
 </header>
 <main class="{% block mainclass %}{% endblock %}">
@@ -40,7 +39,7 @@
 <footer>
   <div class="foot">
     <div><span class="fbrand">{{ site_name }}</span><br>{{ tagline }}。每条标注来源与触发时间，未核实数字注明存疑，30 天后公开回看。</div>
-    <div><a href="{{ base_path }}/rss.xml">RSS</a> · <a href="{{ base_path }}/about/">方法说明</a> · <a href="https://github.com/rax2ai/growth-radar" target="_blank" rel="noopener">GitHub 源码</a></div>
+    <div><a href="{{ base_path }}/about/">方法说明</a> · <a href="{{ base_path }}/privacy/">隐私说明</a> · <a href="{{ base_path }}/subscribe/">邮件订阅</a></div>
   </div>
 </footer>
 </body>
