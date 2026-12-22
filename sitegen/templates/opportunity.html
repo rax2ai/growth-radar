@@ -21,7 +21,11 @@
   {% if o.target_audience %}<li><strong>适合谁看：</strong>{{ o.target_audience }}</li>{% endif %}
   {% if o.monetization %}<li><strong>可落地玩法：</strong>{{ o.monetization }}</li>{% endif %}
   {% if o.risks %}<li><strong>风险提示：</strong>{{ o.risks }}</li>{% endif %}
-  {% if o.sources %}<li><strong>信息来源：</strong>{% for s in o.sources %}<a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.url }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</li>{% endif %}
+  {% if o.sources %}<li><strong>信息来源：</strong>
+  <div class="source-list">
+    {% for s in o.sources %}<a class="source-link" href="{{ s.url }}" title="{{ s.title or s.url }}" rel="nofollow noopener" target="_blank">{{ s.domain or s.name or '查看原文' }}<span>↗</span></a>{% endfor %}
+  </div>
+  </li>{% endif %}
 </ul>
 </article>
 {% if o.topics %}

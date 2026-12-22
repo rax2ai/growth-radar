@@ -119,6 +119,22 @@ def test_subpath_base_url_links(repo, tmp_path):
     assert 'href="/repos/' not in html
 
 
+def test_long_source_url_shows_domain_not_raw_url(repo, tmp_path):
+    long_url = "https://news.google.com/rss/articles/" + "A" * 180 + "?oc=5"
+    save_issue(repo.conn, "2026-12-20", [
+        _opp("A1", "selection", "长链接展示测试",
+             sources=[{"name": "gnews_selection", "url": long_url, "title": "测试来源"}]),
+    ])
+    out = tmp_path / "dist"
+    SiteGenerator(repo, _cfg()).build(out)
+    detail = (out / "opportunities/2026-12-20-a1/index.html").read_text(encoding="utf-8")
+    assert 'class="source-link"' in detail
+    assert ">news.google.com<span>" in detail
+    assert long_url in detail  # 仅存在于 href 属性
+    assert f">{long_url}<" not in detail  # 不直接展示原始长 URL
+    assert ">news.google.com / rss" not in detail
+
+
 def test_excluded_radar_repo_never_published(repo, tmp_path):
     repo.upsert_radar_repo({
         "full_name": "acme/pdf-wizard", "url": "https://github.com/acme/pdf-wizard",

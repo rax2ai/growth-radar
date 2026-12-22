@@ -6,6 +6,7 @@ import json
 import re
 import sqlite3
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urlparse
 
 from .constants import CATEGORY_BY_KEY, CATEGORY_KEYS
 
@@ -68,9 +69,28 @@ def recent_signals(conn: sqlite3.Connection, max_age_hours: int = 72) -> list[di
     return [dict(r) for r in rows]
 
 
+def _enrich_sources(sources) -> list[dict]:
+    """给来源补充展示用域名，避免页面直接展示超长原始 URL。"""
+    out = []
+    for s in (sources or []):
+        if not isinstance(s, dict):
+            continue
+        d = dict(s)
+        url = (d.get("url") or "").strip()
+        try:
+            host = urlparse(url).netloc.lower()
+        except ValueError:
+            host = ""
+        if host.startswith("www."):
+            host = host[4:]
+        d["domain"] = host or d.get("name") or "查看原文"
+        out.append(d)
+    return out
+
+
 def _serialize_opp(row: sqlite3.Row) -> dict:
     o = dict(row)
-    o["sources"] = _loads(o.pop("sources_json", None), [])
+    o["sources"] = _enrich_sources(_loads(o.pop("sources_json", None), []))
     o["topics"] = _loads(o.pop("topics_json", None), [])
     o["cat"] = CATEGORY_BY_KEY.get(o.get("category"), CATEGORY_BY_KEY["software"])
     o["slug"] = f"{o['issue_date']}-{o['code'].lower()}"
