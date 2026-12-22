@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}机会{% endblock %}
+{% block content %}
+<h1>需求机会</h1>
+<p class="muted">评分规则见 config/scoring.yaml；interview=优先访谈，research_more=继续收集证据，watch=观察。</p>
+{% for item in items %}
+{% set opp = item.opp %}{% set ev = item.ev %}
+<div class="opp-card">
+  <div class="opp-head">
+    <strong>[{{ opp.id }}] {{ opp.title }}</strong>
+    {% if ev %}
+    <span class="badge badge-{{ ev.recommendation }}">{{ ev.recommendation }}</span>
+    <span class="muted">综合 {{ ev.overall_score }}/25 · 需求 {{ ev.demand_score }} · 适配 {{ ev.feasibility_score }} · 独立来源 {{ ev.independent_source_count }}</span>
+    {% else %}
+    <span class="badge">未评估</span>
+    {% endif %}
+  </div>
+  {% if opp.problem_statement %}<p>{{ opp.problem_statement[:300] }}</p>{% endif %}
+  {% if item.evidence %}
+  <details><summary>证据（{{ item.evidence | length }} 条节选）</summary>
+    <ul>
+      {% for e in item.evidence %}
+      <li>[{{ e.source_name }}] {{ (e.evidence_text or '')[:120] }}…
+        {% if e.url %}<a href="{{ e.url }}" target="_blank" rel="noopener">原文</a>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+  <form method="post" action="/opportunities/{{ opp.id }}/feedback" class="inline-form">
+    <input type="hidden" name="csrf" value="{{ csrf_token(request) }}">
+    <select name="decision">
+      <option value="valuable">有价值</option>
+      <option value="watch">待观察</option>
+      <option value="duplicate">重复</option>
+      <option value="worthless">无价值</option>
+    </select>
+    <input name="reason" placeholder="判断理由（可选）">
+    <button type="submit">提交反馈</button>
+  </form>
+</div>
+{% else %}
+<p class="muted">暂无机会。先运行 analyze 与 cluster。</p>
+{% endfor %}
+{% endblock %}

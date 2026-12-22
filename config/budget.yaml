@@ -1,0 +1,21 @@
+# GOI 成本控制配置（方案文档 §12.2）
+# 应按实际 API 单价调整。
+
+budget:
+  monthly_limit_usd: 15
+  warning_threshold: 0.7
+
+  max_documents_per_day: 100
+  max_llm_calls_per_document: 2
+
+  enable_cache: true
+  enable_batch_processing: true
+
+# 各任务模型路由（方案文档 §8.7），可在 .env 中覆盖
+models:
+  classify: ${LLM_MODEL_CHEAP:-gpt-4o-mini}
+  extract: ${LLM_MODEL_CHEAP:-gpt-4o-mini}
+  cluster: ${LLM_MODEL_MAIN:-gpt-4o}
+  competitor: ${LLM_MODEL_MAIN:-gpt-4o}
+  evaluate: ${LLM_MODEL_MAIN:-gpt-4o}
+  report: ${LLM_MODEL_CHEAP:-gpt-4o-mini}

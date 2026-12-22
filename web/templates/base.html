@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}GOI{% endblock %} · 需求发现系统</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav class="topnav">
+  <span class="brand">GOI</span>
+  <a href="/">仪表盘</a>
+  <a href="/runs">运行</a>
+  <a href="/scheduler">定时任务</a>
+  <a href="/opportunities">机会</a>
+  <a href="/radar">雷达</a>
+  <a href="/documents">证据</a>
+  <a href="/reports">报告</a>
+  <a href="/config/sources">配置</a>
+  <a href="/env">环境变量</a>
+  <a href="/logout" class="right">退出</a>
+</nav>
+<main>
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

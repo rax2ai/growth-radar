@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>初始化 · GOI</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="auth-page">
+<div class="auth-card">
+  <h1>GOI 初始化</h1>
+  <p class="muted">首次运行，请创建管理员账号。凭据哈希存储于本地数据库。</p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post" action="/setup">
+    <label>用户名<input name="username" required minlength="2" autocomplete="username"></label>
+    <label>密码（至少 10 位）<input name="password" type="password" required minlength="10" autocomplete="new-password"></label>
+    <button type="submit">创建并进入</button>
+  </form>
+</div>
+</body>
+</html>

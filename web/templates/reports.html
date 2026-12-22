@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}报告{% endblock %}
+{% block content %}
+<h1>每周机会报告</h1>
+<p><a class="btn" href="/runs">生成新报告（运行 report 任务）</a></p>
+<table>
+  <tr><th>文件</th><th>大小</th><th>修改时间</th><th></th></tr>
+  {% for f in files %}
+  <tr>
+    <td>{{ f.name }}</td>
+    <td>{{ (f.size / 1024) | round(1) }} KB</td>
+    <td>{{ f.mtime | round | int }}</td>
+    <td><a href="/reports/{{ f.name }}">查看</a></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4" class="muted">暂无报告，先在「运行」页执行 report 任务。</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

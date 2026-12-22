@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Issue {{ week }}{% endblock %}
+{% block content %}
+<h1>Issue {{ week }}{% if is_latest %} <span class="badge">latest</span>{% endif %}</h1>
+<p class="muted">{{ cards|length }} picks this week, ranked by weekly star growth.</p>
+{% include "cards.html" %}
+{% endblock %}

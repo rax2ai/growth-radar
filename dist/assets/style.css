@@ -1,0 +1,42 @@
+:root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --accent:#2563eb; --bg:#fff; }
+* { box-sizing: border-box; }
+body { margin:0; color:var(--ink); background:var(--bg);
+  font:16px/1.65 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.topnav { display:flex; gap:16px; align-items:center; padding:12px 20px;
+  border-bottom:1px solid var(--line); flex-wrap:wrap; }
+.topnav .brand { font-weight:700; font-size:18px; color:var(--ink); }
+.topnav .right { margin-left:auto; }
+main { max-width:860px; margin:0 auto; padding:24px 20px; }
+footer { max-width:860px; margin:40px auto 0; padding:20px;
+  border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+.hero { padding:24px 0; }
+.hero h1 { font-size:26px; line-height:1.35; }
+.stats { display:flex; gap:20px; flex-wrap:wrap; margin:16px 0; }
+.stats strong { font-size:20px; }
+.stats span { color:var(--muted); }
+.btn, .subscribe a.btn { display:inline-block; background:var(--accent); color:#fff;
+  padding:10px 18px; border-radius:8px; font-weight:600; }
+.btn:hover { text-decoration:none; opacity:.9; }
+.card { border:1px solid var(--line); border-radius:10px; padding:16px 18px;
+  margin:16px 0; }
+.card h3 { margin:0 0 6px; font-size:17px; }
+.muted { color:var(--muted); }
+.badge { font-size:12px; padding:2px 8px; border-radius:10px;
+  background:#eef2ff; color:#3730a3; vertical-align:middle; }
+.badge-build_adjacent { background:#ecfdf5; color:#047857; }
+.badge-watch { background:#fffbeb; color:#b45309; }
+.badge-skip { background:#f3f4f6; color:#6b7280; }
+.tag { font-size:12px; padding:2px 8px; border-radius:10px; background:#f3f4f6;
+  color:var(--muted); }
+.spark { display:block; margin:8px 0; }
+dl { margin:8px 0 0; }
+dt { font-weight:600; margin-top:8px; }
+dd { margin:2px 0 0; }
+table { width:100%; border-collapse:collapse; margin:16px 0; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+th { color:var(--muted); font-weight:600; }
+.review-hit { color:#047857; font-weight:600; }
+.review-miss { color:#b91c1c; }
+.issue-list { line-height:2; }

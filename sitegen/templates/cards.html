@@ -1,0 +1,28 @@
+{% for c in cards %}
+{% set ins = c.ins %}
+<article class="card">
+  <h3>
+    <a href="{{ c.repo_path }}">{{ ins.full_name }}</a>
+    <span class="muted">★{{ ins.stars or '—' }}
+      {% if ins.weekly_growth is not none %}(+{{ '%.0f'|format(ins.weekly_growth) }}/wk){% endif %}
+    </span>
+    <span class="badge badge-{{ ins.verdict }}">{{ verdict_label.get(ins.verdict, ins.verdict) }}</span>
+    {% if ins.language %}<span class="tag">{{ ins.language }}</span>{% endif %}
+  </h3>
+  {% if ins.description %}<p class="muted">{{ ins.description }}</p>{% endif %}
+  {{ c.spark | safe }}
+  {% if ins.inspiration %}<p><strong>💡 Idea:</strong> {{ ins.inspiration }}</p>{% endif %}
+  <details>
+    <summary>Full analysis</summary>
+    <dl>
+      {% if ins.problem_solved %}<dt>Problem it solves</dt><dd>{{ ins.problem_solved }}</dd>{% endif %}
+      {% if ins.why_now %}<dt>Why it's hot now</dt><dd>{{ ins.why_now }}</dd>{% endif %}
+      {% if ins.transferable_form %}<dt>Transferable form</dt><dd>{{ ins.transferable_form }}</dd>{% endif %}
+      {% if ins.blind_spots %}<dt>Blind spots / angles</dt><dd>{{ ins.blind_spots }}</dd>{% endif %}
+      {% if ins.feasibility_for_solo %}<dt>Solo feasibility (1–3 h/week)</dt><dd>{{ ins.feasibility_for_solo }}</dd>{% endif %}
+    </dl>
+  </details>
+</article>
+{% else %}
+<p class="muted">Nothing this week.</p>
+{% endfor %}

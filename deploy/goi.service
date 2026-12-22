@@ -1,0 +1,25 @@
+# GOI Web 服务 systemd 单元（ECS 部署用）
+# 用法：sudo cp goi.service /etc/systemd/system/ && sudo systemctl enable --now goi
+# 前提：项目位于 /opt/goi，虚拟环境在 /opt/goi/.venv
+
+[Unit]
+Description=GOI 需求发现系统 Web 服务
+After=network.target
+
+[Service]
+Type=simple
+User=goi
+WorkingDirectory=/opt/goi
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/goi/.venv/bin/python main.py web --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+
+# 安全加固
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

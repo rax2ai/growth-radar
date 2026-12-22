@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}配置 · {{ name }}{% endblock %}
+{% block content %}
+<h1>配置：{{ filename }}</h1>
+<p class="muted">保存前自动备份为 {{ filename }}.bak；YAML 语法校验通过才会写入。</p>
+<div class="tabs">
+  {% for key, fname in [('sources','sources.yaml'),('keywords','keywords.yaml'),('scoring','scoring.yaml'),('budget','budget.yaml')] %}
+  <a href="/config/{{ key }}" class="{{ 'active' if key == name }}">{{ fname }}</a>
+  {% endfor %}
+</div>
+{% if saved %}<p class="ok">已保存。</p>{% endif %}
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="/config/{{ name }}">
+  <input type="hidden" name="csrf" value="{{ csrf_token(request) }}">
+  <textarea name="content" rows="32" spellcheck="false">{{ content }}</textarea>
+  <button type="submit">保存</button>
+</form>
+{% endblock %}

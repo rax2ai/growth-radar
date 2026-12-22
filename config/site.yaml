@@ -1,0 +1,18 @@
+# 公开内容站配置（V0.4）
+# 生成：python main.py sitegen [--push]
+# 部署：dist/ 目录即 git 工作区，push 后由 Cloudflare Pages / Vercel 自动构建
+
+site:
+  name: "GitHub Growth Radar"
+  tagline: "Side-hustle ideas from GitHub's fastest-growing repos, weekly."
+  # 绑定自定义域名后改成正式地址（影响 RSS/sitemap/canonical，结尾不要带 /）
+  base_url: "https://rax2ai.github.io/growth-radar"
+
+subscribe:
+  # 在 Beehiiv 后台 Audience → Subscribe Forms 复制嵌入代码粘贴到这里（多行用 | 保持缩进）
+  # 留空则首页显示 RSS 订阅按钮作为兜底
+  embed_html: ""
+
+deploy:
+  # sitegen --push 时提交信息前缀
+  commit_message_prefix: "site update"

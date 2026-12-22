@@ -1,0 +1,27 @@
+# Caddy 反向代理配置（自动签发 HTTPS 证书，推荐）
+# 用法：替换域名后放入 /etc/caddy/Caddyfile，sudo systemctl reload caddy
+#
+# GOI 监听在 127.0.0.1:8000，不直接暴露公网；
+# 由 Caddy 终结 TLS 并转发，这是最小暴露面的部署方式。
+
+goi.example.com {
+    reverse_proxy 127.0.0.1:8000
+
+    # 安全响应头
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy strict-origin-when-cross-origin
+        -Server
+    }
+
+    # 登录接口限流，防爆破
+    @login path /login
+    rate_limit @login {remote.ip} 10r/m
+}
+
+# 如果暂时没有域名，可先用自签名 + IP 访问：
+# :443 {
+#     tls internal
+#     reverse_proxy 127.0.0.1:8000
+# }

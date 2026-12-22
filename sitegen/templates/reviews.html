@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}30-Day Reviews{% endblock %}
+{% block content %}
+<h1>30-Day Reviews</h1>
+<p class="muted">We don't just publish calls — we grade them.
+   Every project marked <strong>🛠 Build adjacent</strong> gets re-checked 30 days later:
+   did the star growth hold up? 🎯 confirmed = +20% stars, ➖ flat, ❌ missed.</p>
+<table>
+  <tr><th>Repo</th><th>Issue</th><th>★ then</th><th>★ now</th><th>Outcome</th></tr>
+  {% for r in reviews %}
+  <tr>
+    <td><a href="{{ base_path }}/repos/{{ r.row.full_name }}/">{{ r.row.full_name }}</a></td>
+    <td><a href="{{ base_path }}/issues/{{ r.row.week }}/">{{ r.row.week }}</a></td>
+    <td>{{ r.row.stars_then or '—' }}</td>
+    <td>{{ r.row.stars_now if r.row.stars_now is not none else '—' }}</td>
+    <td class="review-{{ r.key }}">{{ r.label }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5" class="muted">No reviews due yet — first calls get graded 30 days after publication.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,72 @@
+name: weekly-radar
+
+on:
+  schedule:
+    - cron: '0 1 * * 6'    # 每周六 UTC 01:00（北京 09:00）
+  workflow_dispatch: {}    # 支持 Actions 页面 / API 手动触发
+
+permissions:
+  contents: write          # 允许把 dist/ 和 data/radar.db 提交回仓库
+  pages: write             # 发布到 GitHub Pages
+  id-token: write          # deploy-pages OIDC
+
+concurrency:
+  group: weekly-radar      # 防止手动触发与定时任务并发写库
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Radar pipeline (collect -> analyze -> sitegen)
+        env:
+          # 雷达专用库：随仓库提交，跨周保留快照（与本地 goi.db 互不影响）
+          GOI_DB_PATH: data/radar.db
+          # Actions 内置 token：同仓库 1000 次/小时，足够分桶轮询
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 在仓库 Settings -> Secrets and variables -> Actions 配置
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL_MAIN: ${{ vars.LLM_MODEL_MAIN }}
+          LLM_MODEL_CHEAP: ${{ vars.LLM_MODEL_CHEAP }}
+        run: |
+          python main.py radar-collect
+          python main.py radar-analyze
+          python main.py sitegen --output dist
+
+      - name: Commit site and radar DB
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add dist data/radar.db
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "weekly radar $(date -u +'%Y-%m-%d')"
+            git push
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

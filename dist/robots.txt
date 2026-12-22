@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rax2ai.github.io/growth-radar/sitemap.xml

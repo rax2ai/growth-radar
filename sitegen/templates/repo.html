@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ repo_row.full_name }}{% endblock %}
+{% block content %}
+<h1><a href="{{ repo_row.url }}" target="_blank" rel="noopener">{{ repo_row.full_name }}</a></h1>
+<p class="muted">
+  ★{{ repo_row.stars }} · forks {{ repo_row.forks }}
+  {% if repo_row.language %} · {{ repo_row.language }}{% endif %}
+  {% if repo_row.repo_created_at %} · created {{ repo_row.repo_created_at[:10] }}{% endif %}
+</p>
+{% if repo_row.description %}<p>{{ repo_row.description }}</p>{% endif %}
+{{ spark | safe }}
+{% if snaps %}
+<p class="muted">Star history: {{ snaps[0].stars }} ({{ snaps[0].captured_at[:10] }})
+   → {{ snaps[-1].stars }} ({{ snaps[-1].captured_at[:10] }}), {{ snaps|length }} snapshots.</p>
+{% endif %}
+
+<h2>Radar analyses</h2>
+{% for ins in insights %}
+<article class="card">
+  <h3>{{ ins.week }} <span class="badge badge-{{ ins.verdict }}">{{ verdict_label.get(ins.verdict, ins.verdict) }}</span></h3>
+  {% if ins.inspiration %}<p><strong>💡 Idea:</strong> {{ ins.inspiration }}</p>{% endif %}
+  <details>
+    <summary>Full analysis</summary>
+    <dl>
+      {% if ins.problem_solved %}<dt>Problem it solves</dt><dd>{{ ins.problem_solved }}</dd>{% endif %}
+      {% if ins.why_now %}<dt>Why it's hot now</dt><dd>{{ ins.why_now }}</dd>{% endif %}
+      {% if ins.transferable_form %}<dt>Transferable form</dt><dd>{{ ins.transferable_form }}</dd>{% endif %}
+      {% if ins.blind_spots %}<dt>Blind spots / angles</dt><dd>{{ ins.blind_spots }}</dd>{% endif %}
+      {% if ins.feasibility_for_solo %}<dt>Solo feasibility</dt><dd>{{ ins.feasibility_for_solo }}</dd>{% endif %}
+    </dl>
+  </details>
+</article>
+{% else %}
+<p class="muted">Tracked but not analyzed yet.</p>
+{% endfor %}
+{% endblock %}

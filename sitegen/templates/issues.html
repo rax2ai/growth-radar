@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}All issues{% endblock %}
+{% block content %}
+<h1>All issues</h1>
+<ul class="issue-list">
+  {% for w in weeks %}
+  <li><a href="{{ base_path }}/issues/{{ w }}/">{{ w }}</a>{% if loop.first %} <span class="badge">latest</span>{% endif %}</li>
+  {% else %}
+  <li class="muted">No issues yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

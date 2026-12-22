@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>{{ site_name }}</title>
+<link>{{ base_url }}/</link>
+<description>{{ tagline }}</description>
+<language>en</language>
+<atom:link href="{{ base_url }}/rss.xml" rel="self" type="application/rss+xml"/>
+{% for week, rows in rss_items %}
+<item>
+<title>Issue {{ week }}</title>
+<link>{{ base_url }}/issues/{{ week }}/</link>
+<description>{{ rows|length if rows else 0 }} picks this week.</description>
+<guid>{{ base_url }}/issues/{{ week }}/</guid>
+</item>
+{% endfor %}
+</channel>
+</rss>

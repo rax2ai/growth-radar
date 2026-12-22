@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h1>About &amp; methodology</h1>
+<p>{{ site_name }} tracks fast-growing open-source projects on GitHub and turns them
+   into side-hustle inspiration for solo builders.</p>
+<h2>How picks are made</h2>
+<ol>
+  <li><strong>Snapshots.</strong> Once a week we poll the GitHub Search API across
+      star buckets (100–500, 500–2k, 2k–10k, 10k+) plus newly-created repos,
+      storing a star snapshot per repo.</li>
+  <li><strong>Growth diff.</strong> Weekly star growth is computed from snapshot deltas —
+      absolute stars are a lagging metric; growth is the signal.</li>
+  <li><strong>Analysis.</strong> Top growers are analyzed (README excerpt + recent issue
+      titles as evidence) on five questions: problem solved, why now, transferable
+      form, blind spots, and feasibility for a solo builder with 1–3 hours/week.</li>
+  <li><strong>Accountability.</strong> Every 🛠 build-adjacent call is re-graded publicly
+      after 30 days — see <a href="{{ base_path }}/reviews/">30-Day Reviews</a>.</li>
+</ol>
+<h2>Editorial policy</h2>
+<ul>
+  <li>Star data comes from the public GitHub API; growth figures are computed from our own snapshots.</li>
+  <li>Analysis is AI-assisted and human-filtered; low-signal repos (kernels, big frameworks) are excluded.</li>
+  <li>Nothing here is financial or business advice. Build at your own risk.</li>
+</ul>
+<p class="muted">{{ stats.repos }} repos under watch · {{ stats.issues }} issues published ·
+   {{ stats.build_adjacent }} build-adjacent calls to date.</p>
+{% endblock %}

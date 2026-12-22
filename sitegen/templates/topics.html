@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Topics{% endblock %}
+{% block content %}
+<h1>Topics</h1>
+<p class="muted">Analyzed projects grouped by primary language.</p>
+{% for lang, rows in topics.items() %}
+<h2>{{ lang }} <span class="muted">({{ rows|length }})</span></h2>
+<ul>
+  {% for ins in rows %}
+  <li><a href="{{ base_path }}/repos/{{ ins.full_name }}/">{{ ins.full_name }}</a>
+      <span class="muted">★{{ ins.stars or '—' }} · {{ ins.week }} ·
+      {{ verdict_label.get(ins.verdict, ins.verdict) }}</span></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted">No data yet.</p>
+{% endfor %}
+{% endblock %}

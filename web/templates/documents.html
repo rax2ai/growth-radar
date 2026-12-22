@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}证据{% endblock %}
+{% block content %}
+<h1>原始证据（documents）</h1>
+<form method="get" action="/documents" class="inline-form">
+  <input name="source" value="{{ source }}" placeholder="按来源过滤，如 hackernews">
+  <button type="submit">过滤</button>
+</form>
+<table>
+  <tr><th>ID</th><th>来源</th><th>标题</th><th>入库方式</th><th>已分析</th><th>采集时间</th></tr>
+  {% for d in documents %}
+  <tr>
+    <td>{{ d.id }}</td>
+    <td>{{ d.source_name }}</td>
+    <td class="title-cell">
+      {% if d.url %}<a href="{{ d.url }}" target="_blank" rel="noopener">{{ (d.title or d.url)[:80] }}</a>
+      {% else %}{{ (d.title or '')[:80] }}{% endif %}
+    </td>
+    <td>{{ d.ingestion_method }}</td>
+    <td>{{ '✓' if d.processed else '—' }}</td>
+    <td class="muted">{{ d.collected_at }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="muted">暂无数据</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

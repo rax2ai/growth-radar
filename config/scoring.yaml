@@ -1,0 +1,27 @@
+# GOI 评分模型配置（方案文档 §9）
+# 每个维度 0~5 分，加权求和后归一到 0~25。
+
+demand_model:
+  weights:
+    user_reach: 0.20        # 用户覆盖面
+    frequency: 0.20         # 问题发生频率
+    severity: 0.25          # 痛点严重程度
+    solution_gap: 0.20      # 现有方案缺陷
+    payment_evidence: 0.15  # 付费证据
+
+feasibility_model:
+  weights:
+    mvp_cost: 0.25          # MVP 开发成本（越低成本越高分）
+    acquisition: 0.25       # 获客难度（越容易越高分）
+    maintenance: 0.20       # 维护成本（越低越高分）
+    competition: 0.15       # 竞争压力（越小越高分）
+    revenue_potential: 0.15 # 收入潜力
+
+# 初筛阈值（方案文档 §9.4，初期工作规则，后续按验证结果调整）
+thresholds:
+  interview_min: 20    # 20~25：优先安排客户访谈和付费测试
+  observe_min: 15      # 15~19：继续收集证据
+  # 低于 observe_min：暂时观察，不建议投入开发
+
+# §9.3 规则：独立来源数 < min_independent_sources 的机会不得进入访谈档
+min_independent_sources_for_interview: 2

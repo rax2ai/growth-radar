@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}仪表盘{% endblock %}
+{% block content %}
+<h1>仪表盘</h1>
+
+<div class="cards">
+  <div class="card"><div class="num">{{ stats.documents }}</div><div class="label">文档（保留 {{ stats.documents_kept }}）</div></div>
+  <div class="card"><div class="num">{{ stats.pain_points }}</div><div class="label">痛点</div></div>
+  <div class="card"><div class="num">{{ stats.opportunities }}</div><div class="label">机会</div></div>
+  <div class="card"><div class="num">{{ stats.evaluations }}</div><div class="label">评估</div></div>
+  <div class="card"><div class="num">${{ stats.month_spend_usd }}</div><div class="label">本月 LLM 成本</div></div>
+  <div class="card"><div class="num">{{ 'LLM' if llm_mode else '离线' }}</div><div class="label">分析模式</div></div>
+</div>
+
+{% if running_tasks %}
+<div class="notice">正在运行的任务：{{ running_tasks | join('、') }} — <a href="/runs">查看进度</a></div>
+{% endif %}
+
+<h2>定时任务</h2>
+<table>
+  <tr><th>任务</th><th>说明</th><th>下次运行</th></tr>
+  {% for name, desc in schedulable.items() %}
+  <tr>
+    <td>{{ name }}</td><td>{{ desc }}</td>
+    <td>{{ next_runs.get(name) or '未启用' }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<p><a class="btn" href="/scheduler">调整频率</a></p>
+
+<h2>最近任务</h2>
+<table>
+  <tr><th>类型</th><th>来源</th><th>状态</th><th>抓取</th><th>入库</th><th>开始时间</th><th>错误</th></tr>
+  {% for job in recent_jobs %}
+  <tr>
+    <td>{{ job.job_type }}</td><td>{{ job.source }}</td>
+    <td class="status-{{ job.status }}">{{ job.status }}</td>
+    <td>{{ job.items_in }}</td><td>{{ job.items_saved }}</td>
+    <td>{{ job.started_at }}</td>
+    <td class="muted">{{ (job.error or '')[:60] }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted">暂无记录</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

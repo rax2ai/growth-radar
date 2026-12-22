@@ -1,0 +1,62 @@
+[
+  {
+    "source": "demo_seed",
+    "external_id": "demo-001",
+    "url": "https://news.ycombinator.com/item?id=demo001",
+    "title": "Ask HN: How do you handle invoice management as a freelancer?",
+    "content": "I spend hours every week on invoice management for my freelance clients. I wish there was a tool that could just pull my tracked hours and generate invoices automatically. Everything I found is too expensive for a solo freelancer or too complicated to set up. I ended up using a spreadsheet and manually copy-pasting numbers, which is tedious and error-prone. I would pay $10/month for something that just works.",
+    "author": "demo_user1",
+    "published_at": "2026-10-28 09:00:00",
+    "ingestion_method": "api"
+  },
+  {
+    "source": "demo_seed",
+    "external_id": "demo-002",
+    "url": "https://community.example.com/t/invoicing-pain/1234",
+    "title": "Invoicing is killing my productivity",
+    "content": "Same problem here. My workaround is a Notion template plus manual PDF export every Friday. It takes about 2 hours weekly. I tried three invoicing apps but they all want $20-30/month and are built for agencies with teams, not for one person. Looking for a tool that is simple and cheap.",
+    "author": "demo_user2",
+    "published_at": "2026-10-29 14:30:00",
+    "ingestion_method": "rss"
+  },
+  {
+    "source": "demo_seed",
+    "external_id": "demo-003",
+    "url": "https://github.com/demo/timetracker/issues/42",
+    "title": "Feature request: generate invoices from tracked time",
+    "content": "Feature request: it would be nice if the app could generate invoices directly from tracked hours. Right now I have to export CSV and manually re-enter everything into my invoicing software. This is a repetitive task every single week.",
+    "author": "demo_user3",
+    "published_at": "2026-10-30 08:15:00",
+    "ingestion_method": "api"
+  },
+  {
+    "source": "demo_seed",
+    "external_id": "demo-004",
+    "url": "https://forum.example.com/t/social-media-scheduling/5678",
+    "title": "Social media scheduling for multiple clients is a mess",
+    "content": "I manage social media for 4 small business clients and scheduling posts across platforms is so time consuming. The tools I found are either too expensive per client seat or lack basic approval workflows. Any recommendations for something lightweight? Happy to pay if it actually saves me the copy-paste nightmare.",
+    "author": "demo_user4",
+    "published_at": "2026-10-31 11:00:00",
+    "ingestion_method": "rss"
+  },
+  {
+    "source": "demo_seed",
+    "external_id": "demo-005",
+    "url": "https://lobste.rs/s/demo005",
+    "title": "Show: A tiny CLI for renaming files",
+    "content": "I built a small CLI tool over the weekend to batch-rename files with regex. Mostly posting for feedback on the flag design.",
+    "author": "demo_user5",
+    "published_at": "2026-11-01 10:00:00",
+    "ingestion_method": "rss"
+  },
+  {
+    "source": "demo_seed",
+    "external_id": "demo-006",
+    "url": "https://community.example.com/t/email-overload/9999",
+    "title": "Email management is out of control",
+    "content": "I get 200+ emails a day for client support and spend 3 hours every day just sorting them. Existing tools are too complicated for a one-person business. I wish there was a tool that auto-drafts replies for common questions. Is there a tool for this that doesn't cost enterprise prices?",
+    "author": "demo_user6",
+    "published_at": "2026-11-01 16:45:00",
+    "ingestion_method": "email_alert"
+  }
+]

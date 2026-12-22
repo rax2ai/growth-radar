@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}定时任务{% endblock %}
+{% block content %}
+<h1>定时任务</h1>
+<p class="muted">配置持久化于数据库，重启自动恢复。建议节奏：collect 每天一次；analyze/cluster/evaluate/report 每周批量一次（详见方案 §10.2）。</p>
+{% if saved %}<p class="ok">已保存并重新调度。</p>{% endif %}
+
+<table class="sched-table">
+  <tr><th>任务</th><th>启用</th><th>频率</th><th>参数</th><th>下次运行</th><th></th></tr>
+  {% for name, desc in schedulable.items() %}
+  {% set cfg = configs[name] %}
+  <tr>
+  <form method="post" action="/scheduler/{{ name }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token(request) }}">
+    <td><strong>{{ name }}</strong><br><span class="muted">{{ desc }}</span></td>
+    <td><input type="checkbox" name="enabled" {{ 'checked' if cfg.enabled }}></td>
+    <td>
+      <select name="mode">
+        <option value="interval" {{ 'selected' if cfg.mode == 'interval' }}>每隔 N 小时</option>
+        <option value="daily" {{ 'selected' if cfg.mode == 'daily' }}>每天定时</option>
+        <option value="weekly" {{ 'selected' if cfg.mode == 'weekly' }}>每周定时</option>
+      </select>
+    </td>
+    <td class="params">
+      每 <input type="number" name="every_hours" value="{{ cfg.get('every_hours', 24) }}" min="1" max="168"> 小时 ·
+      周 <input type="number" name="day_of_week" value="{{ cfg.get('day_of_week', 5) }}" min="0" max="6" title="0=周一 6=周日"> ·
+      <input type="number" name="hour" value="{{ cfg.get('hour', 7) }}" min="0" max="23">:<input type="number" name="minute" value="{{ cfg.get('minute', 0) }}" min="0" max="59">
+    </td>
+    <td>{{ next_runs.get(name) or '—' }}</td>
+    <td><button type="submit">保存</button></td>
+  </form>
+  </tr>
+  {% endfor %}
+</table>
+<p class="muted">day_of_week：0=周一 … 5=周六 6=周日。时区 Asia/Shanghai。</p>
+{% endblock %}

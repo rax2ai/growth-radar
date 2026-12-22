@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="hero">
+  <h1>{{ tagline }}</h1>
+  <p class="muted">Weekly scan of GitHub's fastest-growing open-source projects,
+     analyzed for what a solo builder can learn — and build next.
+     Every pick is data-backed (real star snapshots, no hype),
+     and every "build adjacent" call gets a public 30-day review.</p>
+  <div class="stats">
+    <span><strong>{{ stats.issues }}</strong> issues</span>
+    <span><strong>{{ stats.repos }}</strong> repos tracked</span>
+    <span><strong>{{ stats.insights }}</strong> analyses</span>
+    <span><strong>{{ stats.build_adjacent }}</strong> build-adjacent calls</span>
+  </div>
+  {% if subscribe_embed %}
+  <div class="subscribe">{{ subscribe_embed | safe }}</div>
+  {% else %}
+  <p class="subscribe"><a class="btn" href="{{ base_path }}/rss.xml">Subscribe via RSS</a></p>
+  {% endif %}
+</header>
+
+{% if latest_week %}
+<h2>Latest issue · {{ latest_week }} <a href="{{ base_path }}/issues/{{ latest_week }}/" class="muted">permalink →</a></h2>
+{% include "cards.html" %}
+{% else %}
+<p class="muted">No issues yet — the radar publishes weekly once enough data accumulates.</p>
+{% endif %}
+
+<p class="muted"><a href="{{ base_path }}/issues/">Browse all {{ stats.issues }} issues →</a></p>
+{% endblock %}

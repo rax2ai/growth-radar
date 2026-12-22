@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Privacy{% endblock %}
+{% block content %}
+<h1>Privacy policy</h1>
+<h2>What we collect</h2>
+<ul>
+  <li><strong>Email address</strong> — only if you subscribe to the newsletter.
+      Subscriptions are processed and stored by our email service provider
+      (Beehiiv Inc.); this website itself does not store your email.</li>
+  <li><strong>Nothing else.</strong> This is a static website: no cookies, no analytics
+      trackers, no fingerprinting.</li>
+</ul>
+<h2>What we do with it</h2>
+<ul>
+  <li>Send you the weekly issue you subscribed to. That's it — no ads, no list selling.</li>
+  <li>Every email contains a one-click unsubscribe link; unsubscribing deletes you
+      from future mailings immediately.</li>
+</ul>
+<h2>Your rights</h2>
+<p>You can request a copy or deletion of your data at any time by replying to any
+   issue email. Deletion requests are honored within 30 days (usually much faster).</p>
+<h2>Public data</h2>
+<p>Repository statistics shown on this site come from GitHub's public API and relate
+   to open-source projects, not individuals.</p>
+<p class="muted">Last updated: {{ generated_at }}</p>
+{% endblock %}

@@ -1,0 +1,128 @@
+# GOI 数据源配置
+# authorization_status 枚举：official_api / official_free_tool / rss_public /
+#   manual_only / archive_dataset / third_party_paid / suspended
+# 每个来源必须登记 fallback_plan（失效预案），见方案文档 §4.4
+
+hackernews:
+  enabled: true
+  type: official_api
+  authorization_status: official_api
+  base_url: https://hacker-news.firebaseio.com/v0
+  algolia_search_url: https://hn.algolia.com/api/v1/search
+  fetch_ask: true
+  fetch_show: true
+  stories_per_run: 30
+  comments_per_story: 5
+  weight: high
+  fallback_plan: hn.algolia.com 检索 + 手动浏览
+
+github:
+  enabled: true
+  type: official_api
+  authorization_status: official_api
+  api_url: https://api.github.com
+  # token 从环境变量 GITHUB_TOKEN 读取（可选，匿名 60 次/小时）
+  repos:
+    - n8n-io/n8n
+    - activepieces/activepieces
+    - calcom/cal.com
+  issues_per_repo: 50
+  include_comments: false
+  weight: high
+  fallback_plan: 手动浏览 GitHub Issues
+
+rss_feeds:
+  - name: n8n_community
+    enabled: true
+    type: discourse_rss
+    url: https://community.n8n.io/c/feature-requests.rss
+    authorization_status: rss_public
+    weight: high
+    fallback_plan: 手动浏览 + GitHub n8n issues
+
+  - name: make_community
+    enabled: true
+    type: discourse_rss
+    url: https://community.make.com/latest.rss
+    authorization_status: rss_public
+    weight: high
+    fallback_plan: 手动浏览
+
+  - name: ghost_forum
+    enabled: true
+    type: discourse_rss
+    url: https://forum.ghost.org/latest.rss
+    authorization_status: rss_public
+    weight: medium
+    fallback_plan: 手动浏览
+
+  - name: obsidian_forum
+    enabled: true
+    type: discourse_rss
+    url: https://forum.obsidian.md/latest.rss
+    authorization_status: rss_public
+    weight: medium
+    fallback_plan: 手动浏览
+
+  - name: lobsters
+    enabled: true
+    type: rss
+    url: https://lobste.rs/rss
+    authorization_status: rss_public
+    weight: medium
+    fallback_plan: HN 已覆盖大部分重叠话题
+
+  - name: wordpress_support_woocommerce
+    enabled: false   # 按需开启：选定赛道后替换为头部插件支持 feed
+    type: rss
+    url: https://wordpress.org/support/plugin/woocommerce/feed/
+    authorization_status: rss_public
+    weight: high
+    fallback_plan: 手动浏览支持区
+
+# ============ GitHub 高增长雷达（V0.3） ============
+# 定位：发现高增长项目 → 分析启发副业思路（与需求证据管道互补）
+# 频率：建议每周 radar-collect 一次，随后 radar-analyze
+github_radar:
+  enabled: true
+  type: official_api
+  authorization_status: official_api
+  api_url: https://api.github.com
+  # token 复用环境变量 GITHUB_TOKEN（匿名时 Search API 限流 10 次/分，请求更慢）
+  # star 分桶：Search API 单次最多返回 1000 条，按区间分桶监控各档位头部
+  star_buckets:
+    - [100, 500]
+    - [500, 2000]
+    - [2000, 10000]
+    - [10000, null]     # null = 上不封顶（旗舰项目）
+  per_bucket_limit: 200
+  # 新仓库捕捉：最近 N 天创建 且 star >= M
+  new_repo_days: 14
+  new_repo_min_stars: 20
+  new_repo_limit: 100
+  # request_interval_seconds: 7    # 不设置则自动：匿名 7 秒，有 token 2.5 秒
+  min_weekly_growth: 30            # 进入分析队列的周增速下限（star/周）
+  analyze_top_n: 10                # 每周最多分析的项目数（控制 LLM 成本）
+  weight: medium
+  fallback_plan: 手动浏览 GitHub Trending
+
+f5bot:
+  enabled: false   # 注册 F5Bot 并配置好告警邮箱后开启
+  type: email_alert
+  authorization_status: official_free_tool
+  mode: imap            # imap 或 eml_dir（离线导入 .eml）
+  imap_host: imap.example.com
+  imap_port: 993
+  # 账号密码从环境变量 F5BOT_IMAP_USER / F5BOT_IMAP_PASSWORD 读取
+  imap_folder: INBOX
+  eml_dir: demo/eml
+  sender_filter: f5bot
+  weight: high
+  fallback_plan: Reddit Pro 人工巡检
+
+# Reddit 官方 API：申请通道已于 2026-10-31 关闭。
+# 保留槽位：未来取得书面授权后填 enabled: true 并实现 collectors/reddit_api.py
+reddit_api:
+  enabled: false
+  authorization_status: suspended
+  note: 公共 API 新申请已关闭（2026-10-31），2027-03 终止公共访问；不使用 .rss（2026-11-13 停用）

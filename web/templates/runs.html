@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}运行{% endblock %}
+{% block content %}
+<h1>运行任务</h1>
+<p class="muted">同一任务不可并发重入；任务日志在下方实时刷新。</p>
+<div class="task-grid">
+  {% for name, desc in tasks.items() %}
+  <form method="post" action="/runs/{{ name }}" class="task-card" id="form-{{ name }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token(request) }}">
+    <strong>{{ name }}</strong>
+    <span class="muted">{{ desc }}</span>
+    <button type="submit" {% if name in status.running %}disabled{% endif %}>
+      {{ '运行中…' if name in status.running else '立即运行' }}
+    </button>
+  </form>
+  {% endfor %}
+</div>
+
+<h2>任务状态</h2>
+<pre id="task-log" class="log">加载中…</pre>
+
+<script>
+async function poll() {
+  const resp = await fetch('/api/tasks');
+  const data = await resp.json();
+  let text = '';
+  for (const [name, rec] of Object.entries(data.running)) {
+    text += `▶ ${name}（运行中，开始于 ${rec.started_at}）\n${rec.log.slice(-2000)}\n\n`;
+  }
+  for (const rec of data.history.slice(0, 5)) {
+    text += `${rec.status === 'success' ? '✓' : '✗'} ${rec.name} · ${rec.status} · ${rec.started_at}\n${(rec.log || '').slice(-1500)}\n\n`;
+  }
+  document.getElementById('task-log').textContent = text || '暂无任务记录';
+}
+poll();
+setInterval(poll, 3000);
+</script>
+{% endblock %}

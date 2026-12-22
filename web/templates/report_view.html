@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ filename }}{% endblock %}
+{% block content %}
+<p><a href="/reports">← 报告列表</a></p>
+<article class="report-body">
+{{ html_body | safe }}
+</article>
+{% endblock %}

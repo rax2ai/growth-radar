@@ -1,0 +1,9 @@
+.env
+data/*
+!data/radar.db
+reports/
+.venv/
+__pycache__/
+.pytest_cache/
+*.bak
+sitegen/dist/

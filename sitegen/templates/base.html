@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_name }}{% endblock %} · {{ site_name }}</title>
+  <meta name="description" content="{{ tagline }}">
+  <link rel="stylesheet" href="{{ base_path }}/assets/style.css">
+  <link rel="alternate" type="application/rss+xml" title="{{ site_name }}" href="{{ base_path }}/rss.xml">
+</head>
+<body>
+<nav class="topnav">
+  <a href="{{ base_path }}/" class="brand">{{ site_name }}</a>
+  <a href="{{ base_path }}/issues/">Issues</a>
+  <a href="{{ base_path }}/topics/">Topics</a>
+  <a href="{{ base_path }}/reviews/">30-Day Reviews</a>
+  <a href="{{ base_path }}/about/">About</a>
+  <a href="{{ base_path }}/rss.xml" class="right">RSS</a>
+</nav>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer>
+  <p>{{ tagline }}</p>
+  <p class="muted">Generated {{ generated_at }} · <a href="{{ base_path }}/privacy/">Privacy</a> ·
+     Data: GitHub REST API (public repos only)</p>
+</footer>
+</body>
+</html>

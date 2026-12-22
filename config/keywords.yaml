@@ -1,0 +1,102 @@
+# GOI 初始主题关键词（方案文档 §4.6）
+# 仅用于初始发现，不永久限制系统；系统应能发现分类之外的新需求。
+
+topics:
+  productivity:
+    keywords:
+      - manual work
+      - repetitive tasks
+      - time consuming
+      - workflow automation
+
+  personal_finance:
+    keywords:
+      - expense tracking
+      - budgeting
+      - invoice management
+
+  content_creation:
+    keywords:
+      - content repurposing
+      - video editing
+      - social media scheduling
+
+  small_business:
+    keywords:
+      - client management
+      - appointment scheduling
+      - inventory management
+
+  information_management:
+    keywords:
+      - document organization
+      - information overload
+      - email management
+
+  ecommerce:
+    keywords:
+      - product listing
+      - order management
+      - customer support
+
+# F5Bot 告警关键词（跨主题通用痛点句式，免费档 5 个槽位）
+f5bot_keywords:
+  - "I wish there was"
+  - "looking for a tool"
+  - "alternative to"
+  - "too expensive"
+  - "how do I automate"
+
+# 需求信号句式（离线启发式识别用，见方案文档 §3.1）
+signal_phrases:
+  seeking_solution:
+    - "looking for a tool"
+    - "any recommendations"
+    - "is there a tool"
+    - "is there an app"
+    - "what do you use"
+    - "suggestions for"
+  dissatisfaction:
+    - "too expensive"
+    - "too complicated"
+    - "frustrated with"
+    - "fed up with"
+    - "sick of"
+    - "hate that"
+    - "doesn't work"
+    - "missing feature"
+    - "lack of"
+  workaround:
+    - "i ended up"
+    - "my workaround"
+    - "i use excel"
+    - "manually"
+    - "i built a script"
+    - "i cobbled together"
+  unmet_need:
+    - "i wish there was"
+    - "why is there no"
+    - "someone should build"
+    - "would pay for"
+  payment_intent:
+    - "would pay"
+    - "willing to pay"
+    - "happy to pay"
+    - "worth paying"
+    - "i'd pay"
+    - "paid for"
+    - "budget for"
+  efficiency_problem:
+    - "time consuming"
+    - "waste of time"
+    - "hours every"
+    - "repetitive"
+    - "tedious"
+    - "manual process"
+    - "how do i automate"
+  feature_request:
+    - "feature request"
+    - "would be nice"
+    - "please add"
+    - "any plans to"
+    - "wishlist"

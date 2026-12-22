@@ -1,0 +1,59 @@
+# GOI 雷达 · 无服务器周刊流水线（GitHub Actions）
+# 放置位置：内容仓库 .github/workflows/weekly_radar.yml
+#
+# 工作原理：每周六 UTC 01:00（北京 09:00）GitHub 免费 runner 上跑完整管道——
+#   radar-collect（拉快照）→ radar-analyze（LLM 启发分析）→ sitegen（渲染静态站）
+# 生成的 dist/ 与雷达数据库 data/radar.db 提交回仓库，push 触发 Pages/Vercel 部署。
+#
+# 关键点：雷达数据库随仓库存续（radar 表数据量极小，MB 级），
+# Actions 的临时 runner 因此也能做跨周增速差分——这是"无服务器但有状态"的核心技巧。
+name: weekly-radar
+
+on:
+  schedule:
+    - cron: '0 1 * * 6'    # 每周六 UTC 01:00（北京 09:00）
+  workflow_dispatch: {}    # 支持 Actions 页面手动触发
+
+permissions:
+  contents: write          # 允许把 dist/ 和 data/radar.db 提交回仓库
+
+concurrency:
+  group: weekly-radar      # 防止手动触发与定时任务并发写库
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Radar pipeline (collect → analyze → sitegen)
+        env:
+          # 雷达专用库：随仓库提交，跨周保留快照（与本地 goi.db 互不影响）
+          GOI_DB_PATH: data/radar.db
+          # Actions 内置 token：同仓库 1000 次/小时，足够分桶轮询
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 在仓库 Settings → Secrets and variables → Actions 配置：
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL_MAIN: ${{ vars.LLM_MODEL_MAIN }}
+        run: |
+          python main.py radar-collect
+          python main.py radar-analyze
+          python main.py sitegen --output dist
+
+      - name: Commit site and radar DB
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add dist data/radar.db
+          git diff --cached --quiet && echo "无变化" || \
+            git commit -m "weekly radar $(date -u +'%Y-%m-%d')"
+          git push

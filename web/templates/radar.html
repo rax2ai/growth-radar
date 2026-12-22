@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}雷达{% endblock %}
+{% block content %}
+<h1>GitHub 高增长项目雷达</h1>
+<p class="muted">按 star 周增速发现高增长项目，分析其副业启发。与「机会」页互补：
+机会从痛点出发，雷达从已被验证的成功案例出发。在「运行」页手动触发
+radar-collect / radar-analyze，建议每周各一次。</p>
+
+<h2>副业启发分析（{{ insights|length }}）</h2>
+<form method="get" action="/radar" class="inline-form">
+  <input name="week" value="{{ week }}" placeholder="按周过滤，如 2026-W46">
+  <button type="submit">过滤</button>
+</form>
+{% for ins in insights %}
+<div class="card">
+  <h3>
+    {% if ins.url %}<a href="{{ ins.url }}" target="_blank" rel="noopener">{{ ins.full_name }}</a>
+    {% else %}{{ ins.full_name }}{% endif %}
+    <span class="muted">★{{ ins.stars }}
+      {% if ins.weekly_growth is not none %}（+{{ '%.0f'|format(ins.weekly_growth) }}/周）{% else %}（首周入榜）{% endif %}
+    </span>
+    {% if ins.verdict == 'build_adjacent' %}<span class="badge">🛠 值得做周边</span>
+    {% elif ins.verdict == 'skip' %}<span class="muted">⏭ 看看就好</span>
+    {% else %}<span class="muted">👀 观察</span>{% endif %}
+    {% if ins.analysis_method != 'llm' %}<span class="muted">（离线模板）</span>{% endif %}
+    <form method="post" action="/radar/exclude" class="inline-form" style="display:inline"
+          onsubmit="return confirm('剔除 {{ ins.full_name }}？后续雷达不再收录该项目。')">
+      <input type="hidden" name="csrf" value="{{ csrf_token(request) }}">
+      <input type="hidden" name="repo_name" value="{{ ins.full_name }}">
+      <button type="submit">剔除</button>
+    </form>
+  </h3>
+  <p class="muted">{{ ins.week }} · {{ ins.description or '' }}</p>
+  {% if ins.inspiration %}<p><strong>💡 副业启发：</strong>{{ ins.inspiration }}</p>{% endif %}
+  <details>
+    <summary>完整分析</summary>
+    <ul>
+      {% if ins.problem_solved %}<li><strong>解决的问题</strong>：{{ ins.problem_solved }}</li>{% endif %}
+      {% if ins.why_now %}<li><strong>为什么现在火</strong>：{{ ins.why_now }}</li>{% endif %}
+      {% if ins.transferable_form %}<li><strong>形态可迁移点</strong>：{{ ins.transferable_form }}</li>{% endif %}
+      {% if ins.blind_spots %}<li><strong>盲区/切入口</strong>：{{ ins.blind_spots }}</li>{% endif %}
+      {% if ins.feasibility_for_solo %}<li><strong>单人可行性</strong>：{{ ins.feasibility_for_solo }}</li>{% endif %}
+    </ul>
+  </details>
+</div>
+{% else %}
+<p class="muted">暂无分析结果。先运行 radar-collect 积累至少两周快照，再运行 radar-analyze。</p>
+{% endfor %}
+
+<h2>增速榜（监控池 {{ board|length }}）</h2>
+<form method="post" action="/radar/exclude-batch" id="batch-exclude-form"
+      onsubmit="return confirm('剔除选中的项目？后续雷达不再收录。')">
+  <input type="hidden" name="csrf" value="{{ csrf_token(request) }}">
+  <div class="inline-form" style="margin-bottom:8px">
+    <input name="reason" placeholder="剔除原因（可选，批量共用）" style="min-width:220px">
+    <button type="submit">批量剔除选中</button>
+  </div>
+  <table>
+    <tr>
+      <th><input type="checkbox" id="check-all" title="全选"
+                 onclick="document.querySelectorAll('.repo-check').forEach(c => c.checked = this.checked)"></th>
+      <th>仓库</th><th>语言</th><th>★</th><th>周增速</th><th>简介</th>
+    </tr>
+    {% for b in board %}
+    <tr>
+      <td><input type="checkbox" class="repo-check" name="repo_names" value="{{ b.full_name }}"></td>
+      <td>{% if b.url %}<a href="{{ b.url }}" target="_blank" rel="noopener">{{ b.full_name }}</a>
+          {% else %}{{ b.full_name }}{% endif %}</td>
+      <td>{{ b.language or '—' }}</td>
+      <td>{{ b.stars }}</td>
+      <td>{% if b.weekly_growth is not none %}+{{ '%.0f'|format(b.weekly_growth) }}/周{% else %}<span class="muted">新入榜</span>{% endif %}</td>
+      <td class="title-cell">{{ (b.description or '')[:80] }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="muted">暂无数据，先运行 radar-collect</td></tr>
+    {% endfor %}
+  </table>
+</form>
+
+<h2>已剔除（{{ exclusions|length }}）</h2>
+<p class="muted">剔除后不再采集快照、不出现在榜单、不参与分析。误剔可恢复。</p>
+<table>
+  <tr><th>仓库</th><th>原因</th><th>剔除时间</th><th></th></tr>
+  {% for e in exclusions %}
+  <tr>
+    <td>{{ e.full_name }}</td>
+    <td class="muted">{{ e.reason or '—' }}</td>
+    <td class="muted">{{ e.created_at }}</td>
+    <td>
+      <form method="post" action="/radar/include" class="inline-form">
+        <input type="hidden" name="csrf" value="{{ csrf_token(request) }}">
+        <input type="hidden" name="repo_name" value="{{ e.full_name }}">
+        <button type="submit">恢复</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4" class="muted">暂无剔除记录</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
