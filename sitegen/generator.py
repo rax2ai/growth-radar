@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import logging
 import shutil
 import subprocess
@@ -63,7 +64,10 @@ class SiteGenerator:
             loader=FileSystemLoader(str(TEMPLATE_DIR)),
             autoescape=select_autoescape(("html", "xml")),
         )
+        # CSS 内容哈希做缓存击穿，避免托管平台边缘缓存导致旧样式
+        css_hash = hashlib.sha256((TEMPLATE_DIR / "style.css").read_bytes()).hexdigest()[:8]
         self.env.globals.update(
+            asset_version=css_hash,
             site_name=self.cfg.get("name", "GOI 风口雷达"),
             tagline=self.cfg.get("tagline", ""),
             description=self.cfg.get("description", ""),

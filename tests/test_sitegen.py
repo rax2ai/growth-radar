@@ -115,7 +115,7 @@ def test_subpath_base_url_links(repo, tmp_path):
     out = tmp_path / "dist"
     SiteGenerator(repo, _cfg("https://rax2ai.github.io/growth-radar")).build(out)
     html = (out / "index.html").read_text(encoding="utf-8")
-    assert 'href="/growth-radar/assets/style.css"' in html
+    assert 'href="/growth-radar/assets/style.css?v=' in html
     assert 'href="/growth-radar/rss.xml"' in html
     assert 'href="/growth-radar/opportunities/2026-12-21-c1/"' in html
     assert 'href="/growth-radar/issues/2026-12-21/"' in html
