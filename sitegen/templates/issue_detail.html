@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block title %}第 {{ issue.issue_no }} 期 · {{ issue.issue_date }} · {{ site_name }}{% endblock %}
-{% block desc %}{{ site_name }}第 {{ issue.issue_no }} 期（{{ issue.issue_date }}）：{{ cards|length }} 条副业与选品机会。{% endblock %}
+{% block desc %}{{ site_name }}第 {{ issue.issue_no }} 期（{{ issue.issue_date }}）：{{ cards|length }} 条副业、产品与开发机会。{% endblock %}
 {% block canonical %}{{ base_url }}/issues/{{ issue.issue_date }}/{% endblock %}
 {% block content %}
-<p class="crumb"><a href="{{ base_path }}/">首页</a> / <a href="{{ base_path }}/issues/">全部期数</a> / 第 {{ issue.issue_no }} 期</p>
+<p class="crumb"><a href="{{ base_path }}/">首页</a> / <a href="{{ base_path }}/issues/">往期归档</a> / 第 {{ issue.issue_no }} 期</p>
 <div class="page-head">
   <h1>第 {{ issue.issue_no }} 期 · {{ issue.issue_date }}</h1>
-  <p class="meta">{% if issue.window_start %}窗口 {{ issue.window_start }} ~ {{ issue.window_end }} · {% endif %}{{ cards|length }} 条机会</p>
+  <p class="meta">{% if issue.window_start %}采集窗口 {{ issue.window_start }} ~ {{ issue.window_end }} · {% endif %}{{ cards|length }} 条机会</p>
 </div>
 {% for g in groups %}
 <section class="col col-{{ g.cat.key }}">
@@ -14,5 +14,5 @@
   <div class="grid">{% set cards = g.cards %}{% include "cards.html" %}</div>
 </section>
 {% endfor %}
-<p class="more"><a href="{{ base_path }}/issues/">← 返回全部期数</a></p>
+<p class="more"><a href="{{ base_path }}/issues/">← 返回往期归档</a></p>
 {% endblock %}

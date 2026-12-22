@@ -1,13 +1,14 @@
 {% extends "base.html" %}
-{% block title %}专题 · {{ site_name }}{% endblock %}
+{% block title %}主题 · {{ site_name }}{% endblock %}
+{% block desc %}{{ site_name }}主题标签：按方向聚合全部机会。{% endblock %}
 {% block canonical %}{{ base_url }}/topics/{% endblock %}
 {% block content %}
 <div class="page-head">
-  <h1>专题</h1>
-  <p class="meta">按主题聚合机会 · 共 {{ topics|length }} 个专题</p>
+  <h1>主题</h1>
+  <p class="meta">按主题聚合机会 · 共 {{ topics|length }} 个主题</p>
 </div>
 <div class="topics">
 {% for t in topics %}<a class="chip" href="{{ base_path }}/topics/{{ t.slug }}/">{{ t.name }}<span>{{ t.cnt }} 条</span></a>{% endfor %}
 </div>
-{% if not topics %}<p class="empty-note">还没有专题标签。</p>{% endif %}
+{% if not topics %}<p class="empty-note">还没有主题标签。</p>{% endif %}
 {% endblock %}

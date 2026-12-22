@@ -90,7 +90,7 @@ def test_build_daily_site_pages_and_escaping(repo, tmp_path):
     assert "&lt;script&gt;" in html
     detail = (out / "opportunities/2026-12-21-c1/index.html").read_text(encoding="utf-8")
     assert "<script>alert(1)</script>" not in detail
-    assert "为什么现在火" in detail and "赚钱切入点" in detail
+    assert "触发背景" in detail and "可落地玩法" in detail
 
     # RSS / sitemap 合法 XML
     ET.parse(out / "rss.xml")
@@ -102,7 +102,7 @@ def test_build_daily_site_pages_and_escaping(repo, tmp_path):
 
     # 复盘账本：40 天前的机会进入待复盘列表
     reviews = (out / "reviews/index.html").read_text(encoding="utf-8")
-    assert "旧机会：40 天前发布的工具" in reviews and "待复盘" in reviews
+    assert "旧机会：40 天前发布的工具" in reviews and "待回看" in reviews
 
     # 首页包含五条线导航与统计
     assert "GOI" not in html  # 站点名来自测试配置

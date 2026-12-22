@@ -1,23 +1,23 @@
 {% extends "base.html" %}
-{% block title %}{{ site_name }} · 每日洞察 | 每日副业与选品风口扫描{% endblock %}
+{% block title %}{{ site_name }} | 每日副业、产品与开发机会清单{% endblock %}
 {% block desc %}{{ description or tagline }}{% endblock %}
 {% block content %}
 <section class="hero">
-  <p class="kicker">Daily Opportunity Radar</p>
-  <h1>每天早上 9 点，扫一遍昨天的风口</h1>
-  <p class="lede">{{ site_name }}每日扫描最近 24–72 小时新出现的副业、选品、自媒体、AI 工具与独立开发机会，覆盖五条线。每条标注<strong>触发日期</strong>与原始来源，未验证数字注明存疑；每条机会 30 天后公开复盘——拼账本，不拼文章。</p>
+  <p class="kicker">Daily Opportunity Brief</p>
+  <h1>把全网的新机会，整理成一份每日行动清单</h1>
+  <p class="lede">{{ site_name }}每天自动扫描跨境选品、内容创作、AI 软件、轻副业与独立开发方向的最新信号，筛出值得动手的机会。每条都标注来源与触发时间，未核实的数字明确提示存疑；发布 30 天后统一回看结果——只看能不能落地。</p>
   <div class="stats">
-    <div class="stat s1"><i></i><b>{{ stats.issues }} 期</b><span>已连发</span></div>
-    <div class="stat s2"><i></i><b>{{ stats.opportunities }} 条</b><span>累计机会</span></div>
-    <div class="stat s3"><i></i><b>30 天</b><span>逐条公开复盘</span></div>
-    <div class="stat s4"><i></i><b>{{ stats.categories }} 条线</b><span>选品 / 自媒体 / AI / 副业 / 开发者</span></div>
+    <div class="stat s1"><i></i><b>{{ stats.issues }} 期</b><span>已更新</span></div>
+    <div class="stat s2"><i></i><b>{{ stats.opportunities }} 条</b><span>收录机会</span></div>
+    <div class="stat s3"><i></i><b>30 天</b><span>公开效果回看</span></div>
+    <div class="stat s4"><i></i><b>{{ stats.categories }} 条线</b><span>跨境 / 内容 / AI / 轻副业 / 独立开发</span></div>
   </div>
 </section>
 
 {% if latest %}
 <div class="issue-head">
-  <h2>最新一期</h2>
-  <span class="meta">{{ site_name }} · 第 {{ latest.issue_no }} 期 {{ latest.issue_date }}{% if latest.window_start %}（窗口 {{ latest.window_start }} ~ {{ latest.window_end }}）{% endif %} · {{ latest.cards|length }} 条机会 · <a href="{{ base_path }}/issues/{{ latest.issue_date }}/">本期链接 →</a></span>
+  <h2>本期精选</h2>
+  <span class="meta">{{ site_name }} · 第 {{ latest.issue_no }} 期 {{ latest.issue_date }}{% if latest.window_start %}（采集窗口 {{ latest.window_start }} ~ {{ latest.window_end }}）{% endif %} · {{ latest.cards|length }} 条机会 · <a href="{{ base_path }}/issues/{{ latest.issue_date }}/">本期页面 →</a></span>
 </div>
 {% for g in latest_groups %}
 <section class="col col-{{ g.cat.key }}">
@@ -31,7 +31,7 @@
 
 {% if topics %}
 <section class="col">
-  <h3 class="col-title">按专题看机会<a href="{{ base_path }}/topics/">全部专题 →</a></h3>
+  <h3 class="col-title">按主题浏览<a href="{{ base_path }}/topics/">全部主题 →</a></h3>
   <div class="topics">
   {% for t in topics %}<a class="chip" href="{{ base_path }}/topics/{{ t.slug }}/">{{ t.name }}<span>{{ t.cnt }} 条</span></a>{% endfor %}
   </div>
@@ -41,21 +41,21 @@
 <section class="col faq">
   <h2>常见问题</h2>
   <h3>{{ site_name }}是什么？</h3>
-  <p>每天早上 9 点（北京时间）自动扫描最近 24–72 小时新出现的副业与选品机会，覆盖跨境电商/独立站选品、自媒体/内容创业、软件开发/AI 工具、副业/新消费、开发者/独立开发五条线。截至最新一期已连发 {{ stats.issues }} 期、累计 {{ stats.opportunities }} 条机会。</p>
+  <p>{{ site_name }}每天北京时间 9 点自动整理最近 24–72 小时出现的副业、产品与开发机会，划分为跨境选品、内容创作、AI 软件、轻副业、独立开发五个方向。截至最新一期已更新 {{ stats.issues }} 期，收录 {{ stats.opportunities }} 条机会。</p>
   <h3>信息从哪里来？</h3>
-  <p>多源采集：Product Hunt、Hacker News、GitHub 新晋项目、中文科技/电商媒体 RSS、Google News 新闻检索等；每条机会都附来源链接，收入、销量等自述数字未经核实的注明存疑。</p>
+  <p>多源采集：Product Hunt、Hacker News、GitHub 新晋项目、中文科技媒体 RSS、Google News 新闻检索等；每条机会都附来源链接，收入、销量等自述数字未经核实的注明存疑。</p>
   <h3>每条机会包含什么？</h3>
-  <p>为什么现在火、需求证据、供给层、目标人群、赚钱切入点、风险六层分析，并标注触发日期与星级。AI 辅助生成、仅作信息参考，不构成商业或投资建议。</p>
-  <h3>什么是 30 天公开复盘？</h3>
-  <p>每条机会发布 30 天后进入<a href="{{ base_path }}/reviews/">复盘账本</a>，逐条标记命中、降温或未命中，公开可查。方法与口径见<a href="{{ base_path }}/about/">方法与账本</a>。</p>
+  <p>触发背景、数据与线索、供给与空档、适合谁看、可落地玩法、风险提示六个维度，并标注触发时间与推荐指数。内容由 AI 辅助整理，仅作信息参考，不构成商业或投资建议。</p>
+  <h3>什么是 30 天公开回看？</h3>
+  <p>每条机会发布满 30 天后进入<a href="{{ base_path }}/reviews/">效果回看</a>，逐条标记命中、持平或未命中，公开可查。方法与口径见<a href="{{ base_path }}/about/">方法说明</a>。</p>
 </section>
 
 {% if subscribe_embed %}
 <section class="col"><h2>订阅更新</h2><div class="subscribe">{{ subscribe_embed | safe }}</div></section>
 {% else %}
-<div class="cta"><strong>不想每天手动刷新？</strong> 用 RSS 订阅，每天北京时间 9 点自动推送新一期。<br><a href="{{ base_path }}/rss.xml">RSS 订阅 →</a></div>
+<div class="cta"><strong>不想错过每日更新？</strong> 用 RSS 订阅，每天北京时间 9 点自动推送新一期。<br><a href="{{ base_path }}/rss.xml">RSS 订阅 →</a></div>
 {% endif %}
 {% if recent_issues %}
-<p class="more"><a href="{{ base_path }}/issues/">查看全部 {{ stats.issues }} 期 →</a></p>
+<p class="more"><a href="{{ base_path }}/issues/">查看往期归档 →</a></p>
 {% endif %}
 {% endblock %}

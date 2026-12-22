@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}全部期数 · {{ site_name }}{% endblock %}
-{% block desc %}{{ site_name }}全部期数归档：{{ issues|length }} 期每日副业与选品机会。{% endblock %}
+{% block title %}往期归档 · {{ site_name }}{% endblock %}
+{% block desc %}{{ site_name }}往期归档：{{ issues|length }} 期每日副业、产品与开发机会。{% endblock %}
 {% block canonical %}{{ base_url }}/issues/{% endblock %}
 {% block content %}
 <div class="page-head">
-  <h1>全部期数</h1>
-  <p class="meta">共 {{ issues|length }} 期 · 每日北京时间 9 点更新</p>
+  <h1>往期归档</h1>
+  <p class="meta">共 {{ issues|length }} 期 · 每天北京时间 9:00 自动更新</p>
 </div>
 <div class="issue-list">
 {% for b in bundles %}

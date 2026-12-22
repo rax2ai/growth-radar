@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>GOI 风口雷达 · 每日洞察</title>
+<title>GOI 机会雷达 · 每日洞察</title>
 <link>https://rax2ai.github.io/growth-radar/</link>
-<description>每日扫描跨境电商选品、自媒体、AI 工具、副业新消费与独立开发五条线的副业机会，标注真实触发日期，30 天公开复盘。</description>
+<description>每天自动扫描跨境选品、内容创作、AI 软件、轻副业与独立开发五条线的真实机会，标注来源与触发时间，30 天后公开回看。</description>
 <language>zh-CN</language>
 <atom:link href="https://rax2ai.github.io/growth-radar/rss.xml" rel="self" type="application/rss+xml"/>
 
@@ -11,7 +11,7 @@
 <title>第 1 期 · 2026-12-22 · 16 条机会</title>
 <link>https://rax2ai.github.io/growth-radar/issues/2026-12-22/</link>
 <guid>https://rax2ai.github.io/growth-radar/issues/2026-12-22/</guid>
-<description>16 条机会：选品 3、自媒体 3、AI 工具 4、副业 3、开发者 3</description>
+<description>16 条机会：跨境选品 3、内容创作 3、AI 软件 4、轻副业 3、独立开发 3</description>
 </item>
 
 </channel>

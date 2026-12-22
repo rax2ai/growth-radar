@@ -1,25 +1,26 @@
 {% extends "base.html" %}
-{% block title %}30 天复盘账本 · {{ site_name }}{% endblock %}
+{% block title %}30 天效果回看 · {{ site_name }}{% endblock %}
+{% block desc %}{{ site_name }} 30 天效果回看：逐条追踪发布过的机会。{% endblock %}
 {% block canonical %}{{ base_url }}/reviews/{% endblock %}
 {% block content %}
 <div class="page-head">
-  <h1>30 天复盘账本</h1>
-  <p class="meta">发布满 30 天的机会会进入这里逐条复盘，公开标记命中、持平或未命中。</p>
+  <h1>30 天效果回看</h1>
+  <p class="meta">发布满 30 天的机会会出现在这里逐条回看，公开标记命中、持平或未命中。</p>
 </div>
 {% if due %}
 <table>
-<tr><th>机会</th><th>期号</th><th>发布日</th><th>30 天复盘到期</th><th>状态</th></tr>
+<tr><th>机会</th><th>期号</th><th>发布日期</th><th>回看到期日</th><th>状态</th></tr>
 {% for o in due %}
 <tr>
   <td><a href="{{ o.href }}">{{ o.title }}</a></td>
   <td><a href="{{ base_path }}/issues/{{ o.issue_date }}/">{{ o.issue_date }}</a></td>
   <td>{{ o.issue_date }}</td>
   <td>{{ o.due_date }}</td>
-  <td><span class="badge badge-pending">待复盘</span></td>
+  <td><span class="badge badge-pending">待回看</span></td>
 </tr>
 {% endfor %}
 </table>
 {% else %}
-<p class="empty-note">还没有到期需要复盘的机会。每期机会发布 30 天后会自动出现在这里。</p>
+<p class="empty-note">还没有到期需要回看的机会。每期机会发布满 30 天后会自动出现在这里。</p>
 {% endif %}
 {% endblock %}

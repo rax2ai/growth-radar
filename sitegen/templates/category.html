@@ -3,7 +3,7 @@
 {% block desc %}{{ cat.name }}：{{ cat.desc }}。{% endblock %}
 {% block canonical %}{{ base_url }}/categories/{{ cat.key }}/{% endblock %}
 {% block content %}
-<p class="crumb"><a href="{{ base_path }}/">首页</a> / 分类</p>
+<p class="crumb"><a href="{{ base_path }}/">首页</a> / 分类 / {{ cat.name }}</p>
 <div class="page-head">
   <h1>{{ cat.name }}</h1>
   <p class="meta">{{ cat.desc }} · 共 {{ cards|length }} 条机会</p>

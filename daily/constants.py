@@ -2,15 +2,15 @@
 from __future__ import annotations
 
 CATEGORIES = [
-    {"key": "selection", "code": "A", "name": "跨境电商 / 独立站选品", "short": "选品",
-     "desc": "平台招商政策、海外消费趋势、选品窗口与合规变化"},
-    {"key": "creator", "code": "B", "name": "自媒体 / 内容创业", "short": "自媒体",
-     "desc": "平台创作者政策、投稿赛事、流量与变现新规"},
-    {"key": "software", "code": "C", "name": "软件开发 / AI 工具", "short": "AI 工具",
-     "desc": "AI 新产品、模型降价、工具发布与软件机会"},
-    {"key": "side_hustle", "code": "D", "name": "副业 / 新消费", "short": "副业",
-     "desc": "本地消费活动、补贴、节日窗口与轻副业机会"},
-    {"key": "dev", "code": "E", "name": "开发者 / 独立开发", "short": "开发者",
+    {"key": "selection", "code": "A", "name": "跨境与独立站选品", "short": "跨境选品",
+     "desc": "平台规则变化、海外消费趋势与选品窗口"},
+    {"key": "creator", "code": "B", "name": "内容创作与自媒体", "short": "内容创作",
+     "desc": "创作者政策、流量扶持与内容变现信号"},
+    {"key": "software", "code": "C", "name": "AI 工具与软件产品", "short": "AI 软件",
+     "desc": "AI 新产品、工具发布与软件商业机会"},
+    {"key": "side_hustle", "code": "D", "name": "轻副业与新消费", "short": "轻副业",
+     "desc": "本地消费活动、补贴与节日窗口"},
+    {"key": "dev", "code": "E", "name": "开发者与独立产品", "short": "独立开发",
      "desc": "GitHub 新秀、独立开发者产品与工程实践"},
 ]
 
