@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>multica-ai/andrej-karpathy-skills · GOI 全球需求与产品机会发现系统</title>
-  <meta name="description" content="每天自动扫描跨境选品、内容创作、AI 软件、轻副业与独立开发五条线的最新机会，标注来源与触发时间，30 天后公开回看。">
-  <link rel="canonical" href="https://rax2ai.github.io/growth-radar/">
+  <title>multica-ai/andrej-karpathy-skills · GitHub 项目分析 · GOI 全球需求与产品机会发现系统</title>
+  <meta name="description" content="multica-ai/andrej-karpathy-skills 的项目分析与副业启发。">
+  <link rel="canonical" href="https://rax2ai.github.io/growth-radar/repos/multica-ai/andrej-karpathy-skills/">
   <meta name="theme-color" content="#f6f1e8">
   <link rel="icon" href="/growth-radar/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/growth-radar/assets/style.css?v=411ba2f7">
+  <link rel="stylesheet" href="/growth-radar/assets/style.css?v=68675698">
   <meta property="og:title" content="GOI 全球需求与产品机会发现系统">
   <meta property="og:description" content="每天自动扫描跨境选品、内容创作、AI 软件、轻副业与独立开发五条线的最新机会，标注来源与触发时间，30 天后公开回看。">
   <meta property="og:type" content="website">
@@ -23,6 +23,7 @@
     <a class="brand" href="/growth-radar/"><span class="logo">G</span><span class="brandname">GOI 全球需求与产品机会发现系统</span><span class="brandsub">每日机会简报</span></a>
     <nav>
       <a href="/growth-radar/issues/">往期归档</a>
+      <a href="/growth-radar/projects/">项目分析</a>
       <a href="/growth-radar/topics/">主题</a>
       
       <a href="/growth-radar/categories/selection/">跨境选品</a>
@@ -43,22 +44,34 @@
 </header>
 <main class="narrow">
 
-<p class="crumb"><a href="/growth-radar/">首页</a> / GitHub 项目库 / multica-ai/andrej-karpathy-skills</p>
-<h1><a href="https://github.com/multica-ai/andrej-karpathy-skills" target="_blank" rel="noopener">multica-ai/andrej-karpathy-skills</a></h1>
+<p class="crumb"><a href="/growth-radar/">首页</a> / <a href="/growth-radar/projects/">项目分析</a> / multica-ai/andrej-karpathy-skills</p>
+<h1>multica-ai/andrej-karpathy-skills</h1>
 <p class="meta">
-  ⭐242444 · forks 24134
+  ★ 242444 · forks 24134
   
-   · created 2026-01-27
+   · 创建于 2026-01-27
+  · <a href="https://github.com/multica-ai/andrej-karpathy-skills" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
 </p>
 <p>A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy&#39;s observations on LLM coding pitfalls.</p>
 
 
-<p class="meta">Star 曲线：242444（2026-12-22）→ 242444（2026-12-22），共 1 次快照。</p>
+<p class="meta">Star 快照：242444（2026-12-22）→ 242444（2026-12-22），共 1 次记录。</p>
 
 <h2>项目分析</h2>
 
-<p class="empty-note">已收录但尚未分析。</p>
+<article class="article-card">
+  <p class="meta">2026-W51 · <span class="badge">值得做周边</span></p>
+  <p><strong>副业启发：</strong>一个免费的 CLAUDE.md 能获得 24 万 star，说明大家真正愿意传播的是“能直接放进项目的、经过验证的 AI 编程规则”，而这类文件目前几乎都是通用版、只针对 Claude Code、没有按技术栈细分。你可以做一个纯静态的规则生成器站点：用户勾选技术栈和工具（Claude Code、Cursor、Codex、Windsurf）后，直接下载 4 份对应的 AGENTS 规则文件，免费版覆盖主流场景。付费版提供 9~19 美元的细分规则包，例如“Next.js + Prisma + Tailwind 团队约定”“Django 遗留项目防乱改版”“数据工程 pipeline 版”，每周花 1 小时补充一批，并把“更新日志”当作订阅内容卖。额外一项低成本延伸是面向中文或日文开发者做本地化版，并配上对比测评，说明这些规则对真实错误率的影响，因为这是目前完全没人量化的信任缺口。注意风险：这类资产没有技术壁垒，平台方随时可能内置同类功能；你的优势只能建立在细分场景的深度、跨工具的适配能力和持续更新的节奏上。</p>
+  <ul class="deep-list">
+    <li><strong>解决的问题：</strong>它解决的是“AI 编程 Agent 的行为不可控、容易犯低级错误”的问题：用一份可直接放入项目的 CLAUDE.md，把 Karpathy 总结的 LLM 写代码常见问题（过度自信、乱改无关代码、不做验证、堆砌抽象、忽视已有约定等）转成约束规则。这个方法背后是一个确实成立的方向——维护提示词或规则，把它们变成团队资产。但要注意证据质量：仓库只有一个 markdown 文件，没有 README、没有 issue，242444 star 与“周增速 0”严重矛盾（单文件 24 万 star 极可能是异常数据或快照异常）。因此，判断应基于“AGENTS.md/CLAUDE.md 类规则文件需求在爆发”这个可见趋势，而不是孤立可信的仓库数据。</li>
+    <li><strong>触发背景：</strong>三个趋势叠加：一、Claude Code、Cursor、Codex、Windsurf、Devin 等 Agent 编程工具在 2025-2026 集中爆发，“上下文工程”从玄学变成工程实践；二、AGENTS.md 正在成为跨工具的准标准，但各家规则文件格式（CLAUDE.md、.cursorrules、.windsurfrules、AGENTS.md）仍碎片化，迁移成本高；三、Karpathy 的个人品牌本身带来极强分发能力。可复用的规律是：任何“模型行为调优知识”都会经历“零散博客 → 单文件模板 → 可维护版本化资产 → 团队治理流程”的升级路径，规则模板只是其中一环。</li>
+    <li><strong>形态可迁移点：</strong>形态可迁移得很彻底：单文件模板 →（a）跨工具适配层（一次填写，自动生成 CLAUDE.md / AGENTS.md / .cursorrules / .windsurfrules 四份文件）；（b）Web 生成器（选技术栈 → 输出规则文件，纯静态页可免费托管）；（c）版本化订阅包（按框架或版本定期更新，用 Gumroad 一次性买断或年付）；（d）团队版（用问卷采集“你们团队的约定” → 输出定制规则文件 + 入职文档）；（e）校验工具（CI 检查仓库规则文件是否缺失或过期，或做 A/B 回归测试，看规则是否真的降低了返工）；（f）目录或榜单站（按岗位、技术栈收录 AGENTS.md，靠赞助与联盟变现）。其中最轻、最适合单人的是 (a)+(b) 的组合。</li>
+    <li><strong>盲区与切入口：</strong>明显盲区有六类：一、只针对 Claude Code，跨工具（Cursor、Codex、Windsurf、Gemini CLI）要手动搬运；二、只有通用规则，缺少按技术栈细分的规则（Next.js、Django、Rust、数据工程、Unity、Solidity 等），也没有按团队规范细分的规则；三、完全没有“效果验证”环节，没人量化规则到底有没有降低错误率，这是一个空白；四、规则文件没有版本管理、没有随框架版本更新机制，一旦过时就会变成负担；五、面向非英语开发者（中文、日文、韩文）和面向非开发岗位（数据分析、编程学习者、产品经理使用 agent）的本地化几乎是空白；六、企业合规场景缺失：代码风格、安全禁令、许可证禁令等“组织政策”层面的规则没有现成方案。</li>
+    <li><strong>单人可行性：</strong>可行，而且切入点足够小。每周 1~3 小时能做的：用静态页做一个“选技术栈 → 一键生成四份规则文件”的生成器，基础规则复用公开思路，自己补充 5~10 个细分技术栈模块（这是真正的增量价值），部署在 Vercel/Cloudflare Pages 零成本；变现走 Gumroad 卖“深度规则包”（按技术栈和语言分册，9~19 美元买断，含后续更新）或加一个“团队定制”接单入口。每周 1~3 小时应当用于内容维护、上新版本和获取用户，而不是自建账号系统或处理服务器。明确不建议做的是：需要真实跑模型做 A/B 评测的规则回归测试平台（成本高、耗时长、需要 API 预算和工程投入），以及需要账号、数据持久化的 SaaS。</li>
+  </ul>
+</article>
 
+<p class="more"><a href="/growth-radar/projects/">← 返回项目分析</a></p>
 
 </main>
 <footer>

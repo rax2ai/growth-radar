@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>morluto/rea · GOI 全球需求与产品机会发现系统</title>
-  <meta name="description" content="每天自动扫描跨境选品、内容创作、AI 软件、轻副业与独立开发五条线的最新机会，标注来源与触发时间，30 天后公开回看。">
-  <link rel="canonical" href="https://rax2ai.github.io/growth-radar/">
+  <title>morluto/rea · GitHub 项目分析 · GOI 全球需求与产品机会发现系统</title>
+  <meta name="description" content="morluto/rea 的项目分析与副业启发。">
+  <link rel="canonical" href="https://rax2ai.github.io/growth-radar/repos/morluto/rea/">
   <meta name="theme-color" content="#f6f1e8">
   <link rel="icon" href="/growth-radar/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/growth-radar/assets/style.css?v=411ba2f7">
+  <link rel="stylesheet" href="/growth-radar/assets/style.css?v=68675698">
   <meta property="og:title" content="GOI 全球需求与产品机会发现系统">
   <meta property="og:description" content="每天自动扫描跨境选品、内容创作、AI 软件、轻副业与独立开发五条线的最新机会，标注来源与触发时间，30 天后公开回看。">
   <meta property="og:type" content="website">
@@ -23,6 +23,7 @@
     <a class="brand" href="/growth-radar/"><span class="logo">G</span><span class="brandname">GOI 全球需求与产品机会发现系统</span><span class="brandsub">每日机会简报</span></a>
     <nav>
       <a href="/growth-radar/issues/">往期归档</a>
+      <a href="/growth-radar/projects/">项目分析</a>
       <a href="/growth-radar/topics/">主题</a>
       
       <a href="/growth-radar/categories/selection/">跨境选品</a>
@@ -43,22 +44,34 @@
 </header>
 <main class="narrow">
 
-<p class="crumb"><a href="/growth-radar/">首页</a> / GitHub 项目库 / morluto/rea</p>
-<h1><a href="https://github.com/morluto/rea" target="_blank" rel="noopener">morluto/rea</a></h1>
+<p class="crumb"><a href="/growth-radar/">首页</a> / <a href="/growth-radar/projects/">项目分析</a> / morluto/rea</p>
+<h1>morluto/rea</h1>
 <p class="meta">
-  ⭐506804 · forks 120919
+  ★ 506804 · forks 120919
    · TypeScript
-   · created 2026-04-14
+   · 创建于 2026-04-14
+  · <a href="https://github.com/morluto/rea" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
 </p>
 <p>Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools</p>
 
 
-<p class="meta">Star 曲线：506804（2026-12-22）→ 506804（2026-12-22），共 1 次快照。</p>
+<p class="meta">Star 快照：506804（2026-12-22）→ 506804（2026-12-22），共 1 次记录。</p>
 
 <h2>项目分析</h2>
 
-<p class="empty-note">已收录但尚未分析。</p>
+<article class="article-card">
+  <p class="meta">2026-W51 · <span class="badge">继续观察</span></p>
+  <p><strong>副业启发：</strong>先不要碰它的核心，去做它输出之后的那一段：大多数逆向工具只给“一堆结果”，没人给结论。你可以做一个网页小工具：用户拖入 APK 或抓包文件，5 分钟后拿到一份英文 PDF 报告，列出第三方 SDK、权限风险、明文传输接口和安全清单；底层只调用现有 CLI，你卖的是模板、措辞和交付体验。第二个更轻的做法是把这套流程做成 MCP server 或 agent skill，免费挂在插件目录里，用它做引流，然后给专业用户提供付费的托管版与批量处理。验证成本几乎为零：一条落地页、一个示例报告和定价，两周内就能判断有没有人在搜这个需求。唯一要长期判断的是合规：明确只做用户自有应用与授权测试，把免责声明做成产品的一部分。</p>
+  <ul class="deep-list">
+    <li><strong>解决的问题：</strong>这个项目把逆向工程——APK/IPA/原生二进制的静态分析、抓包与协议还原、行为分析——从需要多年经验的手工流程，重构成 AI agent 可以直接调用的技能包、CLI 和 MCP 工具链。它解决的核心问题是：专业逆向工具链碎片化、学习门槛极高、输出不可结构化，模型又读不懂未加工的反编译结果。这个需求背后是可独立做的方向：不是做通用逆向引擎，而是做以“结论和报告”为产品的垂直小工具；例如把分析结果转成安全体检报告、把流量或协议还原成 OpenAPI 文档和客户端 SDK 代码、把分析流程封装成 agent skill 分发给已有 agent 生态的用户。</li>
+    <li><strong>触发背景：</strong>时机在于 Claude Code、MCP 和 agent-skills 生态在 2025 至 2026 年爆发：长上下文模型已经能读懂反编译产物和二进制元数据，工具调用又能让 agent 自主编排一长串专业 CLI，这使逆向这类原本需要人记住大量命令的重工具链场景第一次能被 agent 接管。标签中的 claude-code、mcp、agent-skills、security、android、cpp、rust 全部指向这一趋势。该趋势可复用到别处：任何具备大量碎片化专业 CLI、输入文件、期望输出结构化报告的领域（日志与故障分析、性能剖析、数据库恢复、二进制或固件的合规审计、电子取证）都可以封装成 agent skill 或 MCP server，先提供使用、再收费。</li>
+    <li><strong>形态可迁移点：</strong>可迁移的形态有五种：1) 把本地 CLI 变成托管 Web 服务：用户上传文件到云端沙箱运行，直接得到报告；2) 浏览器插件或 VS Code 插件：装上即可用，免去配置环境；3) MCP server 或 agent skill，发布到各类插件目录或订阅制技能商店，靠目录流量和打包分发赚钱；4) 垂直报告服务：做“App 上架前安全与隐私体检”“第三方 SDK 清单”这样的窄场景，用 PDF 或网页交付并建立客户关系；5) 周边工具链：skill 模板市场、报告模板、批量任务调度、结果 diff 与回归对比，这些比核心引擎更容易被个人开发者做出来。</li>
+    <li><strong>盲区与切入口：</strong>首要说明证据不足：README 和 issue 未获取到，star 数 506804 与该仓库的标签、创建时间明显不匹配，折算周增速为 0，因此无法确认它真的在高增长，一切判断都基于仓库简介与标签推断。推断的盲区有：1) 目标用户是开发者、安全研究员，门槛高、付费意愿分散；2) 英文为主，无中文、日文等本地化，也无面向非技术产品经理、法务的通俗输出；3) CLI 与本地环境依赖重，在 Windows、手机上几乎用不了，也没有移动端；4) 输出是工具结果而非可交付结论，缺少 PDF 报告、风险评级、可复现审计链；5) 逆向合法性处于灰色地带，缺少合规免责声明与授权流程；6) 无商业化闭环（模板、报告、订阅、额度计费均无）；7) 反编译引擎需持续对抗版本更新，单人维护成本高，这是外包给现成工具的理由。</li>
+    <li><strong>单人可行性：</strong>可行，但必须放弃做通用逆向 agent 或引擎，否则每周 1 至 3 小时完全扛不住对抗式更新。最小切入点有三个：A) 窄报告工具：用户上传 APK，输出“第三方 SDK、权限、隐私风险”清单为网页或 PDF，底层只调用现成开源 CLI，自己做模板、结论化文案和多语言；B) 协议或流量转代码：抓包文件转换为 OpenAPI 文档或各语言 SDK 片段，输出物本身就是交付品，易做 SEO 长尾内容；C) 零引擎成本的引流产品：把流程包装成 MCP server 或 agent skill 免费分发，靠目录流量导到付费的托管版或按次报告。节奏建议：前两周用落地页验证是否有需求，再做成一次性付费或月度订阅，全程采用无状态的服务化设计（任务队列加云端沙箱），避开需要常驻用户机器与实时对抗的功能。</li>
+  </ul>
+</article>
 
+<p class="more"><a href="/growth-radar/projects/">← 返回项目分析</a></p>
 
 </main>
 <footer>

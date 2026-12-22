@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import logging
 import shutil
 import subprocess
@@ -24,6 +25,8 @@ from storage.repository import Repository
 log = logging.getLogger("goi.site")
 
 TEMPLATE_DIR = Path(__file__).resolve().parent / "templates"
+
+VERDICT_LABEL = {"build_adjacent": "值得做周边", "watch": "继续观察", "skip": "看看就好"}
 
 FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <rect width="64" height="64" rx="8" fill="#1d1a16"/>
@@ -73,6 +76,7 @@ class SiteGenerator:
             base_path=self.base_path,
             generated_at=self.now.strftime("%Y-%m-%d %H:%M UTC"),
             categories=CATEGORIES,
+            verdict_label=VERDICT_LABEL,
         )
         self.written: list[Path] = []
 
@@ -88,6 +92,34 @@ class SiteGenerator:
             r = r.parent
         s = "" if str(r) in (".", "") else str(r).replace("\\", "/").strip("/")
         return f"{self.base_url}/{s}/" if s else f"{self.base_url}/"
+
+    def _load_projects(self, conn) -> list[dict]:
+        """已分析的 GitHub 项目（每个仓库取最新一条分析）。"""
+        rows = conn.execute(
+            """SELECT i.*, r.url, r.description, r.language, r.stars AS repo_stars,
+                      r.forks, r.repo_created_at, r.topics AS repo_topics
+               FROM gh_radar_insights i
+               JOIN gh_radar_repos r ON r.full_name = i.full_name
+               WHERE NOT EXISTS (SELECT 1 FROM gh_radar_exclusions e
+                                 WHERE e.full_name = i.full_name)
+               ORDER BY i.created_at DESC, i.id DESC"""
+        ).fetchall()
+        seen: set[str] = set()
+        out: list[dict] = []
+        for row in rows:
+            p = dict(row)
+            if p["full_name"] in seen:
+                continue
+            seen.add(p["full_name"])
+            p["stars"] = p.get("repo_stars") or p.get("stars") or 0
+            p["verdict_label"] = VERDICT_LABEL.get(p.get("verdict"), p.get("verdict") or "观察")
+            p["url_path"] = f"{self.base_path}/repos/{p['full_name']}/"
+            try:
+                p["topics"] = json.loads(p.get("repo_topics") or "[]")
+            except (TypeError, ValueError):
+                p["topics"] = []
+            out.append(p)
+        return out
 
     def _cards(self, opps: list[dict]) -> list[dict]:
         out = []
@@ -127,6 +159,9 @@ class SiteGenerator:
 
         latest = bundles[0] if bundles else None
 
+        projects = self._load_projects(conn)
+        board = self.repo.radar_growth_board()[:60]
+
         # 首页
         self._render(
             "index.html", dist / "index.html",
@@ -134,7 +169,12 @@ class SiteGenerator:
             latest_groups=latest["groups"] if latest else [],
             recent_issues=bundles[1:4],
             issues=issues, stats=stats, topics=topics,
+            projects=projects[:6],
         )
+
+        # GitHub 项目分析列表
+        self._render("projects.html", dist / "projects" / "index.html",
+                     projects=projects, board=board)
 
         # 全部期数
         self._render("issues.html", dist / "issues" / "index.html",

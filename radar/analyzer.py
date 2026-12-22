@@ -11,9 +11,10 @@
 """
 from __future__ import annotations
 
+import json
 import logging
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 import httpx
@@ -57,6 +58,40 @@ def select_candidates(repo: Repository, min_weekly_growth: float = 30,
         if len(candidates) >= top_n:
             break
     return candidates
+
+
+def select_initial_candidates(repo: Repository, top_n: int = 10,
+                              min_stars: int = 5000, max_age_days: int = 540) -> list[dict]:
+    """无周增速数据时的首期回退：按 star 选取近一年半内创建的高关注项目。"""
+    week = current_week()
+    done = repo.radar_analyzed_this_week(week)
+    excluded = repo.radar_exclusions()
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=max_age_days)).strftime("%Y-%m-%d")
+    rows = repo.conn.execute(
+        "SELECT * FROM gh_radar_repos ORDER BY stars DESC").fetchall()
+    out: list[dict] = []
+    for row in rows:
+        d = dict(row)
+        name = d.get("full_name", "")
+        if name in done or name in excluded:
+            continue
+        if (d.get("repo_created_at") or "") < cutoff:
+            continue
+        if (d.get("stars") or 0) < min_stars:
+            continue
+        try:
+            topics = json.loads(d.get("topics") or "[]")
+        except (TypeError, ValueError):
+            topics = []
+        d["topics"] = topics
+        desc = (d.get("description") or "").lower()
+        if any(k in desc for k in ("awesome list", "curated list", "collection of")) \
+                or "awesome-list" in topics:
+            continue
+        out.append(d)
+        if len(out) >= top_n:
+            break
+    return out
 
 
 class _RepoContextFetcher:

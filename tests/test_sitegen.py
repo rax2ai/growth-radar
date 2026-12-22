@@ -135,6 +135,33 @@ def test_long_source_url_shows_domain_not_raw_url(repo, tmp_path):
     assert ">news.google.com / rss" not in detail
 
 
+def test_projects_page_shows_github_analysis(repo, tmp_path):
+    repo.upsert_radar_repo({
+        "full_name": "acme/pdf-wizard", "url": "https://github.com/acme/pdf-wizard",
+        "description": "PDF to data", "language": "Python", "stars": 5200,
+        "topics": ["pdf", "ai"]})
+    repo.insert_radar_snapshot("acme/pdf-wizard", 5200, 100, 5)
+    repo.insert_radar_insight({
+        "full_name": "acme/pdf-wizard", "week": "2026-W51", "stars": 5200,
+        "weekly_growth": None, "problem_solved": "把 PDF 转成结构化数据",
+        "why_now": "文档自动化需求上升", "transferable_form": "可做托管 API",
+        "blind_spots": "中文扫描件识别弱", "feasibility_for_solo": "单人两周可出 MVP",
+        "verdict": "build_adjacent", "inspiration": "做一个面向财务团队的票据提取服务",
+        "analysis_method": "llm"})
+    out = tmp_path / "dist"
+    result = SiteGenerator(repo, _cfg()).build(out)
+    projects_html = (out / "projects/index.html").read_text(encoding="utf-8")
+    assert "GitHub 项目分析" in projects_html
+    assert "acme/pdf-wizard" in projects_html
+    assert "值得做周边" in projects_html
+    assert "做一个面向财务团队的票据提取服务" in projects_html
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert "GitHub 项目分析" in home and "acme/pdf-wizard" in home
+    detail = (out / "repos/acme/pdf-wizard/index.html").read_text(encoding="utf-8")
+    assert "形态可迁移点" in detail and "单人可行性" in detail
+    assert result["repo_pages"] == 1
+
+
 def test_excluded_radar_repo_never_published(repo, tmp_path):
     repo.upsert_radar_repo({
         "full_name": "acme/pdf-wizard", "url": "https://github.com/acme/pdf-wizard",

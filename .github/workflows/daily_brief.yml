@@ -28,6 +28,21 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Weekly GitHub project radar (collect + analyze)
+        if: github.event_name == 'schedule'
+        env:
+          GOI_DB_PATH: data/radar.db
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL_MAIN: ${{ vars.LLM_MODEL_MAIN }}
+          LLM_MODEL_CHEAP: ${{ vars.LLM_MODEL_CHEAP }}
+        run: |
+          if [ "$(date -u +%u)" = "6" ]; then
+            python main.py radar-collect
+            python main.py radar-analyze
+          fi
+
       - name: Daily brief (collect -> LLM analyze -> sitegen)
         env:
           GOI_DB_PATH: data/radar.db

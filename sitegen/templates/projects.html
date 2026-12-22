@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}GitHub 项目分析 · {{ site_name }}{% endblock %}
+{% block desc %}从全球高关注开源项目中提炼可迁移的副业与产品启发。{% endblock %}
+{% block canonical %}{{ base_url }}/projects/{% endblock %}
+{% block content %}
+<p class="crumb"><a href="{{ base_path }}/">首页</a> / GitHub 项目分析</p>
+<div class="page-head">
+  <h1>GitHub 项目分析</h1>
+  <p class="meta">从高关注开源项目中提炼可迁移的副业与产品启发 · 已分析 {{ projects|length }} 个项目</p>
+</div>
+
+{% if projects %}
+<section class="col">
+  <h3 class="col-title">副业启发分析<a href="{{ base_path }}/">浏览每日机会 →</a></h3>
+  <div class="grid">{% include "project_cards.html" %}</div>
+</section>
+{% else %}
+<p class="empty-note">还没有项目分析结果。每周会自动补充高关注项目分析，稍后再来看看。</p>
+{% endif %}
+
+<h2>高关注项目榜</h2>
+<p class="meta">监控池中关注度靠前的 {{ board|length }} 个项目；点击项目名进入项目页查看完整分析与 star 变化。</p>
+<div class="table-wrap">
+<table>
+<tr><th>#</th><th>项目</th><th>语言</th><th>Stars</th><th>周增速</th><th>简介</th></tr>
+{% for b in board %}
+<tr>
+  <td class="num">{{ loop.index }}</td>
+  <td><a href="{{ base_path }}/repos/{{ b.full_name }}/">{{ b.full_name }}</a></td>
+  <td>{{ b.language or '—' }}</td>
+  <td class="num">{{ b.stars }}</td>
+  <td class="num">{% if b.weekly_growth is not none %}+{{ '%.0f'|format(b.weekly_growth) }}/周{% else %}首期收录{% endif %}</td>
+  <td>{{ (b.description or '—')[:72] }}</td>
+</tr>
+{% else %}
+<tr><td colspan="6" class="muted">暂无项目数据。</td></tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

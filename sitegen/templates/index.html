@@ -29,6 +29,13 @@
 <p class="empty-note">还没有发布任何一期，内容更新后会自动出现在这里。</p>
 {% endif %}
 
+{% if projects %}
+<section class="col">
+  <h3 class="col-title">GitHub 项目分析<a href="{{ base_path }}/projects/">全部项目 →</a></h3>
+  <div class="grid">{% include "project_cards.html" %}</div>
+</section>
+{% endif %}
+
 {% if topics %}
 <section class="col">
   <h3 class="col-title">按主题浏览<a href="{{ base_path }}/topics/">全部主题 →</a></h3>

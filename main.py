@@ -276,11 +276,17 @@ def cmd_radar_analyze(args):
     repo = get_repo()
     cfg = load_yaml("sources.yaml").get("github_radar", {})
     llm = _get_llm(repo)
+    top_n = args.top_n or int(cfg.get("analyze_top_n", 10))
     candidates = select_candidates(
         repo,
         min_weekly_growth=float(cfg.get("min_weekly_growth", 30)),
-        top_n=args.top_n or int(cfg.get("analyze_top_n", 10)),
+        top_n=top_n,
     )
+    if not candidates:
+        from radar.analyzer import select_initial_candidates
+        candidates = select_initial_candidates(repo, top_n=top_n)
+        if candidates:
+            log.info("本周无周增速候选，改按近期高关注项目分析：%d 个", len(candidates))
     log.info("本周待分析高增长项目：%d", len(candidates))
     done = analyze_candidates(repo, candidates, llm, cfg)
     log.info("雷达分析完成：%d/%d", done, len(candidates))

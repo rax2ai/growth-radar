@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>anthropics/skills · GOI 全球需求与产品机会发现系统</title>
-  <meta name="description" content="每天自动扫描跨境选品、内容创作、AI 软件、轻副业与独立开发五条线的最新机会，标注来源与触发时间，30 天后公开回看。">
-  <link rel="canonical" href="https://rax2ai.github.io/growth-radar/">
+  <title>anthropics/skills · GitHub 项目分析 · GOI 全球需求与产品机会发现系统</title>
+  <meta name="description" content="anthropics/skills 的项目分析与副业启发。">
+  <link rel="canonical" href="https://rax2ai.github.io/growth-radar/repos/anthropics/skills/">
   <meta name="theme-color" content="#f6f1e8">
   <link rel="icon" href="/growth-radar/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/growth-radar/assets/style.css?v=411ba2f7">
+  <link rel="stylesheet" href="/growth-radar/assets/style.css?v=68675698">
   <meta property="og:title" content="GOI 全球需求与产品机会发现系统">
   <meta property="og:description" content="每天自动扫描跨境选品、内容创作、AI 软件、轻副业与独立开发五条线的最新机会，标注来源与触发时间，30 天后公开回看。">
   <meta property="og:type" content="website">
@@ -23,6 +23,7 @@
     <a class="brand" href="/growth-radar/"><span class="logo">G</span><span class="brandname">GOI 全球需求与产品机会发现系统</span><span class="brandsub">每日机会简报</span></a>
     <nav>
       <a href="/growth-radar/issues/">往期归档</a>
+      <a href="/growth-radar/projects/">项目分析</a>
       <a href="/growth-radar/topics/">主题</a>
       
       <a href="/growth-radar/categories/selection/">跨境选品</a>
@@ -43,22 +44,34 @@
 </header>
 <main class="narrow">
 
-<p class="crumb"><a href="/growth-radar/">首页</a> / GitHub 项目库 / anthropics/skills</p>
-<h1><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a></h1>
+<p class="crumb"><a href="/growth-radar/">首页</a> / <a href="/growth-radar/projects/">项目分析</a> / anthropics/skills</p>
+<h1>anthropics/skills</h1>
 <p class="meta">
-  ⭐210587 · forks 24591
+  ★ 210587 · forks 24591
    · Python
-   · created 2025-09-22
+   · 创建于 2025-09-22
+  · <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
 </p>
 <p>Public repository for Agent Skills</p>
 
 
-<p class="meta">Star 曲线：210587（2026-12-22）→ 210587（2026-12-22），共 1 次快照。</p>
+<p class="meta">Star 快照：210587（2026-12-22）→ 210587（2026-12-22），共 1 次记录。</p>
 
 <h2>项目分析</h2>
 
-<p class="empty-note">已收录但尚未分析。</p>
+<article class="article-card">
+  <p class="meta">2026-W51 · <span class="badge">值得做周边</span></p>
+  <p><strong>副业启发：</strong>Anthropic 把「提示词经验」变成了一个可安装的文件夹，这件事真正的副业机会不在写更多 skill，而在它周围的配套工具：就像 npm 生态早期最赚钱的是 lint、registry、bundle 分析器一样。你可以先做一个「skill 校验器」小工具，用一条命令检查 SKILL.md 的字段、打包结构和可疑依赖；免费开源，用来吸引流量；再卖「全量合规检查报告」或企业私有规则集——这正好解决了 issue 里包装失败、依赖疑似 typosquat、eval 输出注入这些真实抱怨。第二条更快的路是：选一个你有行业经验的垂直场景，做一个付费的单 SKILL.md 产品（19~49 美元，Gumroad 直发），两周内就能验证是否有人愿意把流程知识做成文件来买。共通原则是：不要做平台，做那个「平台一定会缺、一个人一周能写完」的小工具或小产品；并且优先做非英语市场、非开发者人群的版本，因为那里现在还没有竞争对手。</p>
+  <ul class="deep-list">
+    <li><strong>解决的问题：</strong>它解决的是「把人的流程知识交给 agent」的工程化问题：把一段经验（指令 + 脚本 + 资源文件）封装成一个自包含的 SKILL.md 文件夹，让 Claude 在执行特定任务时动态加载、稳定复现，而不是每次靠用户临时输入一长段提示词。背后确实是一个可以独立做的方向——Agent 能力的「打包 / 分发 / 校验 / 治理」层，类比 npm 之于 Node、MCP 之于工具连接。这个层不依赖 Anthropic 亲自做，任何要把 SOP、行业模板或公司品牌规范交给 agent 的人，都会需要打包与校验工具。</li>
+    <li><strong>触发背景：</strong>从 README 的证据看，2025 年 9 月仓库创建后，很快出现了 Agent Skills 开放规范（spec / agentskills.io）、Claude Code 插件市场的 /plugin marketplace 机制，以及第三方 registry（skills.sh 徽章已挂在 README 上）；这说明「skill」正在从内部特性变成公共分发格式，开发者第一次可以「写一次、到处安装」。同类规律可复用：每当一种新分发格式出现（npm、MCP、Skills），最先赚到钱的是目录站、校验器和模板生成器这类周边工具。但必须说明数据不可靠：210587 star 与「周增速 0 star/周」互相矛盾，而且近期 issue 里混有 sikl、skill、QFTBBL 之类垃圾标题，因此「为什么现在火」是从生态信号（规范 + 插件市场 + 第三方 registry）推断的，不能确认是仓库势能驱动。</li>
+    <li><strong>形态可迁移点：</strong>SKILL.md 文件夹其实是一个「新的 package 单元」，可以迁移成六种形态：(1) 目录 / 搜索引擎站：按场景分类并给出一行安装命令，主打 SEO；(2) lint / CI 校验器（CLI 加 GitHub Action）：检查 frontmatter 字段、description 长度、打包规范，以及内嵌脚本的依赖风险（issue 中已明确出现 packaging checks 失败、httpx2 被标为疑似 typosquat、eval viewer 里 eval 输出可逃出 &lt;script&gt; 标签之类真实问题）；(3) eval / benchmark 跑分：证明一个 skill 到底有没有提升效果；(4) 付费垂直 skill 包：Gumroad 数字商品，零基础设施；(5) 转换器：把文档、Notion、内部 SOP 一键转为 SKILL.md；(6) 团队私有 registry 托管版，即企业内网的 skill 仓库。</li>
+    <li><strong>盲区与切入口：</strong>① 这个仓库是 Anthropic 的官方示例（docx/pdf/pptx/xlsx 及创意类 demo），第三方长尾（具体行业的 workflow）几乎没人做；② 它优先服务 Claude 生态，跨 agent 兼容（Cursor、Cline、Codex、Gemini CLI 用同一份 skill 怎么装）是空缺；③ 质量与安全治理非常原始：issue 里已经在报打包失败、eval 输出注入、依赖疑似被仿冒（typosquat），但没有权威的校验器和安全扫描；④ 全英文、全开发者向，非技术人群（电商运营、会计、HR、地产）拿不到开箱即用的东西，中文等非英语市场没有本地化版本；⑤ 没有版本管理、依赖冲突检测和付费授权层，skill 的更新、灰度、防盗版、收费交付都没有解法；⑥ README 自带 disclaimer：这些只是示例，不能直接用于关键任务，「谁来背书一个 skill 可用」这件事本身也是空白。</li>
+    <li><strong>单人可行性：</strong>可行，但必须做窄。每周 1~3 小时的人应该选「纯静态、无后端、无 GPU、不依赖双边网络」的切入。最小切入点 A（首选）：开源一个 skill 校验 CLI 加一个 GitHub Action，每条校验规则只花一个周末来写（frontmatter、description 长度、打包结构、内嵌脚本里可疑依赖），2~3 周上线最小版；免费版用来获取流量，再挂一个付费的合规检查报告或私有规则集。它正好对应 issue 中真实存在的痛点，而且能随规范一起演进。最小切入点 B（验证付费最快）：做一个垂直付费 skill 包（例如「Shopify 商品上架文案 + 图片规范」或「Xero/QuickBooks 月结流程」），SKILL.md 本身就是产品，通过 Gumroad 直接卖 19~49 美元，成本为零。不要做：通用 marketplace 平台（需要评审、支付、风控、双边冷启动，1~3 小时/周完全撑不住）、eval/benchmark 托管服务（需要持续付费算力）。如果真的要做，第一个月只做一个，不要同时推进两件事。</li>
+  </ul>
+</article>
 
+<p class="more"><a href="/growth-radar/projects/">← 返回项目分析</a></p>
 
 </main>
 <footer>

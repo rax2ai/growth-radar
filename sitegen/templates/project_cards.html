@@ -1,0 +1,11 @@
+{% for p in projects %}
+<a class="card card-project" href="{{ p.url_path }}">
+  <div class="cover"><span class="pill">{{ p.verdict_label }}</span><span class="code">{{ p.language or '项目' }}</span></div>
+  <div class="card-body">
+    <div class="card-title">{{ p.full_name }} <span class="stars">★ {{ p.stars }}</span></div>
+    {% if p.description %}<p class="project-desc">{{ p.description[:120] }}</p>{% endif %}
+    {% if p.inspiration %}<p class="project-inspo">启发：{{ p.inspiration[:140] }}</p>{% endif %}
+    <div class="card-meta"><span>{{ p.week }}</span><span class="dot"></span><span>{% if p.weekly_growth is not none %}+{{ '%.0f'|format(p.weekly_growth) }}/周{% else %}首期收录{% endif %}</span></div>
+  </div>
+</a>
+{% endfor %}
