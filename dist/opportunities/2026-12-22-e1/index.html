@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>开源社区用「MIT+No Claude」许可证反击 Anthropic，800+ 仓库已采用 · GOI 风口雷达</title>
-  <meta name="description" content="2026-12-22 开发者 / 独立开发机会深挖：12 月 20 日有报道称，「MIT+No Claude」许可证在开源社区迅速扩散，超 800 个 GitHub 仓库已采用；这标志着对模型厂商的依赖开始被写入法律文本，且风口刚起。">
+  <title>开源社区推 MIT+No Claude 许可证反击 Anthropic，800+ GitHub 仓库已采用 · GOI 风口雷达</title>
+  <meta name="description" content="2026-12-22 开发者 / 独立开发机会深挖：12月20日，36Kr 报道：开源社区用「MIT+No Claude」变体许可证，反制模型厂商对开源代码的抓取与使用限制；采用方已从零星项目变成群体行动，窗口期刚打开。">
   <link rel="canonical" href="https://rax2ai.github.io/growth-radar/opportunities/2026-12-22-e1/">
   <meta name="theme-color" content="#865eff">
   <link rel="icon" href="/growth-radar/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="GOI 风口雷达" href="/growth-radar/rss.xml">
   <link rel="stylesheet" href="/growth-radar/assets/style.css">
-  <meta property="og:title" content="开源社区用「MIT+No Claude」许可证反击 Anthropic，800+ 仓库已采用 · GOI 风口雷达">
+  <meta property="og:title" content="开源社区推 MIT+No Claude 许可证反击 Anthropic，800+ GitHub 仓库已采用 · GOI 风口雷达">
   <meta property="og:description" content="每日扫描跨境电商选品、自媒体、AI 工具、副业新消费与独立开发五条线的副业机会，标注真实触发日期，30 天公开复盘。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rax2ai.github.io/growth-radar/">
@@ -50,26 +50,26 @@
   <span class="code">E1</span>
 </div>
 <p class="crumb"><a href="/growth-radar/">首页</a> / <a href="/growth-radar/issues/2026-12-22/">第 1 期 2026-12-22</a> / E1</p>
-<h1>开源社区用「MIT+No Claude」许可证反击 Anthropic，800+ 仓库已采用 <span class="stars">★★★★<span class="stars-off">☆</span></span></h1>
+<h1>开源社区推 MIT+No Claude 许可证反击 Anthropic，800+ GitHub 仓库已采用 <span class="stars">★★★★★<span class="stars-off"></span></span></h1>
 <p class="meta">触发日期：2026-12-20 · 分类：开发者 / 独立开发</p>
 <article class="article-card">
 <ul class="deep-list">
-  <li><strong>为什么现在火：</strong>12 月 20 日有报道称，「MIT+No Claude」许可证在开源社区迅速扩散，超 800 个 GitHub 仓库已采用；这标志着对模型厂商的依赖开始被写入法律文本，且风口刚起。</li>
-  <li><strong>需求证据：</strong>36Kr 报道称，已有“超 800 个 GitHub 仓库采用该许可证”（该数字来自媒体披露，未独立核实）；同时出现“开源社区反击 Anthropic”这类标签化讨论，说明维护者急需可执行的合规模板和检测手段。</li>
-  <li><strong>供给层：</strong>目前只有零散的许可证文本和倡议帖，缺少许可证选择器、依赖树扫描（识别仓库是否引入 Anthropic SDK 或 API 依赖）以及按许可证自动生成声明文件的工具，供给明显不足。</li>
-  <li><strong>目标人群：</strong>开源项目维护者、使用 Claude 或 Anthropic SDK 的独立开发者与 SaaS 团队。</li>
-  <li><strong>赚钱切入点：</strong>做一款 GitHub App 或命令行工具，扫描 lockfile 和 import 依赖中的 Anthropic 组件，自动提示许可证冲突并生成「No Claude」声明与 LICENSE 文件；免费版限额，团队版按月订阅，并附带「依赖去 Claude 化」迁移咨询包。</li>
-  <li><strong>风险与注意：</strong>该许可证存在能否被 OSI 承认、是否可执行的法律不确定性；风向可能被厂商政策变化迅速逆转，不要押注单一许可模板。</li>
+  <li><strong>为什么现在火：</strong>12月20日，36Kr 报道：开源社区用「MIT+No Claude」变体许可证，反制模型厂商对开源代码的抓取与使用限制；采用方已从零星项目变成群体行动，窗口期刚打开。</li>
+  <li><strong>需求证据：</strong>线索称该许可证“爆火”，超 800 个 GitHub 仓库已采用（数字来自 36Kr 报道，未独立核实）。短期内大量维护者需要选型咨询、仓库批量迁移与合规检查，但现成工具几乎空白。</li>
+  <li><strong>供给层：</strong>目前只有零散博客讨论和手动改 LICENSE 文件；缺少检测器（扫描依赖树中是否含受限条款）、CI 插件、批量改写 PR 机器人，也缺少配套的说明文档与法律免责声明模板。</li>
+  <li><strong>目标人群：</strong>中小开源项目维护者、在 CI 中管理依赖合规的独立开发者，以及向开源项目提供代码的 SaaS 团队。</li>
+  <li><strong>赚钱切入点：</strong>做一个免费在线扫描器：输入仓库 URL 或 package.json，就输出受限依赖清单与整改建议；再引导用户使用付费的批量 PR 迁移机器人、每月订阅的 CI 合规检查和许可证模板商店；也可面向企业输出一次性合规审计报告。</li>
+  <li><strong>风险与注意：</strong>此类自定义许可证的法律效力尚不明确，并且应与 Anthropic 系工具的滥用风险区分开；交付物必须声明这不是法律意见，避免成为开发者社区争议的对象。</li>
   <li><strong>来源：</strong><a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTFBOT2ZMUUtuMnJxLUNBSW9VR1NOcFZDVi1hclJIcUFWTUNRTGZkalFlZVFyYTJhZkhEdi1ROFpCTktIczZoWnFHUjVxVDRNY3RoTXlv?oc=5" rel="nofollow noopener" target="_blank">https://news.google.com/rss/articles/CBMiU0FVX3lxTFBOT2ZMUUtuMnJxLUNBSW9VR1NOcFZDVi1hclJIcUFWTUNRTGZkalFlZVFyYTJhZkhEdi1ROFpCTktIczZoWnFHUjVxVDRNY3RoTXlv?oc=5</a></li>
 </ul>
 </article>
 
 <h2>所属专题</h2>
-<div class="topics"><a class="chip" href="/growth-radar/topics/t-3f3a8abb/">开源许可</a><a class="chip" href="/growth-radar/topics/t-c8b3a539/">AI 生态博弈</a></div>
+<div class="topics"><a class="chip" href="/growth-radar/topics/t-2e60030a/">开源许可证</a><a class="chip" href="/growth-radar/topics/t-42a4bd4f/">合规工具</a></div>
 
 <p class="meta prevnext">
-  <a href="/growth-radar/opportunities/2026-12-22-d3/">← 上一条：上海金山“嗨影湾区”消费券第二弹12-21来袭，跨年档观影与影院周边</a>
-  <a href="/growth-radar/opportunities/2026-12-22-e2/">下一条：OpenClaw 带火六大开源 AI 智能体框架，安全部署与沙箱托管 →</a>
+  <a href="/growth-radar/opportunities/2026-12-22-d3/">← 上一条：哈尔滨冰雪季文旅消费券开抢，跨年冰雪游带动旅拍、住宿与代订生意</a>
+  <a href="/growth-radar/opportunities/2026-12-22-e2/">下一条：OpenClaw 爆火，开源智能体框架本地安全部署与一键打包成刚需 →</a>
 </p>
 <div class="cta"><strong>每天 9 点，自动扫一遍风口</strong>：不想错过下一期？用 RSS 订阅，新一期发布自动推送。<br><a href="/growth-radar/rss.xml">RSS 订阅 →</a></div>
 
@@ -81,7 +81,7 @@
     <span class="code">E2</span>
   </div>
   <div class="card-body">
-    <div class="card-title">OpenClaw 带火六大开源 AI 智能体框架，安全部署与沙箱托管成刚需 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
+    <div class="card-title">OpenClaw 爆火，开源智能体框架本地安全部署与一键打包成刚需 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
     <div class="card-meta"><span>2026-12-22</span><span class="dot"></span><span>开发者 / 独立开发</span></div>
   </div>
 </a>
@@ -92,7 +92,7 @@
     <span class="code">E3</span>
   </div>
   <div class="card-body">
-    <div class="card-title">yubikey-agent 支持后量子 SSH 密钥，PQC 迁移小工具窗口开启 <span class="stars">★★★<span class="stars-off">☆☆</span></span></div>
+    <div class="card-title">独立开发者把 DLSS 5 搬进浏览器并获英伟达 DLSS 研发人员认可 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
     <div class="card-meta"><span>2026-12-22</span><span class="dot"></span><span>开发者 / 独立开发</span></div>
   </div>
 </a>
