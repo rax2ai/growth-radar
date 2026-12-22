@@ -1,11 +1,11 @@
-# 公开内容站配置（V0.5 每日机会雷达）
+# 公开内容站配置（V0.5 每日机会简报）
 # 生成：python main.py sitegen [--push]
 # 部署：GitHub Pages（Actions 部署），或 Cloudflare Pages / Vercel
 
 site:
-  name: "GOI 机会雷达"
+  name: "GOI 全球需求与产品机会发现系统"
   tagline: "每天自动整理值得动手的副业、产品与开发机会"
-  description: "每天自动扫描跨境选品、内容创作、AI 软件、轻副业与独立开发五条线的真实机会，标注来源与触发时间，30 天后公开回看。"
+  description: "每天自动扫描跨境选品、内容创作、AI 软件、轻副业与独立开发五条线的最新机会，标注来源与触发时间，30 天后公开回看。"
   # 绑定自定义域名后改成正式地址（影响 RSS/sitemap/canonical，结尾不要带 /）
   base_url: "https://rax2ai.github.io/growth-radar"
 

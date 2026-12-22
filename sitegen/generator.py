@@ -26,11 +26,10 @@ log = logging.getLogger("goi.site")
 TEMPLATE_DIR = Path(__file__).resolve().parent / "templates"
 
 FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#6084fb"/><stop offset="1" stop-color="#a278ff"/></linearGradient></defs>
-<rect width="64" height="64" rx="18" fill="url(#g)"/>
-<circle cx="32" cy="32" r="15" fill="rgba(255,255,255,.92)"/>
-<circle cx="32" cy="32" r="7" fill="#865eff"/>
+<rect width="64" height="64" rx="8" fill="#1d1a16"/>
+<rect x="14" y="14" width="36" height="4" fill="#f6f1e8"/>
+<rect x="14" y="30" width="24" height="4" fill="#f6f1e8"/>
+<rect x="14" y="46" width="12" height="4" fill="#c04a2b"/>
 </svg>
 """
 
@@ -68,7 +67,7 @@ class SiteGenerator:
         css_hash = hashlib.sha256((TEMPLATE_DIR / "style.css").read_bytes()).hexdigest()[:8]
         self.env.globals.update(
             asset_version=css_hash,
-            site_name=self.cfg.get("name", "GOI 机会雷达"),
+            site_name=self.cfg.get("name", "GOI 全球需求与产品机会发现系统"),
             tagline=self.cfg.get("tagline", ""),
             description=self.cfg.get("description", ""),
             base_url=self.base_url,

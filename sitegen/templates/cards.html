@@ -1,5 +1,5 @@
 {% for c in cards %}
-<a class="card" href="{{ c.href }}">
+<a class="card card-{{ c.cat.key }}" href="{{ c.href }}">
   <div class="cover cov-{{ c.cat.key }}">
     <span class="pill">{{ c.cat.short }}</span>
     <span class="code">{{ c.code }}</span>

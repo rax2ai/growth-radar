@@ -14,7 +14,7 @@
 {% if snaps %}
 <p class="meta">Star 曲线：{{ snaps[0].stars }}（{{ snaps[0].captured_at[:10] }}）→ {{ snaps[-1].stars }}（{{ snaps[-1].captured_at[:10] }}），共 {{ snaps|length }} 次快照。</p>
 {% endif %}
-<h2>雷达分析</h2>
+<h2>项目分析</h2>
 {% for ins in insights %}
 <article class="article-card">
   <h3>{{ ins.week }} <span class="badge">{{ ins.verdict }}</span></h3>
