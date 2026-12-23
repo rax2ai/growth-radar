@@ -2,13 +2,15 @@ name: daily-brief
 
 on:
   schedule:
-    - cron: '0 1 * * *'    # 每天 UTC 01:00（北京 09:00）
-  workflow_dispatch: {}    # 支持 Actions 页面 / API 手动触发
+    - cron: '0 1 * * *'    # 主定时：每天 UTC 01:00（北京 09:00）
+    - cron: '30 1 * * *'   # 备份：UTC 01:30（北京 09:30）
+    - cron: '0 2 * * *'    # 备份：UTC 02:00（北京 10:00）
+  workflow_dispatch: {}    # 支持 Actions 页面 / API 手动触发（手动触发总是重新生成）
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: write          # 允许把 dist/ 和 data/radar.db 提交回仓库
+  pages: write             # 发布到 GitHub Pages
+  id-token: write          # deploy-pages OIDC
 
 concurrency:
   group: daily-brief
@@ -17,19 +19,36 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check if today's issue already exists
+        id: check
+        run: |
+          SKIP=false
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ -f data/radar.db ]; then
+            EXISTS=$(python3 -c "import sqlite3; from datetime import datetime,timezone,timedelta; d=datetime.now(timezone(timedelta(hours=8))).strftime('%Y-%m-%d'); c=sqlite3.connect('data/radar.db'); print('1' if c.execute('SELECT 1 FROM daily_issues WHERE issue_date=?',(d,)).fetchone() else '0')")
+            if [ "$EXISTS" = "1" ]; then
+              SKIP=true
+              echo "today's issue already exists, skipping scheduled run"
+            fi
+          fi
+          echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
+
       - uses: actions/setup-python@v5
+        if: steps.check.outputs.skip != 'true'
         with:
           python-version: '3.12'
           cache: pip
 
       - name: Install dependencies
+        if: steps.check.outputs.skip != 'true'
         run: pip install -r requirements.txt
 
       - name: Weekly GitHub project radar (collect + analyze)
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' && steps.check.outputs.skip != 'true'
         env:
           GOI_DB_PATH: data/radar.db
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -44,6 +63,7 @@ jobs:
           fi
 
       - name: Daily brief (collect -> LLM analyze -> sitegen)
+        if: steps.check.outputs.skip != 'true'
         env:
           GOI_DB_PATH: data/radar.db
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -56,6 +76,7 @@ jobs:
           python main.py sitegen --output dist
 
       - name: Commit site and database
+        if: steps.check.outputs.skip != 'true'
         run: |
           git config user.name "goi-bot"
           git config user.email "goi-bot@users.noreply.github.com"
@@ -68,15 +89,18 @@ jobs:
           fi
 
       - name: Setup Pages
+        if: steps.check.outputs.skip != 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
+        if: steps.check.outputs.skip != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.skip != 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
