@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inferrax 用 Rust+Metal 在 23GiB 跑 95B MoE，Mac 本地推理现窗口 · GOI 全球需求与产品机会发现系统</title>
+  <meta name="description" content="2026-12-24 开发者与独立产品机会：12 月 23 日 Show HN 上，一个纯 Rust + Metal 4.1 的 LLM 引擎展示了在单机 Mac 上以 23GiB 内存运行 95B 级 MoE 模型，当天冲到 300 分、90 条评论，说明 Apple Silicon 本地大模型推理正从「能跑」走向「可日常用」。">
+  <link rel="canonical" href="https://rax2ai.github.io/growth-radar/opportunities/2026-12-24-e1/">
+  <meta name="theme-color" content="#f6f1e8">
+  <link rel="icon" href="/growth-radar/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/growth-radar/assets/style.css?v=68675698">
+  <meta property="og:title" content="Inferrax 用 Rust+Metal 在 23GiB 跑 95B MoE，Mac 本地推理现窗口 · GOI 全球需求与产品机会发现系统">
+  <meta property="og:description" content="每天自动扫描跨境选品、内容创作、AI 软件、轻副业与独立开发五条线的最新机会，标注来源与触发时间，30 天后公开回看。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rax2ai.github.io/growth-radar/">
+  <meta property="og:site_name" content="GOI 全球需求与产品机会发现系统">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/growth-radar/"><span class="logo">G</span><span class="brandname">GOI 全球需求与产品机会发现系统</span><span class="brandsub">每日机会简报</span></a>
+    <nav>
+      <a href="/growth-radar/issues/">往期归档</a>
+      <a href="/growth-radar/projects/">项目分析</a>
+      <a href="/growth-radar/topics/">主题</a>
+      
+      <a href="/growth-radar/categories/selection/">跨境选品</a>
+      
+      <a href="/growth-radar/categories/creator/">内容创作</a>
+      
+      <a href="/growth-radar/categories/software/">AI 软件</a>
+      
+      <a href="/growth-radar/categories/side_hustle/">轻副业</a>
+      
+      <a href="/growth-radar/categories/dev/">独立开发</a>
+      
+      <a href="/growth-radar/reviews/">效果回看</a>
+      <a href="/growth-radar/about/">方法说明</a>
+    </nav>
+    <a class="sub-btn" href="/growth-radar/subscribe/">邮件订阅</a>
+  </div>
+</header>
+<main class="narrow">
+
+<div class="banner cov-dev">
+  <span class="pill">开发者与独立产品</span>
+  <span class="bdate">2026-12-24</span>
+  <span class="code">E1</span>
+</div>
+<p class="crumb"><a href="/growth-radar/">首页</a> / <a href="/growth-radar/issues/2026-12-24/">第 3 期 2026-12-24</a> / E1</p>
+<h1>Inferrax 用 Rust+Metal 在 23GiB 跑 95B MoE，Mac 本地推理现窗口 <span class="stars">★★★★★<span class="stars-off"></span></span></h1>
+<p class="meta">触发时间：2026-12-23 · 分类：开发者与独立产品</p>
+<article class="article-card">
+<ul class="deep-list">
+  <li><strong>触发背景：</strong>12 月 23 日 Show HN 上，一个纯 Rust + Metal 4.1 的 LLM 引擎展示了在单机 Mac 上以 23GiB 内存运行 95B 级 MoE 模型，当天冲到 300 分、90 条评论，说明 Apple Silicon 本地大模型推理正从「能跑」走向「可日常用」。</li>
+  <li><strong>数据与线索：</strong>线索显示该项目获 300 points、90 comments（来自 HN 页面，未独立核实）；核心卖点是 95B MoE 仅占 23 GiB 内存，直击 Apple Silicon 统一内存用户想本地跑大模型、又不愿整机交给云端的核心需求。</li>
+  <li><strong>供给与空档：</strong>现有做法是 llama.cpp、MLX、Ollama 等通用运行时，而 Metal 4.1 新特性和 MoE 稀疏激活的高效实现仍是少数先行者的试验田；面向普通用户的模型打包、内存规划、性能基准与「哪台 Mac 跑哪个模型」的选型工具基本空白。</li>
+  <li><strong>适合谁看：</strong>Mac 平台本地 AI 工具开发者、想在离线或隐私场景部署大模型的团队，以及做推理性能评测与硬件选型咨询的人。</li>
+  <li><strong>可落地玩法：</strong>可以做一个 Apple Silicon 本地模型选型与一键部署工具：按芯片型号与内存档位给出可跑模型清单、实测 tok/s 基准，会员制提供每月基准更新，并配套企业内网离线部署服务。</li>
+  <li><strong>风险提示：</strong>底层依赖 Metal 与特定 macOS 版本，框架迭代快，模型许可与商用条款也需逐一核实。</li>
+  <li><strong>信息来源：</strong>
+  <div class="source-list">
+    <a class="source-link" href="https://github.com/erfanzar/inferrex" title="Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB" rel="nofollow noopener" target="_blank">github.com<span>↗</span></a>
+  </div>
+  </li>
+</ul>
+</article>
+
+<h2>相关主题</h2>
+<div class="topics"><a class="chip" href="/growth-radar/topics/t-b16717e2/">本地推理</a><a class="chip" href="/growth-radar/topics/apple-silicon/">Apple Silicon</a></div>
+
+<p class="meta prevnext">
+  <a href="/growth-radar/opportunities/2026-12-24-d3/">← 上一条：哈尔滨文旅消费券带动搜索量环比激增310%，元旦前冰雪游预订窗口打开</a>
+  <a href="/growth-radar/opportunities/2026-12-24-e2/">下一条：HN 上 AI 实验室情感追踪帖获 345 分/164 评，模型口碑 →</a>
+</p>
+<div class="cta"><strong>每天 9 点，一份新的机会简报</strong>：邮件订阅即将上线，后续每期精选会直接发送到你的邮箱。<br><a href="/growth-radar/subscribe/">了解邮件订阅 →</a></div>
+
+<h2>同类最新机会</h2>
+<div class="grid">
+<a class="card card-dev" href="/growth-radar/opportunities/2026-12-24-e2/">
+  <div class="cover cov-dev">
+    <span class="pill">独立开发</span>
+    <span class="code">E2</span>
+  </div>
+  <div class="card-body">
+    <div class="card-title">HN 上 AI 实验室情感追踪帖获 345 分/164 评，模型口碑监测需求浮现 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
+    <div class="card-meta"><span>2026-12-24</span><span class="dot"></span><span>开发者与独立产品</span></div>
+  </div>
+</a>
+
+<a class="card card-dev" href="/growth-radar/opportunities/2026-12-24-e3/">
+  <div class="cover cov-dev">
+    <span class="pill">独立开发</span>
+    <span class="code">E3</span>
+  </div>
+  <div class="card-body">
+    <div class="card-title">开源维护者安全报告量激增，AI 生成报告分诊成刚需 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
+    <div class="card-meta"><span>2026-12-24</span><span class="dot"></span><span>开发者与独立产品</span></div>
+  </div>
+</a>
+
+<a class="card card-dev" href="/growth-radar/opportunities/2026-12-23-e1/">
+  <div class="cover cov-dev">
+    <span class="pill">独立开发</span>
+    <span class="code">E1</span>
+  </div>
+  <div class="card-body">
+    <div class="card-title">小红书众筹2027年1月上线，首批招募科技硬件/独立游戏并给流量扶持 <span class="stars">★★★★★<span class="stars-off"></span></span></div>
+    <div class="card-meta"><span>2026-12-23</span><span class="dot"></span><span>开发者与独立产品</span></div>
+  </div>
+</a>
+
+<a class="card card-dev" href="/growth-radar/opportunities/2026-12-23-e2/">
+  <div class="cover cov-dev">
+    <span class="pill">独立开发</span>
+    <span class="code">E2</span>
+  </div>
+  <div class="card-body">
+    <div class="card-title">Anthropic封锁引发开发者反对，Claude API单一依赖风险催生多模型切换需求 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
+    <div class="card-meta"><span>2026-12-23</span><span class="dot"></span><span>开发者与独立产品</span></div>
+  </div>
+</a>
+</div>
+<p class="meta"><a href="/growth-radar/categories/dev/">查看开发者与独立产品全部机会 →</a></p>
+
+
+</main>
+<footer>
+  <div class="foot">
+    <div><span class="fbrand">GOI 全球需求与产品机会发现系统</span><br>每天自动整理值得动手的副业、产品与开发机会。每条标注来源与触发时间，未核实数字注明存疑，30 天后公开回看。</div>
+    <div><a href="/growth-radar/about/">方法说明</a> · <a href="/growth-radar/privacy/">隐私说明</a> · <a href="/growth-radar/subscribe/">邮件订阅</a></div>
+  </div>
+</footer>
+</body>
+</html>
