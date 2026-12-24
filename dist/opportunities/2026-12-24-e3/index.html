@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>开源维护者被海量漏洞报告淹没：披露渠道分流工具缺失 · 副业机会侦察系统</title>
-  <meta name="description" content="2026-12-24 开发者与独立产品机会：12月23日 Lobsters 热帖《Please just email me security reports》中，维护者抱怨今年收到的安全报告急剧增加，并公开要求改走邮件；这说明由 AI 生成的低质量漏洞报告已形成广泛压力。">
+  <title>Inferrax 在23GiB跑95B MoE，做Mac本地模型部署服务 · 副业机会侦察系统</title>
+  <meta name="description" content="2026-12-24 开发者与独立产品机会：12月23日 Show HN 的 Inferrax 展示 Rust/Metal 4.1 引擎在 23 GiB 内运行 95B MoE，说明苹果芯片本地大模型部署门槛继续下降。">
   <link rel="canonical" href="https://goi.giay.top/opportunities/2026-12-24-e3/">
   <meta name="theme-color" content="#f6f1e8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css?v=68675698">
-  <meta property="og:title" content="开源维护者被海量漏洞报告淹没：披露渠道分流工具缺失 · 副业机会侦察系统">
+  <meta property="og:title" content="Inferrax 在23GiB跑95B MoE，做Mac本地模型部署服务 · 副业机会侦察系统">
   <meta property="og:description" content="每天自动扫描跨境选品、内容创作、AI 软件、轻副业与独立开发五条线的最新机会，标注来源与触发时间，30 天后公开回看。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://goi.giay.top/">
@@ -50,29 +50,29 @@
   <span class="code">E3</span>
 </div>
 <p class="crumb"><a href="/">首页</a> / <a href="/issues/2026-12-24/">第 3 期 2026-12-24</a> / E3</p>
-<h1>开源维护者被海量漏洞报告淹没：披露渠道分流工具缺失 <span class="stars">★★★★<span class="stars-off">☆</span></span></h1>
+<h1>Inferrax 在23GiB跑95B MoE，做Mac本地模型部署服务 <span class="stars">★★★★<span class="stars-off">☆</span></span></h1>
 <p class="meta">触发时间：2026-12-23 · 分类：开发者与独立产品</p>
 <article class="article-card">
 <ul class="deep-list">
-  <li><strong>触发背景：</strong>12月23日 Lobsters 热帖《Please just email me security reports》中，维护者抱怨今年收到的安全报告急剧增加，并公开要求改走邮件；这说明由 AI 生成的低质量漏洞报告已形成广泛压力。</li>
-  <li><strong>数据与线索：</strong>帖中作者自述「Like every open source maintainer, I&#39;ve seen a sharp increase in reports this year」，并强调其主页与仓库 SECURITY.txt 多年来都写明要求邮件报送（具体增幅未核实）。</li>
-  <li><strong>供给与空档：</strong>现有做法是 GitHub Security Advisory、直接发邮件、漏洞赏金平台等，但都缺少提交前自动过滤：无法识别模板化 AI 报告、重复投递与缺少 PoC 的空报告，维护者只能逐封人工阅读。</li>
-  <li><strong>适合谁看：</strong>独立开发者、小型开源项目维护者，以及人手有限的安全响应团队。</li>
-  <li><strong>可落地玩法：</strong>做「security@ 收件箱过滤器」：接入邮箱或 GitHub，先做去重、AI 模板识别与严重度初筛，只把有效报告转成工单；核心功能开源，按项目按项目订阅托管版并收取费用。</li>
-  <li><strong>风险提示：</strong>误筛真实漏洞的后果严重，必须保留人工复核入口；GitHub 等平台若内置同类过滤，独立工具的空间会被压缩。</li>
+  <li><strong>触发背景：</strong>12月23日 Show HN 的 Inferrax 展示 Rust/Metal 4.1 引擎在 23 GiB 内运行 95B MoE，说明苹果芯片本地大模型部署门槛继续下降。</li>
+  <li><strong>数据与线索：</strong>线索显示该 Show HN 获得 300 分、90 条评论（未独立核实），项目主张为 Rust 与 Metal 4.1 的 LLM 引擎、95B MoE 占用 23 GiB。</li>
+  <li><strong>供给与空档：</strong>已有 llama.cpp、MLX 等开源推理方案和零散教程；还没被满足的是面向非专家的 Mac 一键安装、模型包选择、性能基准与企业私有部署托管。</li>
+  <li><strong>适合谁看：</strong>Mac 开发者、隐私敏感团队和需要本地推理的 AI 应用开发者。</li>
+  <li><strong>可落地玩法：</strong>提供一键部署脚本/桌面封装和付费模型包，按年订阅；同时为企业做本地推理网关部署与调优服务。</li>
+  <li><strong>风险提示：</strong>受硬件内存和 Metal 兼容性限制，开源项目许可证与维护状态会带来交付风险。</li>
   <li><strong>信息来源：</strong>
   <div class="source-list">
-    <a class="source-link" href="https://lobste.rs/s/u6lrzv/please_just_email_me_security_reports" title="Please just email me security reports" rel="nofollow noopener" target="_blank">lobste.rs<span>↗</span></a>
+    <a class="source-link" href="https://github.com/erfanzar/inferrex" title="Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB" rel="nofollow noopener" target="_blank">github.com<span>↗</span></a>
   </div>
   </li>
 </ul>
 </article>
 
 <h2>相关主题</h2>
-<div class="topics"><a class="chip" href="/topics/t-936fdb27/">开源维护</a><a class="chip" href="/topics/t-47482b4e/">安全工具</a></div>
+<div class="topics"><a class="chip" href="/topics/llm/">本地LLM</a><a class="chip" href="/topics/t-ac1367cb/">开发工具</a></div>
 
 <p class="meta prevnext">
-  <a href="/opportunities/2026-12-24-e2/">← 上一条：HN 情绪追踪站获 345 分：AI 实验室口碑监测可做订阅</a>
+  <a href="/opportunities/2026-12-24-e2/">← 上一条：HN Wrapped 2026 年末上线，复刻社区年度报告生成器</a>
   
 </p>
 <div class="cta"><strong>每天 9 点，一份新的机会简报</strong>：邮件订阅即将上线，后续每期精选会直接发送到你的邮箱。<br><a href="/subscribe/">了解邮件订阅 →</a></div>
@@ -85,7 +85,7 @@
     <span class="code">E1</span>
   </div>
   <div class="card-body">
-    <div class="card-title">Inferrax 在 23GiB 跑 95B MoE，Mac 本地推理周边仍空缺 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
+    <div class="card-title">AI实验室情绪追踪获345分，可做模型舆情订阅看板 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
     <div class="card-meta"><span>2026-12-24</span><span class="dot"></span><span>开发者与独立产品</span></div>
   </div>
 </a>
@@ -96,7 +96,7 @@
     <span class="code">E2</span>
   </div>
   <div class="card-body">
-    <div class="card-title">HN 情绪追踪站获 345 分：AI 实验室口碑监测可做订阅 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
+    <div class="card-title">HN Wrapped 2026 年末上线，复刻社区年度报告生成器 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
     <div class="card-meta"><span>2026-12-24</span><span class="dot"></span><span>开发者与独立产品</span></div>
   </div>
 </a>
