@@ -79,7 +79,7 @@ def test_end_to_end_offline(repo, tmp_path):
     # 5. 周报
     out = generate_weekly_report(repo, tmp_path / "reports", llm=None)
     content = out.read_text(encoding="utf-8")
-    assert "GOI 每周机会报告" in content
+    assert "副业机会侦察系统 · 每周机会报告" in content
     assert "离线启发式" in content
     assert "证据" in content
 
