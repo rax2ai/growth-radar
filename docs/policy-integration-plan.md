@@ -181,3 +181,4 @@ EcoPolicy-AI 能力层（政策采集 / 匹配 / ROI / 组合 / 追踪）
 
 - 2026-12-25：阶段 0 基线测试完成，结果见 `docs/policy-integration-baseline.md`（6 个可解析政策源在 GitHub Actions 可达，依赖无新增，62 项测试通过，预算与边界确认）→ 阶段 0 门禁通过。
 - 2026-12-25：阶段 1 已落地代码：`policy_engine/collector.py`、`config/policy.yaml`、`policy_items` 表、`policy-collect` 命令、每日 workflow 采集步骤、Prompt 政策引用规则、机会卡片「政策」标签；进入 7 天观察期，按阶段 1 的 6 项触发信号评估是否进入阶段 2。
+- 2026-12-25 试运行（workflow_dispatch `51701892340`）：`policy-collect` 成功，`policy_items` 累计 8 条；当日第 4 期 16 条机会中 4 条引用政策来源（A2、D1、D3、E1，占 25%），「政策」标签已在公开站生效；当日 20 次 LLM 调用共 $0.73772（含手动重跑与周度雷达，稳态单次日报约 $0.17~$0.18）。阶段 1 观察期开始，暂不进入阶段 2。
