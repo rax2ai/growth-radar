@@ -33,6 +33,27 @@
   {"@context":"https://schema.org","@type":"Organization","name":"\u673a\u4f1a\u4fe1\u53f7","url":"https://goi.giay.top/","logo":"https://goi.giay.top/assets/og.png"}
   </script>
   
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F67KF3DHYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', "G-F67KF3DHYT");
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="http"]') : null;
+      if (!a) return;
+      try {
+        var u = new URL(a.href, location.href);
+        if (u.hostname === location.hostname) return;
+        gtag('event', 'outbound_click', {
+          link_url: a.href,
+          link_text: (a.innerText || a.title || '').trim().slice(0, 80)
+        });
+      } catch (err) {}
+    }, true);
+  </script>
+  
 </head>
 <body>
 <header>
@@ -73,7 +94,7 @@
     <span class="code">E1</span>
   </div>
   <div class="card-body">
-    <div class="card-title">发改委等多部门印发民企参与国家重大项目长效机制方案，中小技术企业可切入申报信息服务 <span class="stars">★★★<span class="stars-off">☆☆</span></span></div>
+    <div class="card-title">发改委等8部门12月23日印发民企参与国家重大项目长效机制方案，轻量申报合规工具出现窗口 <span class="stars">★★★<span class="stars-off">☆☆</span></span></div>
     <div class="card-meta"><span>2026-12-25</span><span class="dot"></span><span>开发者与独立产品</span></div>
   </div>
 </a>
@@ -84,7 +105,7 @@
     <span class="code">E2</span>
   </div>
   <div class="card-body">
-    <div class="card-title">Inferrax用Rust+Metal 4.1在23GiB跑95B MoE，HN获300赞，本地推理配套服务窗口打开 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
+    <div class="card-title">Inferrax 在 HN 获300分：Rust+Metal 让 23GiB 内存跑 95B MoE，Mac 本地推理可被封装 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
     <div class="card-meta"><span>2026-12-25</span><span class="dot"></span><span>开发者与独立产品</span></div>
   </div>
 </a>
@@ -95,7 +116,7 @@
     <span class="code">E3</span>
   </div>
   <div class="card-body">
-    <div class="card-title">HN实验室情绪看板获345赞、164条评论，AI厂商口碑监测可低成本复制成垂直产品 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
+    <div class="card-title">HN 情绪追踪帖获345分：AI 实验室口碑被公开量化，模型厂商舆情订阅存在机会 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
     <div class="card-meta"><span>2026-12-25</span><span class="dot"></span><span>开发者与独立产品</span></div>
   </div>
 </a>

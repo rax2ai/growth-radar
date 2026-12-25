@@ -33,6 +33,27 @@
   {"@context":"https://schema.org","@type":"Organization","name":"\u673a\u4f1a\u4fe1\u53f7","url":"https://goi.giay.top/","logo":"https://goi.giay.top/assets/og.png"}
   </script>
   
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F67KF3DHYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', "G-F67KF3DHYT");
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="http"]') : null;
+      if (!a) return;
+      try {
+        var u = new URL(a.href, location.href);
+        if (u.hostname === location.hostname) return;
+        gtag('event', 'outbound_click', {
+          link_url: a.href,
+          link_text: (a.innerText || a.title || '').trim().slice(0, 80)
+        });
+      } catch (err) {}
+    }, true);
+  </script>
+  
 </head>
 <body>
 <header>
@@ -73,7 +94,7 @@
     <span class="code">A1</span>
   </div>
   <div class="card-body">
-    <div class="card-title">TikTok Shop开放欧洲12国站点，领航计划推10亿激励补齐本地经营链路 <span class="stars">★★★★★<span class="stars-off"></span></span></div>
+    <div class="card-title">TikTok Shop开放欧洲12国站点，领航计划投10亿激励招商 <span class="stars">★★★★★<span class="stars-off"></span></span></div>
     <div class="card-meta"><span>2026-12-25</span><span class="dot"></span><span>跨境与独立站选品</span></div>
   </div>
 </a>

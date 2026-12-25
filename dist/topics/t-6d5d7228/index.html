@@ -33,6 +33,27 @@
   {"@context":"https://schema.org","@type":"Organization","name":"\u673a\u4f1a\u4fe1\u53f7","url":"https://goi.giay.top/","logo":"https://goi.giay.top/assets/og.png"}
   </script>
   
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F67KF3DHYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', "G-F67KF3DHYT");
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="http"]') : null;
+      if (!a) return;
+      try {
+        var u = new URL(a.href, location.href);
+        if (u.hostname === location.hostname) return;
+        gtag('event', 'outbound_click', {
+          link_url: a.href,
+          link_text: (a.innerText || a.title || '').trim().slice(0, 80)
+        });
+      } catch (err) {}
+    }, true);
+  </script>
+  
 </head>
 <body>
 <header>
@@ -67,13 +88,13 @@
   <p class="meta">共 1 条机会</p>
 </div>
 <div class="grid">
-<a class="card card-software" href="/opportunities/2026-12-25-c4/">
+<a class="card card-software" href="/opportunities/2026-12-25-c2/">
   <div class="cover cov-software">
     <span class="pill">AI 软件</span>
-    <span class="code">C4</span>
+    <span class="code">C2</span>
   </div>
   <div class="card-body">
-    <div class="card-title">AI 编程工具 OpenCode 弃用 Electron，启动速度最多快 100 倍 <span class="stars">★★★<span class="stars-off">☆☆</span></span></div>
+    <div class="card-title">OpenCode弃用Electron启动最多快100倍，轻量AI编程工具可切企业研发 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
     <div class="card-meta"><span>2026-12-25</span><span class="dot"></span><span>AI 工具与软件产品</span></div>
   </div>
 </a>

@@ -33,6 +33,27 @@
   {"@context":"https://schema.org","@type":"Organization","name":"\u673a\u4f1a\u4fe1\u53f7","url":"https://goi.giay.top/","logo":"https://goi.giay.top/assets/og.png"}
   </script>
   
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F67KF3DHYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', "G-F67KF3DHYT");
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="http"]') : null;
+      if (!a) return;
+      try {
+        var u = new URL(a.href, location.href);
+        if (u.hostname === location.hostname) return;
+        gtag('event', 'outbound_click', {
+          link_url: a.href,
+          link_text: (a.innerText || a.title || '').trim().slice(0, 80)
+        });
+      } catch (err) {}
+    }, true);
+  </script>
+  
 </head>
 <body>
 <header>
@@ -73,7 +94,7 @@
     <span class="code">C1</span>
   </div>
   <div class="card-body">
-    <div class="card-title">Google 发布 Model Specializer：不写代码即可定制训练专属 AI 智能体 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
+    <div class="card-title">Google发布Model Specializer：零代码训练智能体，垂直Agent交付门槛下降 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
     <div class="card-meta"><span>2026-12-25</span><span class="dot"></span><span>AI 工具与软件产品</span></div>
   </div>
 </a>

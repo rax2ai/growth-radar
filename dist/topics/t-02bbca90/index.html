@@ -33,6 +33,27 @@
   {"@context":"https://schema.org","@type":"Organization","name":"\u673a\u4f1a\u4fe1\u53f7","url":"https://goi.giay.top/","logo":"https://goi.giay.top/assets/og.png"}
   </script>
   
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F67KF3DHYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', "G-F67KF3DHYT");
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="http"]') : null;
+      if (!a) return;
+      try {
+        var u = new URL(a.href, location.href);
+        if (u.hostname === location.hostname) return;
+        gtag('event', 'outbound_click', {
+          link_url: a.href,
+          link_text: (a.innerText || a.title || '').trim().slice(0, 80)
+        });
+      } catch (err) {}
+    }, true);
+  </script>
+  
 </head>
 <body>
 <header>
@@ -64,9 +85,20 @@
 <p class="crumb"><a href="/">首页</a> / <a href="/topics/">主题</a> / 独立开发</p>
 <div class="page-head">
   <h1>独立开发</h1>
-  <p class="meta">共 2 条机会</p>
+  <p class="meta">共 3 条机会</p>
 </div>
 <div class="grid">
+<a class="card card-dev" href="/opportunities/2026-12-25-e3/">
+  <div class="cover cov-dev">
+    <span class="pill">独立开发</span>
+    <span class="code">E3</span>
+  </div>
+  <div class="card-body">
+    <div class="card-title">HN 情绪追踪帖获345分：AI 实验室口碑被公开量化，模型厂商舆情订阅存在机会 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
+    <div class="card-meta"><span>2026-12-25</span><span class="dot"></span><span>开发者与独立产品</span></div>
+  </div>
+</a>
+
 <a class="card card-dev" href="/opportunities/2026-12-24-e2/">
   <div class="cover cov-dev">
     <span class="pill">独立开发</span>

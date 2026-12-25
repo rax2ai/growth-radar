@@ -33,6 +33,27 @@
   {"@context":"https://schema.org","@type":"Organization","name":"\u673a\u4f1a\u4fe1\u53f7","url":"https://goi.giay.top/","logo":"https://goi.giay.top/assets/og.png"}
   </script>
   
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F67KF3DHYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', "G-F67KF3DHYT");
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="http"]') : null;
+      if (!a) return;
+      try {
+        var u = new URL(a.href, location.href);
+        if (u.hostname === location.hostname) return;
+        gtag('event', 'outbound_click', {
+          link_url: a.href,
+          link_text: (a.innerText || a.title || '').trim().slice(0, 80)
+        });
+      } catch (err) {}
+    }, true);
+  </script>
+  
 </head>
 <body>
 <header>
@@ -64,7 +85,7 @@
 <p class="crumb"><a href="/">首页</a> / <a href="/topics/">主题</a> / 政策</p>
 <div class="page-head">
   <h1>政策</h1>
-  <p class="meta">共 4 条机会</p>
+  <p class="meta">共 3 条机会</p>
 </div>
 <div class="grid">
 <a class="card card-selection" href="/opportunities/2026-12-25-a2/">
@@ -78,24 +99,13 @@
   </div>
 </a>
 
-<a class="card card-side_hustle" href="/opportunities/2026-12-25-d1/">
-  <div class="cover cov-side_hustle">
-    <span class="pill">轻副业</span>
-    <span class="code">D1</span>
-  </div>
-  <div class="card-body">
-    <div class="card-title">中办国办印发2027年元旦春节工作通知，静安跨年迎新消费券12月26日上线 <span class="stars">★★★★★<span class="stars-off"></span></span></div>
-    <div class="card-meta"><span>2026-12-25</span><span class="dot"></span><span>轻副业与新消费</span></div>
-  </div>
-</a>
-
 <a class="card card-side_hustle" href="/opportunities/2026-12-25-d3/">
   <div class="cover cov-side_hustle">
     <span class="pill">轻副业</span>
     <span class="code">D3</span>
   </div>
   <div class="card-body">
-    <div class="card-title">财政部等三部门公告：2027年1月1日起贵重首饰及珠宝玉石消费税改在零售环节征收 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
+    <div class="card-title">财政部等三部门公告2026年第31号：珠宝玉石消费税2027年起改零售环节征收 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
     <div class="card-meta"><span>2026-12-25</span><span class="dot"></span><span>轻副业与新消费</span></div>
   </div>
 </a>
@@ -106,7 +116,7 @@
     <span class="code">E1</span>
   </div>
   <div class="card-body">
-    <div class="card-title">发改委等多部门印发民企参与国家重大项目长效机制方案，中小技术企业可切入申报信息服务 <span class="stars">★★★<span class="stars-off">☆☆</span></span></div>
+    <div class="card-title">发改委等8部门12月23日印发民企参与国家重大项目长效机制方案，轻量申报合规工具出现窗口 <span class="stars">★★★<span class="stars-off">☆☆</span></span></div>
     <div class="card-meta"><span>2026-12-25</span><span class="dot"></span><span>开发者与独立产品</span></div>
   </div>
 </a>

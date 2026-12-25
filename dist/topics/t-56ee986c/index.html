@@ -33,6 +33,27 @@
   {"@context":"https://schema.org","@type":"Organization","name":"\u673a\u4f1a\u4fe1\u53f7","url":"https://goi.giay.top/","logo":"https://goi.giay.top/assets/og.png"}
   </script>
   
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F67KF3DHYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', "G-F67KF3DHYT");
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="http"]') : null;
+      if (!a) return;
+      try {
+        var u = new URL(a.href, location.href);
+        if (u.hostname === location.hostname) return;
+        gtag('event', 'outbound_click', {
+          link_url: a.href,
+          link_text: (a.innerText || a.title || '').trim().slice(0, 80)
+        });
+      } catch (err) {}
+    }, true);
+  </script>
+  
 </head>
 <body>
 <header>
@@ -67,13 +88,13 @@
   <p class="meta">共 4 条机会</p>
 </div>
 <div class="grid">
-<a class="card card-creator" href="/opportunities/2026-12-25-b2/">
+<a class="card card-creator" href="/opportunities/2026-12-25-b1/">
   <div class="cover cov-creator">
     <span class="pill">内容创作</span>
-    <span class="code">B2</span>
+    <span class="code">B1</span>
   </div>
   <div class="card-body">
-    <div class="card-title">AI短剧两极分化：98.7%半年不回本，单部《漂亮的恶意》广告收入270万元 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
+    <div class="card-title">AI短剧两极分化：98.7%半年难回本，头部单部广告收入270万元 <span class="stars">★★★★<span class="stars-off">☆</span></span></div>
     <div class="card-meta"><span>2026-12-25</span><span class="dot"></span><span>内容创作与自媒体</span></div>
   </div>
 </a>
