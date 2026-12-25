@@ -417,6 +417,9 @@ def collect_policies(conn, cfg: dict, *, fetch_text_fn: FetchFunc | None = None,
             if not url or url in seen_urls:
                 continue
             seen_urls.add(url)
+            # 滚动政策库：已入库的政策不再重复抓详情，把每日配额留给未入库的政策
+            if conn.execute("SELECT 1 FROM policy_items WHERE url = ? LIMIT 1", (url,)).fetchone():
+                continue
             src_stat["matched"] += 1
             candidates.append({
                 "title": title,
