@@ -254,6 +254,8 @@ class SiteGenerator:
         assets = dist / "assets"
         assets.mkdir(exist_ok=True)
         shutil.copy2(TEMPLATE_DIR / "style.css", assets / "style.css")
+        if (TEMPLATE_DIR / "og.png").is_file():
+            shutil.copy2(TEMPLATE_DIR / "og.png", assets / "og.png")
         (dist / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
 
         pages = len(self.written)

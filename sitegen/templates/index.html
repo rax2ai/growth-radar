@@ -1,6 +1,16 @@
 {% extends "base.html" %}
 {% block title %}{{ site_name }} | 每日副业、产品与开发机会清单{% endblock %}
 {% block desc %}{{ description or tagline }}{% endblock %}
+{% block head_extra %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"zh-CN","mainEntity":[
+{"@type":"Question","name":{{ (site_name ~ "是什么？")|tojson }},"acceptedAnswer":{"@type":"Answer","text":{{ (site_name ~ "每天北京时间 9 点自动整理最近 24–72 小时出现的副业、产品与开发机会，划分为跨境选品、内容创作、AI 软件、轻副业、独立开发五个方向。截至最新一期已更新 " ~ stats.issues ~ " 期，收录 " ~ stats.opportunities ~ " 条机会。")|tojson }} }},
+{"@type":"Question","name":"信息从哪里来？","acceptedAnswer":{"@type":"Answer","text":"内容来自公开渠道的公开信息与多个信源的综合整理，经自动筛选与 AI 辅助提炼。我们只呈现可回溯的线索与判断，不对信息的完整性或准确性作出保证。"}},
+{"@type":"Question","name":"每条机会包含什么？","acceptedAnswer":{"@type":"Answer","text":"触发背景、数据与线索、供给与空档、适合谁看、可落地玩法、风险提示六个维度，并标注触发时间与推荐指数。内容仅作信息参考，不构成商业或投资建议。"}},
+{"@type":"Question","name":"什么是 30 天公开回看？","acceptedAnswer":{"@type":"Answer","text":"每条机会发布满 30 天后进入效果回看，逐条标记命中、持平或未命中，公开可查。"}}
+]}
+</script>
+{% endblock %}
 {% block content %}
 <section class="hero">
   <p class="kicker">Daily Opportunity Brief</p>

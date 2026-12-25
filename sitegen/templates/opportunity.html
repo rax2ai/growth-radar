@@ -2,7 +2,14 @@
 {% block title %}{{ o.title }} · {{ site_name }}{% endblock %}
 {% block desc %}{{ o.issue_date }} {{ o.cat.name }}机会：{{ o.why_now }}{% endblock %}
 {% block ogtitle %}{{ o.title }} · {{ site_name }}{% endblock %}
+{% block ogdesc %}{{ o.issue_date }} {{ o.cat.name }}机会：{{ o.why_now }}{% endblock %}
+{% block ogtype %}article{% endblock %}
 {% block canonical %}{{ base_url }}/opportunities/{{ o.slug }}/{% endblock %}
+{% block head_extra %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":{{ o.title|tojson }},"description":{{ (o.why_now or o.title)|tojson }},"datePublished":{{ o.issue_date|tojson }},"dateModified":{{ o.issue_date|tojson }},"inLanguage":"zh-CN","mainEntityOfPage":{{ (base_url ~ '/opportunities/' ~ o.slug ~ '/')|tojson }},"author":{"@type":"Organization","name":{{ site_name|tojson }}},"publisher":{"@type":"Organization","name":{{ site_name|tojson }},"logo":{"@type":"ImageObject","url":{{ (base_url ~ '/assets/og.png')|tojson }}}}}
+</script>
+{% endblock %}
 {% block mainclass %}narrow{% endblock %}
 {% block content %}
 <div class="banner cov-{{ o.cat.key }}">
