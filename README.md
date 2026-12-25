@@ -1,4 +1,4 @@
-# 副业机会侦察系统 V0.4.1（原 GOI · 全球需求与产品机会发现系统）
+# 机会信号 V0.4.1（原 GOI · 全球需求与产品机会发现系统）
 
 > 版本：V0.4.1（2026-12-21）— 新增**无服务器部署方案**（`deploy/github_actions/`）：整条雷达管道（collect→analyze→sitegen）跑在 GitHub Actions 免费 runner 上，雷达数据库 `data/radar.db` 随仓库存续实现跨周增速差分，生成的 dist/ 提交回仓库触发 Pages/Vercel 部署。适合没有服务器的场景，月成本 0 元。搭建步骤见 `deploy/github_actions/README.md`。
 > V0.4（2026-12-21）— 新增**公开内容站生成器**（`sitegen/`）：把雷达数据渲染为纯静态网站（首页/期号归档/单期/单项目页含 star 曲线/专题/30 天复盘/About/Privacy + RSS/sitemap/robots），`python main.py sitegen [--push]` 一键生成并推送，配合 GitHub 仓库 + Cloudflare Pages/Vercel 实现零成本公开上线；订阅走 Beehiiv 免费档嵌入表单（`config/site.yaml` 配置）。剔除名单内容一律不外发；模板渲染全量 autoescape。部署步骤见 `deploy/SITE.md`。注：包目录名是 `sitegen/`（`site` 与 Python 内置模块重名）。

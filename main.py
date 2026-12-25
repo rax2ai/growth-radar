@@ -413,7 +413,7 @@ def cmd_web(args):
     """启动 Web 服务（V0.2）。ECS 部署详见 README「部署到 ECS」。"""
     import uvicorn
 
-    log.info("副业机会侦察系统 Web 启动于 http://%s:%d（首次访问会进入管理员初始化页）", args.host, args.port)
+    log.info("机会信号 Web 启动于 http://%s:%d（首次访问会进入管理员初始化页）", args.host, args.port)
     uvicorn.run("web.app:app", host=args.host, port=args.port,
                 workers=1, log_level="info")
 
@@ -429,7 +429,7 @@ def cmd_run(args):
 
 def main():
     load_env()
-    parser = argparse.ArgumentParser(prog="goi", description="副业机会侦察系统")
+    parser = argparse.ArgumentParser(prog="goi", description="机会信号")
     sub = parser.add_subparsers(dest="command", required=True)
 
     def add(name, fn, **kwargs):

@@ -66,7 +66,7 @@ def create_app() -> FastAPI:
         yield
         app_.state.scheduler_mgr.shutdown()
 
-    app = FastAPI(title="副业机会侦察系统", docs_url=None, redoc_url=None, openapi_url=None,
+    app = FastAPI(title="机会信号", docs_url=None, redoc_url=None, openapi_url=None,
                   lifespan=lifespan)
     app.add_middleware(SessionMiddleware, secret_key=auth.session_secret(),
                        https_only=False, same_site="lax")

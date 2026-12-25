@@ -1,4 +1,4 @@
-# 副业机会侦察系统 · 每周机会报告 · {{period}}
+# 机会信号 · 每周机会报告 · {{period}}
 
 > 生成时间：{{generated_at}} · 模式：{{mode}}
 > 数据窗口：{{window_days}} 天 · 机会总数：{{opportunity_count}} · 本周新证据：{{new_evidence_count}}

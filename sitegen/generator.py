@@ -69,7 +69,7 @@ class SiteGenerator:
         css_hash = hashlib.sha256((TEMPLATE_DIR / "style.css").read_bytes()).hexdigest()[:8]
         self.env.globals.update(
             asset_version=css_hash,
-            site_name=self.cfg.get("name", "副业机会侦察系统"),
+            site_name=self.cfg.get("name", "机会信号"),
             tagline=self.cfg.get("tagline", ""),
             description=self.cfg.get("description", ""),
             base_url=self.base_url,
