@@ -74,6 +74,7 @@ class SiteGenerator:
             description=self.cfg.get("description", ""),
             base_url=self.base_url,
             base_path=self.base_path,
+            ga_measurement_id=(self.cfg.get("analytics") or {}).get("ga_measurement_id", ""),
             generated_at=self.now.strftime("%Y-%m-%d %H:%M UTC"),
             categories=CATEGORIES,
             verdict_label=VERDICT_LABEL,

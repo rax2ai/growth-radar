@@ -33,6 +33,27 @@
   {"@context":"https://schema.org","@type":"Organization","name":{{ site_name|tojson }},"url":{{ (base_url ~ '/')|tojson }},"logo":{{ (base_url ~ '/assets/og.png')|tojson }}}
   </script>
   {% block head_extra %}{% endblock %}
+  {% if ga_measurement_id %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_measurement_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', {{ ga_measurement_id|tojson }});
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="http"]') : null;
+      if (!a) return;
+      try {
+        var u = new URL(a.href, location.href);
+        if (u.hostname === location.hostname) return;
+        gtag('event', 'outbound_click', {
+          link_url: a.href,
+          link_text: (a.innerText || a.title || '').trim().slice(0, 80)
+        });
+      } catch (err) {}
+    }, true);
+  </script>
+  {% endif %}
 </head>
 <body>
 <header>

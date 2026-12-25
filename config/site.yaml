@@ -8,6 +8,9 @@ site:
   description: "每天自动扫描跨境选品、内容创作、AI 软件、轻副业与独立开发五条线的最新机会，标注来源与触发时间，30 天后公开回看。"
   # 绑定自定义域名后改成正式地址（影响 sitemap/canonical，结尾不要带 /）
   base_url: "https://goi.giay.top"
+  analytics:
+    # Google Analytics 4 衡量 ID（留空则不输出统计脚本）
+    ga_measurement_id: "G-F67KF3DHYT"
 
 deploy:
   # sitegen --push 时提交信息前缀
