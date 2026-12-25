@@ -62,6 +62,15 @@ jobs:
             python main.py radar-analyze
           fi
 
+      - name: Policy signals (EcoPolicy-AI integration, phase 1)
+        if: steps.check.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          GOI_DB_PATH: data/radar.db
+          GOI_POLICY_DISABLED: ${{ vars.GOI_POLICY_DISABLED }}
+        run: |
+          python main.py policy-collect
+
       - name: Daily brief (collect -> LLM analyze -> sitegen)
         if: steps.check.outputs.skip != 'true'
         env:

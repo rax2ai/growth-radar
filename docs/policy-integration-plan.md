@@ -174,3 +174,10 @@ EcoPolicy-AI 能力层（政策采集 / 匹配 / ROI / 组合 / 追踪）
 2. 阶段 5 不提前启动：先验证付费需求（邮件/付费试点）再做多租户后端
 3. 所有公开内容必须可回溯来源；未核实数字注明存疑
 4. 企业画像与匹配/ROI 数据永不进入公开仓库与静态站
+
+---
+
+## 实施记录
+
+- 2026-12-25：阶段 0 基线测试完成，结果见 `docs/policy-integration-baseline.md`（6 个可解析政策源在 GitHub Actions 可达，依赖无新增，62 项测试通过，预算与边界确认）→ 阶段 0 门禁通过。
+- 2026-12-25：阶段 1 已落地代码：`policy_engine/collector.py`、`config/policy.yaml`、`policy_items` 表、`policy-collect` 命令、每日 workflow 采集步骤、Prompt 政策引用规则、机会卡片「政策」标签；进入 7 天观察期，按阶段 1 的 6 项触发信号评估是否进入阶段 2。

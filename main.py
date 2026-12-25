@@ -335,6 +335,17 @@ def cmd_daily_run(args):
     cmd_daily_analyze(args)
 
 
+def cmd_policy_collect(args):
+    """政策信号采集（EcoPolicy-AI 整合 · 阶段 1）：写入 policy_items 与 daily_signals。"""
+    from policy_engine.collector import collect_policies
+
+    repo = get_repo()
+    cfg = load_yaml("policy.yaml")
+    stats = collect_policies(repo.conn, cfg)
+    log.info("政策信号采集完成：%s", json.dumps(stats, ensure_ascii=False))
+    print(json.dumps(stats, ensure_ascii=False))
+
+
 def cmd_sitegen(args):
     """生成公开静态站（雷达内容站），可选直接 git push 触发托管平台部署。"""
     from sitegen.generator import SiteGenerator, git_push
@@ -462,6 +473,8 @@ def main():
     p.add_argument("--date", default=None, help="期号日期 YYYY-MM-DD（默认北京时间今天）")
     p = add("daily-run", cmd_daily_run, help="每日雷达全流程：collect → analyze")
     p.add_argument("--date", default=None, help="期号日期 YYYY-MM-DD（默认北京时间今天）")
+
+    add("policy-collect", cmd_policy_collect, help="EcoPolicy 政策信号采集：写入政策库与每日线索")
 
     add("radar-collect", cmd_radar_collect, help="GitHub 高增长雷达：采集快照（每周）")
     p = add("radar-analyze", cmd_radar_analyze, help="高增长项目副业启发分析")

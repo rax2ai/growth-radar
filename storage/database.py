@@ -305,9 +305,32 @@ CREATE TABLE IF NOT EXISTS daily_reviews (
     reviewed_at TEXT
 );
 
+-- policy_items：公开政策信号（EcoPolicy-AI 整合 · 阶段 1）
+-- 仅保存公开政策原文链接、摘要与结构化字段；企业画像 / ROI / 匹配结果不入此表。
+CREATE TABLE IF NOT EXISTS policy_items (
+    id INTEGER PRIMARY KEY,
+    url TEXT UNIQUE NOT NULL,
+    title TEXT NOT NULL,
+    issuer TEXT,
+    source TEXT,
+    source_id TEXT,
+    policy_type TEXT,
+    published_at TEXT,
+    category TEXT,
+    categories_json TEXT,
+    summary TEXT,
+    deadline TEXT,
+    amount TEXT,
+    effective_date TEXT,
+    raw_json TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE INDEX IF NOT EXISTS idx_daily_opps_date ON daily_opportunities(issue_date);
 CREATE INDEX IF NOT EXISTS idx_daily_opps_cat ON daily_opportunities(category);
 CREATE INDEX IF NOT EXISTS idx_daily_signals_fetched ON daily_signals(fetched_at);
+CREATE INDEX IF NOT EXISTS idx_policy_items_published ON policy_items(published_at);
+CREATE INDEX IF NOT EXISTS idx_policy_items_category ON policy_items(category);
 
 CREATE INDEX IF NOT EXISTS idx_documents_source ON documents(source_id);
 CREATE INDEX IF NOT EXISTS idx_documents_processed ON documents(processed, quality_keep);

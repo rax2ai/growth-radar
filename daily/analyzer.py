@@ -34,9 +34,15 @@ class OppListModel(BaseModel):
     opportunities: list[OppModel] = Field(default_factory=list)
 
 
+def _is_policy_signal(s: dict) -> bool:
+    return str(s.get("source") or "").startswith("policy:")
+
+
 def pick_signals(signals: list[dict], cat_key: str, max_n: int) -> list[dict]:
-    """优先取 category_hint 匹配的线索，不足时用其它近期线索补足。"""
+    """优先取 category_hint 匹配的线索，其中政策信号排在前面，不足时用其它近期线索补足。"""
     hinted = [s for s in signals if s.get("category_hint") == cat_key and s.get("url")]
+    # 同一分类内先放政策信号，再保持原有时间顺序
+    hinted.sort(key=lambda s: 0 if _is_policy_signal(s) else 1)
     rest = [s for s in signals if s.get("category_hint") != cat_key and s.get("url")]
     out = hinted[:max_n]
     if len(out) < max_n:
@@ -44,13 +50,20 @@ def pick_signals(signals: list[dict], cat_key: str, max_n: int) -> list[dict]:
     return out
 
 
+def _source_label(source: str) -> str:
+    source = str(source or "")
+    if source.startswith("policy:"):
+        return "政策·" + source[len("policy:"):]
+    return source
+
+
 def _signals_block(signals: list[dict]) -> str:
     lines = []
     for i, s in enumerate(signals, 1):
         title = (s.get("title") or "").replace("\n", " ")[:120]
-        summary = (s.get("summary") or "").replace("\n", " ")[:220]
+        summary = (s.get("summary") or "").replace("\n", " ")[:260]
         lines.append(
-            f"[{i}] 来源:{s.get('source','')} | 日期:{(s.get('published_at') or '')[:10]} | "
+            f"[{i}] 来源:{_source_label(s.get('source',''))} | 日期:{(s.get('published_at') or '')[:10]} | "
             f"标题:{title} | 摘要:{summary} | 链接:{s.get('url','')}"
         )
     return "\n".join(lines)
@@ -61,6 +74,9 @@ def _heuristic_opps(cat: dict, signals: list[dict], count: int, issue_date: str)
     for s in signals[:count]:
         title = (s.get("title") or "").strip()[:80]
         summary = (s.get("summary") or "").strip()
+        topics = [cat["short"]]
+        if _is_policy_signal(s) and "政策" not in topics:
+            topics = ["政策"]
         out.append({
             "category": cat["key"], "title": title, "rating": 3,
             "trigger_date": issue_date,
@@ -71,7 +87,7 @@ def _heuristic_opps(cat: dict, signals: list[dict], count: int, issue_date: str)
             "monetization": "可结合自身资源，评估信息差、工具化或服务化切入点",
             "risks": "信息未经核实，请以原始来源为准并注意时效",
             "sources": [{"name": s.get("source", ""), "url": s.get("url", ""), "title": title}],
-            "topics": [cat["short"]],
+            "topics": topics,
             "analysis_method": "heuristic",
         })
     return out
@@ -105,6 +121,8 @@ def _normalize_llm_opps(raw: list[dict], cat: dict, candidates: list[dict], coun
         topics = [str(t).strip()[:24] for t in (item.get("topics") or []) if str(t).strip()]
         if not topics:
             topics = [cat["short"]]
+        if any(_is_policy_signal(by_url.get(u, {})) for u in valid_urls) and "政策" not in topics:
+            topics = (topics[:1] + ["政策"])[:2]
         out.append({
             "category": cat["key"],
             "title": title[:120],

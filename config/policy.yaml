@@ -1,0 +1,237 @@
+# 政策信号采集配置（EcoPolicy-AI 整合 · 阶段 1）
+# 说明：只采集与「机会信号」五条线相关的公开政策列表；完整正文只保存摘要，
+# 详情页原文链接保留，用于回溯。企业画像 / ROI / 匹配结果不在此阶段处理。
+
+enabled: true
+
+fetch:
+  timeout_seconds: 40
+  detail_timeout_seconds: 25
+  delay_seconds: 0.5
+  max_age_days: 30
+  max_policies_per_run: 18
+  fetch_detail: true
+
+# 五条线关键词（标题命中即进入候选；按命中关键词长度加权，取分数最高的分类）
+categories:
+  selection:
+    - 跨境电商
+    - 跨境电商综试区
+    - 海外仓
+    - 外贸
+    - 外贸企业
+    - 出口退税
+    - 出口
+    - 进口
+    - 保税
+    - 通关
+    - 国际物流
+    - 丝路电商
+    - 离境退税
+    - 免签
+    - 入境消费
+    - 独立站
+    - 跨境支付
+    - 中欧班列
+    - 关税
+    - 自由贸易
+    - 自贸区
+    - 加工贸易
+    - 海外综合服务
+    - 市场采购
+    - 服务贸易
+  creator:
+    - 微短剧
+    - 网络视听
+    - 直播
+    - 短视频
+    - 内容创作
+    - 自媒体
+    - 文旅
+    - 旅游
+    - 文化产业
+    - 演出
+    - 动漫
+    - 游戏
+    - 非遗
+    - 文化和旅游
+    - 演艺
+    - 广播电视
+    - 电影
+    - 出版
+    - 文化消费
+    - 文旅消费
+    - 旅游消费
+    - 冰雪旅游
+    - 入境旅游
+  software:
+    - 人工智能
+    - 大模型
+    - 算力
+    - 数据要素
+    - 数字经济
+    - 工业互联网
+    - 信创
+    - 智能体
+    - 低空经济
+    - 集成电路
+    - 软件
+    - 开源
+    - 机器人
+    - 量子
+    - 6G
+    - 平台经济
+    - 产业互联网
+    - 云计算
+    - 具身智能
+    - 智能制造
+    - 卫星互联网
+    - 网络安全
+    - 数据安全
+    - 区块链
+  side_hustle:
+    - 消费券
+    - 促消费
+    - 以旧换新
+    - 补贴
+    - 首发经济
+    - 夜经济
+    - 夜间经济
+    - 银发经济
+    - 托育
+    - 免门票
+    - 服务消费
+    - 内需
+    - 消费品
+    - 零售
+    - 个体工商户
+    - 创业补贴
+    - 就业
+    - 元旦
+    - 春节
+    - 冰雪
+    - 消费
+    - 扩内需
+    - 养老服务
+    - 育儿补贴
+    - 惠民
+    - 服务业
+  dev:
+    - 开源
+    - 开发者
+    - 专精特新
+    - 中小企业
+    - 科技成果转化
+    - 孵化器
+    - 众创空间
+    - 创业投资
+    - 创投
+    - 科技金融
+    - 知识产权
+    - 科技型
+    - 高新技术企业
+    - 软件企业
+    - 科技企业
+    - 科技保险
+    - 中试
+    - 技术转移
+    - 研发费用
+    - 研发投入
+    - 人才
+
+# 只保留政策文件类标题（过滤新闻、评论、解读、活动报道）
+title_include_keywords:
+  - 条例
+  - 办法
+  - 规定
+  - 法典
+  - 法律
+  - 法规
+  - 通知
+  - 意见
+  - 公告
+  - 批复
+  - 决定
+  - 规划
+  - 方案
+  - 计划
+  - 指南
+  - 细则
+  - 规则
+  - 目录
+  - 标准
+  - 措施
+  - 政策
+
+exclude_keywords:
+  - 赌博
+  - 禁毒
+  - 传染病
+  - 防洪
+  - 安全生产
+  - 自然保护
+  - 野生动植物
+  - 会计
+  - 政府会计准则
+  - 彩票
+  - 烟花爆竹
+  - 专家解读
+  - 答记者问
+  - 会议
+  - 论坛
+  - 举办
+  - 开幕
+  - 时评
+  - 评论
+  - 解读
+  - 召开
+  - 部署明年
+
+sources:
+  - id: gov_zuixin
+    name: 中国政府网
+    type: gov_zuixin_json
+    url: "https://www.gov.cn/zhengce/zuixin/ZUIXINZHENGCE.json"
+    doc_kind: 政策
+    enabled: true
+    limit: 60
+
+  - id: gov_zhengce
+    name: 中国政府网
+    type: html_list
+    url: "https://www.gov.cn/zhengce/"
+    doc_kind: 政策
+    enabled: true
+    limit: 30
+
+  - id: ndrc_tz
+    name: 国家发展改革委
+    type: html_list
+    url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/"
+    doc_kind: 政策
+    enabled: true
+    limit: 40
+
+  - id: mof_zcfb
+    name: 财政部
+    type: html_list
+    url: "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/"
+    doc_kind: 政策
+    enabled: true
+    limit: 40
+
+  - id: most_gfxwj
+    name: 科技部
+    type: html_list
+    url: "https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/gfxwj/index.html"
+    doc_kind: 政策
+    enabled: true
+    limit: 25
+
+  - id: mct_whyw
+    name: 文化和旅游部
+    type: html_list
+    url: "https://www.mct.gov.cn/whzx/whyw/"
+    doc_kind: 动态
+    enabled: true
+    limit: 30
