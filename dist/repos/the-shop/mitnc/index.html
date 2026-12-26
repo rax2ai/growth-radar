@@ -85,19 +85,29 @@
 <p class="crumb"><a href="/">首页</a> / <a href="/projects/">项目分析</a> / the-shop/mitnc</p>
 <h1>the-shop/mitnc</h1>
 <p class="meta">
-  ★ 19548 · forks 507
+  ★ 24719 · forks 694
   
    · 创建于 2026-12-19
   · <a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
 </p>
 <p>MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC</p>
+<svg class="spark" width="560" height="120" viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg"><polyline points="0.0,118.0 560.0,2.0" fill="none" stroke="#2563eb" stroke-width="2"/></svg>
 
-
-<p class="meta">Star 快照：19548（2026-12-22）→ 19548（2026-12-22），共 1 次记录。</p>
+<p class="meta">Star 快照：19548（2026-12-22）→ 24719（2026-12-26），共 2 次记录。</p>
 
 <h2>项目分析</h2>
 
-<p class="empty-note">该项目已收录，尚未生成分析。</p>
+<article class="article-card">
+  <p class="meta">2026-W51 · <span class="badge">继续观察</span></p>
+  <p><strong>副业启发：</strong>我可以做一个“AI 许可证选择器 + GitHub Action”：帮开源维护者用几个问题判断该选 MIT、Apache、MITNC 类自定义条款，还是仅声明禁止 AI 训练，并自动生成 README 徽章和兼容性提示。它不提供法律意见，只做文本对比和扫描器兼容性提醒，部署成英文静态页零成本。先观察 MITNC 是否被真实项目采用，以及是否出现“许可证不被 GitHub/扫描器识别”这类具体问题；如果星标只来自情绪、issue 仍是骂战，就不要投入。等需求被验证后，再用免费工具引流，后续卖模板或接赞助。</p>
+  <ul class="deep-list">
+    <li><strong>解决的问题：</strong>它解决的是部分开源作者和研究者想采用 MIT 式宽松许可、同时限制特定 AI 实验室抓取训练数据、限制公共研究或做 VIP 门控的需求；本质是把“反对 Anthropic 等 AI 公司”的情绪写成可复制的许可证模板。这个需求背后确实有一个可独立探索的方向：AI 时代的数据授权、许可证选择与合规辅助工具。但法律专业门槛高，单人开发者不适合提供法律意见、执法或企业合规背书，只能做信息整理和自动化辅助。</li>
+    <li><strong>触发背景：</strong>它当前快速增长，是因为 AI 训练数据争议、前沿模型访问限制和监管讨论（如 README 提到的 EU TDM 权利）叠加，开发者情绪被一个极简、易转发的许可证文本点燃；星标增长更像情绪传播，而非真实使用需求。这个趋势可以复用到“AI 许可证/数据授权/合规检查”等持续话题，但情绪型项目的热度可能短，需观察是否转化为实际采用。</li>
+    <li><strong>形态可迁移点：</strong>它本质是纯文本许可证加徽章，可迁移成轻量工具：交互式许可证选择器（回答几个问题后对比 MIT、Apache 和自定义 AI 条款）、README/徽章生成器、GitHub Action 检查仓库中的自定义许可证并提示 SPDX/依赖扫描器兼容性、许可证通俗解释与对比页。适合做静态 Web 工具或 GitHub 插件，不适合做托管法律平台或“黑名单”服务。</li>
+    <li><strong>盲区与切入口：</strong>盲区包括：自定义许可证未获 OSI 认可，条款可执行性和“Excluded Party”的判定都很模糊，企业法务大概率会规避；只有英文文本，缺少工具链、注册表和移动端；issue 中充斥情绪化表达和人身攻击，社区信号噪声大；它也没有解决合规执行方面的具体问题，例如 SPDX 识别、依赖扫描和商业使用审批。切入口是维护者和数据集发布者的许可证可读性与兼容性检查，而不是复制政治口号。</li>
+    <li><strong>单人可行性：</strong>可行，但只能做极轻的辅助工具，不能做法律咨询、执法或企业合规背书。最小切入点是做一个静态单页“AI 许可证选择器”：用 3 个问题输出许可证对比、风险提示和可复制的 README 片段/徽章，1~3 小时/周大约 2~4 周可上线，托管在 GitHub Pages 或 Cloudflare Pages 零成本。变现能力弱，适合先免费获客和积累作品集，等出现真实采用再考虑付费合规模板或赞助；如果要求稳定收入，不建议投入。</li>
+  </ul>
+</article>
 
 <p class="more"><a href="/projects/">← 返回项目分析</a></p>
 

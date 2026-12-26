@@ -85,19 +85,29 @@
 <p class="crumb"><a href="/">首页</a> / <a href="/projects/">项目分析</a> / nextlevelbuilder/ui-ux-pro-max-skill</p>
 <h1>nextlevelbuilder/ui-ux-pro-max-skill</h1>
 <p class="meta">
-  ★ 166478 · forks 17445
+  ★ 171816 · forks 17868
    · Python
    · 创建于 2025-11-30
   · <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
 </p>
 <p>An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.</p>
+<svg class="spark" width="560" height="120" viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg"><polyline points="0.0,118.0 560.0,2.0" fill="none" stroke="#2563eb" stroke-width="2"/></svg>
 
-
-<p class="meta">Star 快照：166478（2026-12-22）→ 166478（2026-12-22），共 1 次记录。</p>
+<p class="meta">Star 快照：166478（2026-12-22）→ 171816（2026-12-26），共 2 次记录。</p>
 
 <h2>项目分析</h2>
 
-<p class="empty-note">该项目已收录，尚未生成分析。</p>
+<article class="article-card">
+  <p class="meta">2026-W51 · <span class="badge">值得做周边</span></p>
+  <p><strong>副业启发：</strong>这个项目本质上是把“审美”变成 agent 可检索的规则文件，但它只负责“给建议”，从不检查生成结果是否达标，且已暴露 HTML 未转义这类交付质量问题。我可以做一个“AI 生成 UI 体检器”：一条命令扫描 Claude Code、Cursor 或 v0 产出的页面，检查对比度、触控尺寸、间距一致性、响应式断点和典型“AI 味”模式，输出带行号的修复清单，并包装成 GitHub Action 与 VS Code/Cursor 插件；免费版 20 条规则，付费 29 美元解锁行业规则包和团队报告。另一条线是垂直规则包：给独立牙科诊所、律所或 SaaS 定价页各写 30 条行业 UI 与文案规则，配 3 个真实模板，Gumroad 卖 19~39 美元，用 30 秒 before/after 录屏在 X、Reddit、HN 分发。两条线都能用周末 2~3 小时持续迭代，关键是借它的流量做互补而不是正面竞争。</p>
+  <ul class="deep-list">
+    <li><strong>解决的问题：</strong>它把“审美/设计执行力”这种原本靠资深设计师口口相传的隐性经验，整理成 AI 编程助手（Claude Code、Cursor、Codex、Copilot、Windsurf 等）可检索的规则文件和样式库（194 条推理规则、80 种可搜索 UI 风格 + CLI），让不会设计的人用 agent 生成页面时，不再产出看起来像模板的廉价 UI。背后的方向可独立成立：把某个领域的专家经验打包成供 agent 使用的规则包，再用 CLI 或搜索做分发，已有 Github、npm、多语言 README 和网站形成完整的低成本分发路径；但它只“给建议”，不验证结果，所以“生成后的校验/审计”是互补独立方向。</li>
+    <li><strong>触发背景：</strong>时间点很关键：2025 年底到 2026 年，agent skills 生态（Claude Code Skill、Cursor Rules、Codex Skill）刚形成格式共识，skill 文件可以跨工具复用；vibe coding 爆发让任何人都能生成能跑的页面，但“能跑但难看”成为普遍痛点；这个仓库一周约 9.2k star、总量 17 万+，说明需求真实且尚未充分供给（多数人还只是在各自 prompt 里写几条规则）。这个趋势可复用到别处：任何有明确判断标准的隐性知识（可访问性审计、SEO 内容结构、邮件送达率文案、合约定价条款检查、安全 review checklist）都能被写成“agent 可读规则包 + CLI 检索 + 示例 demo”，用 GitHub/npm 免费分发，再把垂直版本收费变现。</li>
+    <li><strong>形态可迁移点：</strong>可迁移的形态至少有五种：①纵向规则专精版：把通用 UI 规则下沉到具体行业/框架（如 Tailwind v4 + shadcn、SwiftUI、Flutter、Shopify/Webflow 模板），做成小而得体的专用规则包；②生成后校验器：把规则从“给 agent 的建议”变成“检查 agent 产出的工具”，做成 CLI / GitHub Action / VS Code 或 Cursor 扩展面板，输出可执行修复清单；③平台内插件或后处理步骤：针对 Lovable、v0、Bolt 等 AI 生成物做一键“设计体检与美化”；④托管 API / Web 版：输入一句需求 → 输出 design tokens、配色/间距规范 JSON 或组件规范，按次或按月收费；⑤非开发者向：把规则变成模板商品（落地页模板包、行业落地页包），直接卖给不懂代码的小商家，而不是卖给开发者。</li>
+    <li><strong>盲区与切入口：</strong>①只给规则，不验证结果：无法证明用了就更好，没有基准测试、没有量化指标（对比度、LCP、转化率），用户只能凭感觉；②最近 issue 已经暴露 render-html.py 把品牌名和交付物标题未转义地拼进 HTML，说明“生成交付物”这条链路本身有安全和质量缺口；③覆盖偏向 Web/React/Tailwind，原生移动端、桌面端、Figma、Webflow、Shopify 等非代码平台覆盖弱；④受众是开发者或 agent 用户，不会写 prompt 的小商家、自由设计师、营销人员用不上；⑤缺少品牌与文案层：视觉风格有了但信息架构、卖点排序、定价页文案、行业合规话术都未覆盖；⑥多语言 README 齐全但内容本身仍以英语、通用场景为主，医疗、法律、餐饮、教育等垂直行业没有细分规则；⑦规模太大导致多框架/多版本维护困难，长期质量一致性是隐患；⑧商业化较弱（PayPal 捐赠 + 网站导流），模板、支持、团队私有规则库等周边基本空白。</li>
+    <li><strong>单人可行性：</strong>可行，但必须极窄切入。不要重做规则库（171k star 项目已在正面覆盖中，1~3 小时/周根本追不上），而应做它的短板：交付物校验与垂直封装。最小切入点可以是二选一：A）做“AI 生成 UI 体检器”CLI：一条命令扫描 Claude Code、Cursor、v0 产出的 HTML 或 React 页面，检查 WCAG 对比度、触控目标尺寸、间距一致性、断点缺失、“AI 味”特征（紫蓝渐变、三卡片、居中 hero 堆叠）等 20~30 条规则，输出带行号的修复清单，并打包成 GitHub Action；先免费发布，再对 CI 集成或规则扩展包收费 19~39 美元。B）做垂直规则包：针对某一行业（如牙科诊所、律所、SaaS 定价页）写 30 条 UI 与文案规则，配 3 个真实可下载模板和一张 before/after 对比图，在 Gumroad 卖 19~39 美元。两者都能用周末 2~3 小时逐步打磨，边际成本低；但要注意：①需确认原仓库 LICENSE，复用其规则文本前先核对授权，最安全的是自己写成独立规则或以“依赖/互补”方式引用；②不要把精力花在维护多框架上，一个框架一个行业做透即可；③这类项目收入上限不高（月几十到几百美元），若目标是稳定副业收入，需要靠内容分发（X、Reddit 的 before/after 短视频、HN）持续获客。</li>
+  </ul>
+</article>
 
 <p class="more"><a href="/projects/">← 返回项目分析</a></p>
 
