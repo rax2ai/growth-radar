@@ -1,7 +1,21 @@
-# 邮件订阅配置记录（Beehiiv Free + 手动发送）
+# 邮件订阅配置记录（Google Forms 收邮箱 + Beehiiv 手动发送）
 
 > 日期：2026-12-28
-> 方案：Beehiiv Free（$0/月，2,500 订阅者、无限发送），不调用 API 发送，每日由 Beehiiv 后台手动发送。
+> 现状：Beehiiv 自带的嵌入订阅表单位于 Cloudflare + PerimeterX 之后，在当前网络环境提交会返回 403 静默失败（无任何反馈、不发确认邮件），因此订阅入口改用 $0 的 Google 表单收集邮箱；邮件内容仍由 `email-preview` 生成，人工发送时可在 Beehiiv 或 Google 表单回复表中处理。
+
+## Google 表单（当前线上订阅入口）
+
+- 编辑页：`https://docs.google.com/forms/d/1XlOSg1ACad3tcmatZ_1hjWIfKD8sW-ER-Hci8DaOg3g/edit`
+- 回复者链接：`https://docs.google.com/forms/d/e/1FAIpQLSewaDjO9PxNVMcc70lmFUgq_bu_1rBXAcC4aRDhJhvdMo_rPA/viewform`
+- 嵌入地址：`https://docs.google.com/forms/d/e/1FAIpQLSewaDjO9PxNVMcc70lmFUgq_bu_1rBXAcC4aRDhJhvdMo_rPA/viewform?embedded=true`
+- 表单标题：订阅机会信号
+- 设置：收集电子邮件地址 = **回复者输入**；向回复者发送回复副本 = **始终**（提交后 Google 表单会向填写邮箱发送回复副本）
+- 已发布，知道链接的任何人可填写
+- 已进入 `sitegen/templates/subscribe.html` 作为 iframe 嵌入；提交后由 Google 表单自动发送回复副本邮件
+- 回复可在 Google 表单「回复」标签查看；可点击「关联到 Google 表格」导出/同步到表格（关联时选择新建电子表格即可）
+- 局限：Beehiiv 的订阅列表不会自动同步 Google 表单回复；需要人工将邮箱导入 Beehiiv 后才会进入后续群发。若要真正自动同步到 Beehiiv，需要 Beehiiv API Key（当前账号创建 Key 需完成 Stripe 身份验证）或改用 MailerLite 等有免费表单+双重确认的平台。
+
+## Beehiiv（保留，用于后续发送/迁移）
 
 ## Beehiiv 配置
 
