@@ -103,7 +103,8 @@ def test_build_daily_site_pages_and_escaping(repo, tmp_path):
         assert leaked not in about, f"方法说明泄露数据源：{leaked}"
     assert not (out / "rss.xml").exists()
     sub = (out / "subscribe/index.html").read_text(encoding="utf-8")
-    assert "邮件订阅" in sub and "即将上线" in sub
+    assert "邮件订阅" in sub and "即将上线" not in sub
+    assert "subscribe-forms.beehiiv.com" in sub
 
 
 def test_subpath_base_url_links(repo, tmp_path):

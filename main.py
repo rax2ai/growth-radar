@@ -346,6 +346,18 @@ def cmd_policy_collect(args):
     print(json.dumps(stats, ensure_ascii=False))
 
 
+def cmd_email_preview(args):
+    """生成每日邮件预览页与纯文本文案（供 Beehiiv 手动发送）。"""
+    from emailer.digest import build_email_preview
+
+    repo = get_repo()
+    site_cfg = load_yaml("site.yaml").get("site", {})
+    out_dir = Path(args.output) if args.output else BASE_DIR / "dist"
+    result = build_email_preview(repo.conn, site_cfg, issue_date=args.date, out_dir=out_dir)
+    log.info("邮件预览生成完成：%s", json.dumps(result, ensure_ascii=False))
+    print(json.dumps(result, ensure_ascii=False))
+
+
 def cmd_sitegen(args):
     """生成公开静态站（雷达内容站），可选直接 git push 触发托管平台部署。"""
     from sitegen.generator import SiteGenerator, git_push
@@ -475,6 +487,10 @@ def main():
     p.add_argument("--date", default=None, help="期号日期 YYYY-MM-DD（默认北京时间今天）")
 
     add("policy-collect", cmd_policy_collect, help="EcoPolicy 政策信号采集：写入政策库与每日线索")
+
+    p = add("email-preview", cmd_email_preview, help="生成每日邮件预览与纯文本（Beehiiv 手动发送用）")
+    p.add_argument("--date", default=None, help="期号日期 YYYY-MM-DD（默认最新一期）")
+    p.add_argument("--output", default=None, help="输出目录（默认 dist）")
 
     add("radar-collect", cmd_radar_collect, help="GitHub 高增长雷达：采集快照（每周）")
     p = add("radar-analyze", cmd_radar_analyze, help="高增长项目副业启发分析")

@@ -249,7 +249,8 @@ class SiteGenerator:
         self._render("sitemap.xml", dist / "sitemap.xml",
                      urls=[self._url(p, dist) for p in self.written])
         (dist / "robots.txt").write_text(
-            f"User-agent: *\nAllow: /\nSitemap: {self.base_url}/sitemap.xml\n", encoding="utf-8")
+            f"User-agent: *\nAllow: /\nDisallow: /email/\nSitemap: {self.base_url}/sitemap.xml\n",
+            encoding="utf-8")
 
         # 静态资源
         assets = dist / "assets"
