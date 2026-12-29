@@ -1,21 +1,34 @@
 {% extends "base.html" %}
-{% block title %}GitHub 项目分析 · {{ site_name }}{% endblock %}
-{% block desc %}从全球高关注开源项目中提炼可迁移的副业与产品启发。{% endblock %}
+{% block title %}开源项目灵感 · {{ site_name }}{% endblock %}
+{% block desc %}独立开发方向的延伸阅读：从高关注开源项目中提炼可迁移的副业与产品启发。{% endblock %}
 {% block canonical %}{{ base_url }}/projects/{% endblock %}
 {% block content %}
-<p class="crumb"><a href="{{ base_path }}/">首页</a> / GitHub 项目分析</p>
+<p class="crumb"><a href="{{ base_path }}/">首页</a> / <a href="{{ base_path }}/categories/dev/">独立开发</a> / 开源项目灵感</p>
 <div class="page-head">
-  <h1>GitHub 项目分析</h1>
-  <p class="meta">从高关注开源项目中提炼可迁移的副业与产品启发 · 已分析 {{ projects|length }} 个项目</p>
+  <h1>开源项目灵感</h1>
+  <p class="meta">独立开发方向的延伸阅读 · 从高关注开源项目中提炼可迁移的副业与产品启发 · 已分析 {{ projects|length }} 个项目</p>
 </div>
 
 {% if projects %}
 <section class="col">
-  <h3 class="col-title">副业启发分析<a href="{{ base_path }}/">浏览每日机会 →</a></h3>
-  <div class="grid">{% include "project_cards.html" %}</div>
+  <h3 class="col-title">项目拆解<span class="col-count">{{ projects|length }} 个</span><a href="{{ base_path }}/">浏览每日机会 →</a></h3>
+  <div class="project-index">
+  {% for p in projects %}
+  <a class="project-row" href="{{ p.url_path }}">
+    <div class="project-row-top">
+      <span class="badge">{{ p.verdict_label }}</span>
+      <span class="project-row-name">{{ p.full_name }}</span>
+      <span class="stars">★ {{ p.stars }}</span>
+    </div>
+    {% if p.description %}<p class="project-row-desc">{{ p.description[:160] }}{% if p.description|length > 160 %}…{% endif %}</p>{% endif %}
+    {% if p.inspiration %}<p class="project-row-inspo"><strong>副业启发：</strong>{{ p.inspiration }}</p>{% endif %}
+    <div class="project-row-meta"><span>{{ p.language or '—' }}</span><span class="dot"></span><span>{% if p.weekly_growth is not none %}+{{ '%.0f'|format(p.weekly_growth) }}/周{% else %}首期收录{% endif %}</span><span class="dot"></span><span>{{ p.week }}</span></div>
+  </a>
+  {% endfor %}
+  </div>
 </section>
 {% else %}
-<p class="empty-note">还没有项目分析结果。每周会自动补充高关注项目分析，稍后再来看看。</p>
+<p class="empty-note">还没有项目拆解结果。每周会自动补充高关注开源项目分析，稍后再来看看。</p>
 {% endif %}
 
 <h2>高关注项目榜</h2>
