@@ -1,12 +1,14 @@
 {% for c in cards %}
 <a class="card card-{{ c.cat.key }}" href="{{ c.href }}">
-  <div class="cover cov-{{ c.cat.key }}">
-    <span class="pill">{{ c.cat.short }}</span>
-    <span class="code">{{ c.code }}</span>
-  </div>
   <div class="card-body">
-    <div class="card-title">{{ c.title }} <span class="stars">{{ '★' * c.rating }}<span class="stars-off">{{ '☆' * (5 - c.rating) }}</span></span></div>
-    <div class="card-meta"><span>{{ c.issue_date }}</span><span class="dot"></span><span>{{ c.cat.name }}</span></div>
+    <div class="card-kicker">
+      <span class="card-code">{{ c.code }}</span>
+      {% if show_cat is not defined or show_cat %}<span class="card-cat">{{ c.cat.short }}</span>{% endif %}
+      <span class="stars" aria-label="推荐指数 {{ c.rating }} / 5">{{ '★' * c.rating }}<span class="stars-off">{{ '☆' * (5 - c.rating) }}</span></span>
+    </div>
+    <div class="card-title">{{ c.title }}</div>
+    {% if c.why_now %}<p class="card-excerpt">{{ c.why_now }}</p>{% endif %}
+    <div class="card-meta"><span>{{ c.issue_date }}</span></div>
   </div>
 </a>
 {% endfor %}
