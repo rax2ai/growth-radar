@@ -28,10 +28,18 @@
   - 副标题：每天精选值得动手的副业、产品与开发机会，直接发到邮箱。
   - 按钮：订阅
   - 成功提示：请查收确认邮件 / 我们已向你的邮箱发送确认邮件，请点击邮件中的链接完成订阅。若未收到，请检查垃圾邮件箱。
-- 双重确认（Double opt-in）：**已开启**（新建表单默认开启）
-  - 发件人：`GOI (r00t666@petalmail.com)`
-  - 必须先在 `r00t666@petalmail.com` 点击 MailerLite 发件邮箱验证邮件（主题含 “Verify this email address”），否则订阅者收不到确认邮件。
-  - 验证入口：后台表单页 → **Double opt-in** → **Verify email / Resend**
+- 双重确认（Double opt-in）：**已开启并生效**
+  - 发件人：`GOI <newsletter@mail.giay.top>`
+  - 发件域名认证：**已完成**（`mail.giay.top`，NameSilo DNS 添加 3 条记录，MailerLite 显示 Authenticated）
+  - 说明：MailerLite 2026 起要求发件域名完成 DNS 认证（DKIM + SPF + 验证 TXT）后才能发送双重确认邮件；`r00t666@petalmail.com` 无法认证（不拥有 petalmail.com 的 DNS），因此改用专用子域名 `mail.giay.top`。
+  - Free 计划限制：默认确认邮件（主题 `Confirmation email`，英文）**无法在免费计划中编辑**（后台编辑入口返回 403 `Not available on current plan`）；表单提交后的页面成功提示已改为中文。如需中文确认邮件正文，需要升级付费计划，当前 $0 阶段先使用默认模板。
+  - NameSilo 的 `giay.top` DNS 已验证记录（TTL 默认；不要影响现有 `goi`/`formthread` CNAME 与 A 记录）：
+
+    | 类型 | Host / Name | Value |
+    |---|---|---|
+    | CNAME | `litesrv._domainkey.mail` | `litesrv._domainkey.mlsend.com` |
+    | TXT | `mail` | `v=spf1 a mx include:_spf.mlsend.com ?all` |
+    | TXT | `mail` | `mailerlite-domain-verification=8f287d740bd9e763166711a41011f086b2deb48d` |
 - reCAPTCHA：**已关闭**（编辑表单 → Settings → 取消勾选 reCAPTCHA）
   - 原因：MailerLite 表单默认加载 `https://www.google.com/recaptcha/api.js`，国内用户无法访问，会阻断订阅；关闭后导出的嵌入代码不再包含 Google 域名。
 - 官方嵌入代码（Universal JS，已写入 `sitegen/templates/subscribe.html`）：
@@ -54,6 +62,9 @@
   - `assets.mlcdn.com/fonts.css` → 200
   - 表单提交端点：`https://assets.mailerlite.com/jsonp/2890942/forms/208149894729303612/subscribe`
 - 站点样式：`sitegen/templates/style.css` 覆盖了 MailerLite 默认灰底/宽度，使用 GOI 纸色与墨线风格，并隐藏表单内部重复标题，仅保留邮箱输入框与订阅按钮。
+- 端到端验证（2026-12-29）：
+  - 生产页面 `https://goi.giay.top/subscribe/` 正常渲染表单；请求只涉及 `goi.giay.top`、`assets.mailerlite.com`、`groot.mailerlite.com`、`assets.mlcdn.com`、GA/GTM，没有 Google reCAPTCHA 请求。
+  - 用测试邮箱 `goi-test-20261229@example.com` 提交表单：JSONP 返回 `{"success":true}`，页面显示中文成功提示，MailerLite 后台出现 Unconfirmed 订阅者并加入分组「机会信号订阅者」，确认邮件统计 `Total emails sent = 1`；验证完成后已删除该测试订阅者。
 
 ## GOI 站内改动
 
@@ -86,7 +97,7 @@
 1. 打开 `https://goi.giay.top/email/`，点当天日期
 2. 登录 MailerLite 后台 → **Campaigns** → **Create campaign** → 选择 **Regular campaign**
 3. 收件人选择分组 **机会信号订阅者**
-4. 填写邮件主题（复制预览页「邮件主题」）、预览文本（复制「预览文本」）与发件人 `GOI <r00t666@petalmail.com>`
+4. 填写邮件主题（复制预览页「邮件主题」）、预览文本（复制「预览文本」），确认发件人为 `GOI <newsletter@mail.giay.top>`
 5. 新建邮件内容 → 选择 **Custom HTML**（或粘贴预览页正文；纯文本可用「复制纯文本正文」）
 6. 先发送测试邮件到自己的邮箱检查排版与链接，再点击发送
 7. 在 MailerLite 后台查看打开率、点击率、退订
