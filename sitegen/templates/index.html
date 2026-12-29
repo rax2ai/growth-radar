@@ -34,15 +34,12 @@
   <h3 class="col-title">{{ g.cat.short }}<span class="col-count">{{ g.cards|length }} 条</span><a href="{{ base_path }}/categories/{{ g.cat.key }}/">全部 →</a></h3>
   <div class="grid">{% set cards = g.cards[:3] %}{% set show_cat = false %}{% include "cards.html" %}</div>
   {% if g.cat.key == 'dev' and projects %}
-  <div class="project-strip">
-    <div class="project-strip-head">开源项目灵感<span class="meta">独立开发延伸阅读 · 每周项目拆解</span><a href="{{ base_path }}/projects/">全部项目 →</a></div>
-    {% for p in projects[:3] %}
-    <a class="project-line" href="{{ p.url_path }}">
-      <span class="project-line-name">{{ p.full_name }}</span>
-      <span class="project-line-meta">{{ p.verdict_label }} · ★ {{ p.stars }}{% if p.weekly_growth is not none %} · +{{ '%.0f'|format(p.weekly_growth) }}/周{% endif %}</span>
-    </a>
-    {% endfor %}
+  <div class="subhead">
+    <h4>开源项目灵感<span class="col-count">每周项目拆解</span></h4>
+    <span class="meta">从高关注开源项目里找可迁移的产品与副业启发</span>
+    <a href="{{ base_path }}/projects/">全部项目 →</a>
   </div>
+  <div class="grid project-cards">{% include "project_cards.html" %}</div>
   {% endif %}
 </section>
 {% endfor %}
