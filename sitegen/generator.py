@@ -20,6 +20,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from daily import store as daily_store
 from daily.constants import CATEGORIES, CATEGORY_BY_KEY
+from sitegen.text import render_rich_text
 from storage.repository import Repository
 
 log = logging.getLogger("goi.site")
@@ -65,6 +66,7 @@ class SiteGenerator:
             loader=FileSystemLoader(str(TEMPLATE_DIR)),
             autoescape=select_autoescape(("html", "xml")),
         )
+        self.env.filters["rich_text"] = render_rich_text
         # CSS 内容哈希做缓存击穿，避免托管平台边缘缓存导致旧样式
         css_hash = hashlib.sha256((TEMPLATE_DIR / "style.css").read_bytes()).hexdigest()[:8]
         self.env.globals.update(
