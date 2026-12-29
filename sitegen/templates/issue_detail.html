@@ -10,8 +10,8 @@
 </div>
 {% for g in groups %}
 <section class="col col-{{ g.cat.key }}">
-  <h3 class="col-title">{{ g.cat.name }}<a href="{{ base_path }}/categories/{{ g.cat.key }}/">全部 →</a></h3>
-  <div class="grid">{% set cards = g.cards %}{% include "cards.html" %}</div>
+  <h3 class="col-title">{{ g.cat.short }}<span class="col-count">{{ g.cards|length }} 条</span><a href="{{ base_path }}/categories/{{ g.cat.key }}/">全部 →</a></h3>
+  <div class="grid">{% set cards = g.cards %}{% set show_cat = false %}{% include "cards.html" %}</div>
 </section>
 {% endfor %}
 <p class="more"><a href="{{ base_path }}/issues/">← 返回往期归档</a></p>
