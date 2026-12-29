@@ -174,7 +174,8 @@ def test_projects_page_shows_github_analysis(repo, tmp_path):
     # 首页的项目灵感放在「独立开发」主题内部作为延伸阅读，不再作为独立分类区块
     assert "开源项目灵感" in home and "acme/pdf-wizard" in home
     assert "GitHub 项目分析" not in home
-    assert "project-strip" in home
+    assert 'class="card card-dev project-card"' in home
+    assert 'class="subhead"' in home
     detail = (out / "repos/acme/pdf-wizard/index.html").read_text(encoding="utf-8")
     assert "形态可迁移点" in detail and "单人可行性" in detail
     assert "开源项目灵感" in detail
