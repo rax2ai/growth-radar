@@ -173,7 +173,7 @@ class SiteGenerator:
             projects=projects[:6],
         )
 
-        # GitHub 项目分析列表
+        # 开源项目灵感列表（独立开发延伸阅读）
         self._render("projects.html", dist / "projects" / "index.html",
                      projects=projects, board=board)
 
