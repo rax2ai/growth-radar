@@ -172,7 +172,7 @@ class SiteGenerator:
             latest_groups=latest["groups"] if latest else [],
             recent_issues=bundles[1:4],
             issues=issues, stats=stats, topics=topics,
-            projects=projects[:6],
+            projects=projects[:3],
         )
 
         # 开源项目灵感列表（独立开发延伸阅读）
