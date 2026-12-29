@@ -5,9 +5,9 @@
 {% block content %}
 <p class="crumb"><a href="{{ base_path }}/">首页</a> / 分类 / {{ cat.name }}</p>
 <div class="page-head">
-  <h1>{{ cat.name }}</h1>
+  <h1>{{ cat.short }} <span class="page-sub">{{ cat.name }}</span></h1>
   <p class="meta">{{ cat.desc }} · 共 {{ cards|length }} 条机会</p>
 </div>
-<div class="grid">{% include "cards.html" %}</div>
+<div class="grid">{% set show_cat = false %}{% include "cards.html" %}</div>
 {% if not cards %}<p class="empty-note">这个分类还没有机会，等下一期。</p>{% endif %}
 {% endblock %}
