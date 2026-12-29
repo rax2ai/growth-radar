@@ -81,6 +81,11 @@ def test_build_daily_site_pages_and_escaping(repo, tmp_path):
     detail = (out / "opportunities/2026-12-21-c1/index.html").read_text(encoding="utf-8")
     assert "<script>alert(1)</script>" not in detail
     assert "触发背景" in detail and "可落地玩法" in detail
+    # 首页/机会详情页的订阅 CTA 必须反映“已上线”，不能残留旧占位文案
+    for page in (html, detail):
+        assert "邮件订阅已上线" in page
+        assert "即将上线" not in page
+        assert "暂未开放" not in page
 
     # sitemap 合法 XML，robots 指向 sitemap
     sitemap = ET.parse(out / "sitemap.xml")
@@ -107,6 +112,7 @@ def test_build_daily_site_pages_and_escaping(repo, tmp_path):
     assert 'data-form="0lQRS0"' in sub
     assert "assets.mailerlite.com/js/universal.js" in sub
     assert "docs.google.com/forms" not in sub
+    assert "MailerLite" not in sub
     privacy = (out / "privacy/index.html").read_text(encoding="utf-8")
     assert "MailerLite" in privacy
     assert "Google 表单" not in privacy
