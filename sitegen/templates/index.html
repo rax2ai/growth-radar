@@ -27,23 +27,27 @@
 {% if latest %}
 <div class="issue-head">
   <h2>本期精选</h2>
-  <span class="meta">{{ site_name }} · 第 {{ latest.issue_no }} 期 {{ latest.issue_date }}{% if latest.window_start %}（采集窗口 {{ latest.window_start }} ~ {{ latest.window_end }}）{% endif %} · {{ latest.cards|length }} 条机会 · <a href="{{ base_path }}/issues/{{ latest.issue_date }}/">本期页面 →</a></span>
+  <span class="meta">第 {{ latest.issue_no }} 期 · {{ latest.issue_date }} · 本期共 {{ latest.cards|length }} 条机会（每类精选 3 条） · <a href="{{ base_path }}/issues/{{ latest.issue_date }}/">本期页面 →</a></span>
 </div>
 {% for g in latest_groups %}
 <section class="col col-{{ g.cat.key }}">
-  <h3 class="col-title">{{ g.cat.name }}<a href="{{ base_path }}/categories/{{ g.cat.key }}/">全部 →</a></h3>
-  <div class="grid">{% set cards = g.cards %}{% include "cards.html" %}</div>
+  <h3 class="col-title">{{ g.cat.short }}<span class="col-count">{{ g.cards|length }} 条</span><a href="{{ base_path }}/categories/{{ g.cat.key }}/">全部 →</a></h3>
+  <div class="grid">{% set cards = g.cards[:3] %}{% set show_cat = false %}{% include "cards.html" %}</div>
+  {% if g.cat.key == 'dev' and projects %}
+  <div class="project-strip">
+    <div class="project-strip-head">开源项目灵感<span class="meta">独立开发延伸阅读 · 每周项目拆解</span><a href="{{ base_path }}/projects/">全部项目 →</a></div>
+    {% for p in projects[:3] %}
+    <a class="project-line" href="{{ p.url_path }}">
+      <span class="project-line-name">{{ p.full_name }}</span>
+      <span class="project-line-meta">{{ p.verdict_label }} · ★ {{ p.stars }}{% if p.weekly_growth is not none %} · +{{ '%.0f'|format(p.weekly_growth) }}/周{% endif %}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
 </section>
 {% endfor %}
 {% else %}
 <p class="empty-note">还没有发布任何一期，内容更新后会自动出现在这里。</p>
-{% endif %}
-
-{% if projects %}
-<section class="col">
-  <h3 class="col-title">GitHub 项目分析<a href="{{ base_path }}/projects/">全部项目 →</a></h3>
-  <div class="grid">{% include "project_cards.html" %}</div>
-</section>
 {% endif %}
 
 {% if topics %}
