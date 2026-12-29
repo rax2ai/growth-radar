@@ -46,7 +46,7 @@
 <div class="cta"><strong>每天 9 点，一份新的机会简报</strong>：邮件订阅已上线，每期精选会直接发送到你的邮箱，免费订阅、可随时退订。<br><a href="{{ base_path }}/subscribe/">立即订阅 →</a></div>
 {% if related %}
 <h2>同类最新机会</h2>
-<div class="grid">{% set cards = related %}{% include "cards.html" %}</div>
-<p class="meta"><a href="{{ base_path }}/categories/{{ o.cat.key }}/">查看{{ o.cat.name }}全部机会 →</a></p>
+<div class="grid">{% set cards = related %}{% set show_cat = false %}{% include "cards.html" %}</div>
+<p class="meta"><a href="{{ base_path }}/categories/{{ o.cat.key }}/">查看{{ o.cat.short }}全部机会 →</a></p>
 {% endif %}
 {% endblock %}
