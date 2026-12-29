@@ -148,6 +148,7 @@ def test_long_source_url_shows_domain_not_raw_url(repo, tmp_path):
 
 
 def test_projects_page_shows_github_analysis(repo, tmp_path):
+    _seed_daily(repo)
     repo.upsert_radar_repo({
         "full_name": "acme/pdf-wizard", "url": "https://github.com/acme/pdf-wizard",
         "description": "PDF to data", "language": "Python", "stars": 5200,
@@ -163,14 +164,20 @@ def test_projects_page_shows_github_analysis(repo, tmp_path):
     out = tmp_path / "dist"
     result = SiteGenerator(repo, _cfg()).build(out)
     projects_html = (out / "projects/index.html").read_text(encoding="utf-8")
-    assert "GitHub 项目分析" in projects_html
+    assert "开源项目灵感" in projects_html
+    assert "GitHub 项目分析" not in projects_html
     assert "acme/pdf-wizard" in projects_html
     assert "值得做周边" in projects_html
     assert "做一个面向财务团队的票据提取服务" in projects_html
+    assert 'class="project-row"' in projects_html
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "GitHub 项目分析" in home and "acme/pdf-wizard" in home
+    # 首页的项目灵感放在「独立开发」主题内部作为延伸阅读，不再作为独立分类区块
+    assert "开源项目灵感" in home and "acme/pdf-wizard" in home
+    assert "GitHub 项目分析" not in home
+    assert "project-strip" in home
     detail = (out / "repos/acme/pdf-wizard/index.html").read_text(encoding="utf-8")
     assert "形态可迁移点" in detail and "单人可行性" in detail
+    assert "开源项目灵感" in detail
     assert result["repo_pages"] == 1
 
 
