@@ -1,4 +1,4 @@
-"""邮件预览生成测试（Beehiiv 手动发送用）。"""
+"""邮件预览生成测试（MailerLite 手动发送用）。"""
 from daily.store import save_issue
 from emailer.digest import build_digest, build_email_preview, select_highlights
 

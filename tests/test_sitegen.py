@@ -104,7 +104,12 @@ def test_build_daily_site_pages_and_escaping(repo, tmp_path):
     assert not (out / "rss.xml").exists()
     sub = (out / "subscribe/index.html").read_text(encoding="utf-8")
     assert "邮件订阅" in sub and "即将上线" not in sub
-    assert "docs.google.com/forms" in sub
+    assert 'data-form="0lQRS0"' in sub
+    assert "assets.mailerlite.com/js/universal.js" in sub
+    assert "docs.google.com/forms" not in sub
+    privacy = (out / "privacy/index.html").read_text(encoding="utf-8")
+    assert "MailerLite" in privacy
+    assert "Google 表单" not in privacy
 
 
 def test_subpath_base_url_links(repo, tmp_path):

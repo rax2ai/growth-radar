@@ -49,13 +49,9 @@ ECS 每周: radar-collect → radar-analyze → sitegen --push
    - 站点名称、tagline 按品牌调整；
 2. 「环境变量」页无需新增配置。
 
-## 四、订阅表单（Beehiiv 免费档，2500 订阅）
+## 四、订阅表单（MailerLite 免费版）
 
-1. 注册 beehiiv.com（免费 Launch 计划）；
-2. Audience → Subscribe Forms → 创建表单 → 复制 embed 代码；
-3. 粘贴到「配置」页 `site` 的 `subscribe.embed_html`（YAML 多行用 `|` 保持缩进），保存；
-4. 重新运行 sitegen 后首页即显示订阅表单；留空则显示 RSS 按钮兜底；
-5. 在 Beehiiv 后台开启 double opt-in（合规默认）。
+当前线上配置见 `docs/email-subscription.md`：嵌入代码位于 `sitegen/templates/subscribe.html`，使用 MailerLite Universal JS 与表单 ID `0lQRS0`；后台需开启双重确认、关闭 reCAPTCHA（避免国内无法加载 Google），并验证发件邮箱。
 
 ## 五、定时编排
 

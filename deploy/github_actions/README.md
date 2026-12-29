@@ -52,8 +52,8 @@ git add data/radar.db && git commit -m "init radar db" && git push
 
 **5. 改站点配置**
 
-编辑仓库里的 `config/site.yaml`：`base_url` 改成正式域名，贴上 Beehiiv 的
-`embed_html`（留空则显示 RSS 订阅按钮）。
+编辑仓库里的 `config/site.yaml`：`base_url` 改成正式域名；订阅表单配置见
+`docs/email-subscription.md` 与 `sitegen/templates/subscribe.html`。
 
 **6. 验证**
 

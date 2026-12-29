@@ -347,7 +347,7 @@ def cmd_policy_collect(args):
 
 
 def cmd_email_preview(args):
-    """生成每日邮件预览页与纯文本文案（供 Beehiiv 手动发送）。"""
+    """生成每日邮件预览页与纯文本文案（供 MailerLite 手动发送）。"""
     from emailer.digest import build_email_preview
 
     repo = get_repo()
@@ -488,7 +488,7 @@ def main():
 
     add("policy-collect", cmd_policy_collect, help="EcoPolicy 政策信号采集：写入政策库与每日线索")
 
-    p = add("email-preview", cmd_email_preview, help="生成每日邮件预览与纯文本（Beehiiv 手动发送用）")
+    p = add("email-preview", cmd_email_preview, help="生成每日邮件预览与纯文本（MailerLite 手动发送用）")
     p.add_argument("--date", default=None, help="期号日期 YYYY-MM-DD（默认最新一期）")
     p.add_argument("--output", default=None, help="输出目录（默认 dist）")
 

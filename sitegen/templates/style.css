@@ -203,14 +203,20 @@ footer{margin-top:40px;background:var(--ink);color:#cfc6b8;padding:30px 0 36px}
   .issue-cats{margin-left:0;width:100%}
 }
 
-/* 邮件订阅嵌入表单 */
+/* 邮件订阅嵌入表单（MailerLite） */
 .subscribe-card{display:grid;gap:12px}
-.subscribe-embed{min-height:240px;margin:6px 0;padding:8px 0}
-.subscribe-embed iframe{max-width:100%}
-.subscribe-card a{text-decoration:underline;text-underline-offset:3px}
-
-/* 邮件订阅嵌入表单 */
-.subscribe-card{display:grid;gap:12px}
-.subscribe-embed{min-height:620px;margin:6px 0;padding:8px 0}
-.subscribe-embed iframe{width:100%;min-height:620px;border:0;display:block}
+.subscribe-embed{min-height:120px;margin:6px 0;padding:8px 0}
+.subscribe-embed .ml-form-embedContainer{width:100%!important}
+.subscribe-embed .ml-form-embedWrapper{background:transparent!important;border:0!important;border-radius:0!important;width:100%!important;max-width:480px!important;margin:0!important}
+.subscribe-embed .ml-form-embedBody{padding:0!important}
+.subscribe-embed .row-form .ml-form-embedContent{display:none!important}
+.subscribe-embed .ml-form-fieldRow input,
+.subscribe-embed .ml-form-fieldRow .form-control{height:46px!important;background:var(--card)!important;border:1px solid var(--line-strong)!important;border-radius:3px!important;color:var(--ink)!important;font-family:var(--sans)!important;font-size:15px!important;padding:10px 12px!important;box-shadow:none!important}
+.subscribe-embed .ml-form-fieldRow input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)!important}
+.subscribe-embed .ml-form-embedSubmit button.primary{height:46px!important;background:var(--ink)!important;color:var(--paper)!important;border-radius:3px!important;font-family:var(--mono)!important;font-size:13px!important;font-weight:600!important;letter-spacing:.04em!important}
+.subscribe-embed .ml-form-embedSubmit button.primary:hover{background:var(--accent)!important}
+.subscribe-embed .ml-form-successBody{padding:0!important}
+.subscribe-embed .ml-form-successContent{padding:0!important}
+.subscribe-embed .ml-form-successContent h4{font-family:var(--serif)!important;color:var(--ink)!important;font-size:22px!important;line-height:1.35!important}
+.subscribe-embed .ml-form-successContent p{font-family:var(--sans)!important;color:var(--body)!important;font-size:15px!important}
 .subscribe-card a{text-decoration:underline;text-underline-offset:3px}

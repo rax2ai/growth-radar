@@ -1,7 +1,7 @@
 # 机会信号 V0.4.1（原 GOI · 全球需求与产品机会发现系统）
 
 > 版本：V0.4.1（2026-12-21）— 新增**无服务器部署方案**（`deploy/github_actions/`）：整条雷达管道（collect→analyze→sitegen）跑在 GitHub Actions 免费 runner 上，雷达数据库 `data/radar.db` 随仓库存续实现跨周增速差分，生成的 dist/ 提交回仓库触发 Pages/Vercel 部署。适合没有服务器的场景，月成本 0 元。搭建步骤见 `deploy/github_actions/README.md`。
-> V0.4（2026-12-21）— 新增**公开内容站生成器**（`sitegen/`）：把雷达数据渲染为纯静态网站（首页/期号归档/单期/单项目页含 star 曲线/专题/30 天复盘/About/Privacy + RSS/sitemap/robots），`python main.py sitegen [--push]` 一键生成并推送，配合 GitHub 仓库 + Cloudflare Pages/Vercel 实现零成本公开上线；订阅走 Beehiiv 免费档嵌入表单（`config/site.yaml` 配置）。剔除名单内容一律不外发；模板渲染全量 autoescape。部署步骤见 `deploy/SITE.md`。注：包目录名是 `sitegen/`（`site` 与 Python 内置模块重名）。
+> V0.4（2026-12-21）— 新增**公开内容站生成器**（`sitegen/`）：把雷达数据渲染为纯静态网站（首页/期号归档/单期/单项目页含 star 曲线/专题/30 天复盘/About/Privacy + RSS/sitemap/robots），`python main.py sitegen [--push]` 一键生成并推送，配合 GitHub 仓库 + Cloudflare Pages/Vercel 实现零成本公开上线；订阅走 MailerLite 免费版嵌入表单（`sitegen/templates/subscribe.html`）。剔除名单内容一律不外发；模板渲染全量 autoescape。部署步骤见 `deploy/SITE.md`。注：包目录名是 `sitegen/`（`site` 与 Python 内置模块重名）。
 > V0.3.2（2026-11-19）— 雷达剔除支持**批量操作**：/radar 增速榜改为勾选 + 一键批量剔除（支持全选、共用原因）；CLI `radar-exclude` 支持一次传多个仓库；批量写入为单事务。修复 FastAPI 同名多值表单字段解析问题（改为手动 request.form().getlist）。
 > V0.3.1（2026-11-19）— 雷达新增**剔除名单**：对无副业参考价值的项目（如 linux kernel、spring framework 等成熟基础设施）一键剔除，剔除后不再采集快照、不入增速榜、不参与分析；Web /radar 页与 CLI（`radar-exclude` / `radar-include`）均可操作，误剔可恢复。
 > V0.3（2026-11-14）— 新增 **GitHub 高增长项目雷达**（`radar/`）：按 star 区间分桶轮询 + 新仓库捕捉，每周快照差分计算 star 周增速，对高增长项目做"副业启发"五问分析（解决的问题/为什么现在火/形态可迁移点/盲区切入口/单人可行性）。定位与需求管道互补：需求管道从痛点出发，雷达从已被验证的成功案例出发。新增 CLI `radar-collect` / `radar-analyze`、Web `/radar` 页面、周报雷达板块、定时任务支持。配置见 `config/sources.yaml` 的 `github_radar` 段。

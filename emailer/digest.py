@@ -1,4 +1,4 @@
-"""把每日一期机会整理成可粘贴到 Beehiiv 的邮件内容。
+"""把每日一期机会整理成可粘贴到 MailerLite 的邮件内容。
 
 输出：
     dist/email/<issue_date>/index.html  —— 可预览 + 一键复制纯文本正文
@@ -218,7 +218,7 @@ def _preview_page(digest: dict, site_name: str) -> str:
 <body>
 <div class="bar"><a href="/email/">← 往期邮件预览</a> · <a href="/">返回 {esc(site_name)}</a></div>
 <div class="tip">
-  <p style="margin:0 0 6px;"><strong>Beehiiv 免费版手动发送用法：</strong>复制下方「邮件主题」和「预览文本」填到 Beehiiv 对应输入框；再复制正文（可直接全选下方邮件正文区域复制，或用纯文本按钮）。发送前请核对标题与链接。</p>
+  <p style="margin:0 0 6px;"><strong>MailerLite 免费版手动发送用法：</strong>复制下方「邮件主题」和「预览文本」填到 MailerLite 邮件对应输入框；再复制正文（可直接全选下方邮件正文区域复制，或用纯文本按钮）。发送前请核对标题与链接。</p>
   <div class="meta-line"><strong>邮件主题：</strong>{esc(digest['subject'])}</div>
   <div class="meta-line"><strong>预览文本：</strong>{esc(digest['preheader'])}</div>
   <button type="button" id="copy-plain">复制纯文本正文</button>
@@ -269,7 +269,7 @@ def _index_page(conn: sqlite3.Connection, site_name: str, base_path: str) -> str
 <body><div class="wrap">
 <p><a href="{esc(base_path)}/">← 返回 {esc(site_name)}</a></p>
 <h1 style="font-size:28px;margin:16px 0 6px;">邮件预览</h1>
-<p style="color:#6b6255;font-size:14px;margin:0 0 18px;">每日邮件文案由 GOI 自动生成，供复制到 Beehiiv 手动发送。此页面不参与搜索收录。</p>
+<p style="color:#6b6255;font-size:14px;margin:0 0 18px;">每日邮件文案由 GOI 自动生成，供复制到 MailerLite 手动发送。此页面不参与搜索收录。</p>
 <div class="card"><ul>{''.join(items) or '<li>暂无邮件预览</li>'}</ul></div>
 </div></body></html>"""
 
