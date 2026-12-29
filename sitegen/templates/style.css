@@ -94,17 +94,17 @@ strong{color:var(--ink);font-weight:650}
 .card-meta{margin-top:auto;padding-top:2px;font-family:var(--mono);font-size:10.5px;color:var(--faint);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 .card-meta .dot{width:3px;height:3px;background:var(--line-strong)}
 .col-title .col-count{font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:0;color:var(--muted);margin-left:2px}
-/* 开源项目灵感：放在独立开发主题内部的延伸模块，不占用分类层级 */
-.project-strip{margin-top:18px;border:1px solid var(--line);border-left:3px solid var(--ink);padding:12px 15px 8px;background:transparent}
-.project-strip-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink);letter-spacing:.02em;margin-bottom:3px}
-.project-strip-head .meta{font-weight:400;letter-spacing:0}
-.project-strip-head a{margin-left:auto;font-weight:500;color:var(--muted)}
-.project-strip-head a:hover{color:var(--accent)}
-.project-line{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px;line-height:1.5}
-.project-line:last-child{border-bottom:0}
-.project-line-name{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.project-line:hover .project-line-name{color:var(--accent-dark)}
-.project-line-meta{flex-shrink:0;font-family:var(--mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+/* 开源项目灵感：作为独立开发主题内的第二组卡片，视觉上与机会卡片保持同一套语言 */
+.subhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:22px 0 12px;padding-bottom:9px;border-bottom:1px dashed var(--line-strong)}
+.subhead h4{margin:0;display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.03em;color:var(--ink)}
+.subhead h4:before{content:"";width:7px;height:7px;flex-shrink:0;background:var(--cat-dev)}
+.subhead .col-count{font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.subhead .meta{font-size:11.5px}
+.subhead a{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.subhead a:hover{color:var(--accent)}
+.project-card .card-code{color:var(--cat-dev)}
+.project-card .card-cat{color:var(--body);font-weight:600}
+.project-stars{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:0;white-space:nowrap}
 /* 开源项目灵感列表：统一成编辑部索引行，不再用错位卡片 */
 .project-index{border-top:2px solid var(--ink);margin:18px 0 34px}
 .project-row{display:block;padding:16px 2px 15px;border-bottom:1px solid var(--line);transition:background .15s ease}
@@ -234,9 +234,9 @@ footer{margin-top:40px;background:var(--ink);color:#cfc6b8;padding:30px 0 36px}
   .stat b{font-size:22px}
   .grid{grid-template-columns:1fr;gap:12px}
   .card-title{font-size:16px}
-  .project-line{flex-direction:column;align-items:flex-start;gap:2px}
-  .project-line-name{white-space:normal}
-  .project-line-meta{white-space:normal}
+  .subhead{gap:3px 10px}
+  .subhead .meta{width:100%}
+  .subhead a{margin-left:0}
   .project-row-top .stars{margin-left:0;width:100%}
   .topics{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}
   .page-head h1 .page-sub{display:block;font-size:13px;margin:4px 0 0}
