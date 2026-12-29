@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}{{ repo_row.full_name }} · GitHub 项目分析 · {{ site_name }}{% endblock %}
-{% block desc %}{{ repo_row.full_name }} 的项目分析与副业启发。{% endblock %}
+{% block title %}{{ repo_row.full_name }} · 开源项目灵感 · {{ site_name }}{% endblock %}
+{% block desc %}{{ repo_row.full_name }} 的开源项目拆解与副业启发。{% endblock %}
 {% block canonical %}{{ base_url }}/repos/{{ repo_row.full_name }}/{% endblock %}
 {% block mainclass %}narrow{% endblock %}
 {% block content %}
-<p class="crumb"><a href="{{ base_path }}/">首页</a> / <a href="{{ base_path }}/projects/">项目分析</a> / {{ repo_row.full_name }}</p>
+<p class="crumb"><a href="{{ base_path }}/">首页</a> / <a href="{{ base_path }}/categories/dev/">独立开发</a> / <a href="{{ base_path }}/projects/">开源项目灵感</a> / {{ repo_row.full_name }}</p>
 <h1>{{ repo_row.full_name }}</h1>
 <p class="meta">
   ★ {{ repo_row.stars }} · forks {{ repo_row.forks }}
@@ -17,7 +17,7 @@
 {% if snaps %}
 <p class="meta">Star 快照：{{ snaps[0].stars }}（{{ snaps[0].captured_at[:10] }}）→ {{ snaps[-1].stars }}（{{ snaps[-1].captured_at[:10] }}），共 {{ snaps|length }} 次记录。</p>
 {% endif %}
-<h2>项目分析</h2>
+<h2>项目拆解</h2>
 {% for ins in insights %}
 <article class="article-card">
   <p class="meta">{{ ins.week }} · <span class="badge">{{ verdict_label.get(ins.verdict, ins.verdict) }}</span>{% if ins.analysis_method != 'llm' %} · 离线整理{% endif %}</p>
@@ -33,5 +33,5 @@
 {% else %}
 <p class="empty-note">该项目已收录，尚未生成分析。</p>
 {% endfor %}
-<p class="more"><a href="{{ base_path }}/projects/">← 返回项目分析</a></p>
+<p class="more"><a href="{{ base_path }}/projects/">← 返回开源项目灵感</a></p>
 {% endblock %}
