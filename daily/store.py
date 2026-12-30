@@ -6,11 +6,13 @@ import json
 import re
 import sqlite3
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse
 
 from .constants import CATEGORY_BY_KEY, CATEGORY_KEYS
 
 BEIJING = timezone(timedelta(hours=8))
+_UTC = timezone.utc
 
 
 def today_beijing() -> str:
@@ -19,6 +21,50 @@ def today_beijing() -> str:
 
 def now_str() -> str:
     return datetime.now(BEIJING).strftime("%Y-%m-%d %H:%M:%S")
+
+
+def parse_signal_time(value: str | None) -> datetime | None:
+    """把 RSS 的 RFC 822、API 的 ISO、政策源的日期统一解析成 UTC datetime。
+
+    历史库里 JSON/Google News/HN 等来源的 published_at 格式不一致，旧的
+    字符串排序会把 ``Sun, 27 Dec ...`` 排在 ``2026-12-27T...`` 前面；这里
+    用于读取时兼容旧数据，新写入时也会先标准化。
+    """
+    text = str(value or "").strip()
+    if not text:
+        return None
+    dt: datetime | None = None
+    if re.match(r"^\d{4}-\d{2}-\d{2}", text):
+        iso = text[:-1] + "+00:00" if text.endswith("Z") else text
+        try:
+            dt = datetime.fromisoformat(iso)
+        except ValueError:
+            dt = None
+    if dt is None:
+        try:
+            dt = parsedate_to_datetime(text)
+        except (TypeError, ValueError, IndexError, OverflowError):
+            dt = None
+    if dt is None:
+        for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d", "%Y/%m/%d"):
+            try:
+                dt = datetime.strptime(text, fmt)
+                break
+            except ValueError:
+                continue
+    if dt is None:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=_UTC)
+    return dt.astimezone(_UTC)
+
+
+def normalize_signal_time(value: str | None) -> str:
+    """标准化为 UTC ``YYYY-MM-DD HH:MM:SS``；无法解析时保留原值。"""
+    dt = parse_signal_time(value)
+    if dt is None:
+        return str(value or "").strip()
+    return dt.strftime("%Y-%m-%d %H:%M:%S")
 
 
 def slugify_topic(name: str) -> str:
@@ -50,7 +96,7 @@ def insert_signal(conn: sqlite3.Connection, *, source: str, title: str,
                (source, category_hint, external_id, url, title, summary, published_at, fetched_at)
                VALUES (?,?,?,?,?,?,?,?)""",
             (source, category_hint, external_id, url, title[:300], (summary or "")[:1200],
-             published_at or "", now_str()),
+             normalize_signal_time(published_at), now_str()),
         )
         return cur.rowcount > 0
     except sqlite3.Error:
@@ -62,11 +108,17 @@ def recent_signals(conn: sqlite3.Connection, max_age_hours: int = 72) -> list[di
     rows = conn.execute(
         """SELECT id, source, category_hint, external_id, url, title, summary, published_at
            FROM daily_signals
-           WHERE fetched_at >= ?
-           ORDER BY COALESCE(published_at, '') DESC, id DESC""",
+           WHERE fetched_at >= ?""",
         (cutoff,),
     ).fetchall()
-    return [dict(r) for r in rows]
+    out = [dict(r) for r in rows]
+    # 不依赖字符串格式：RSS(RFC 822)、API(ISO)、政策日期统一转 UTC 后按真实时间倒序
+    epoch = datetime.min.replace(tzinfo=_UTC)
+    out.sort(
+        key=lambda r: (parse_signal_time(r.get("published_at")) or epoch, r.get("id") or 0),
+        reverse=True,
+    )
+    return out
 
 
 def _enrich_sources(sources) -> list[dict]:
@@ -83,7 +135,8 @@ def _enrich_sources(sources) -> list[dict]:
             host = ""
         if host.startswith("www."):
             host = host[4:]
-        d["domain"] = host or d.get("name") or "查看原文"
+        # 允许调用方显式提供原始媒体名（例如 Google News 标题末尾的媒体署名）
+        d["domain"] = d.get("domain") or host or d.get("name") or "查看原文"
         out.append(d)
     return out
 
