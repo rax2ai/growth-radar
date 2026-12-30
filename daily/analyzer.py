@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from pathlib import Path
 
 from pydantic import BaseModel, Field
@@ -34,20 +35,129 @@ class OppListModel(BaseModel):
     opportunities: list[OppModel] = Field(default_factory=list)
 
 
+# 候选池来源多样化默认配置；可在 config/daily.yaml 的 candidate_diversity 覆盖
+DEFAULT_DIVERSITY = {
+    "max_gnews": 6,          # 每个分类最多给 Google News 6 个候选名额
+    "max_per_bucket": 4,     # HN / Product Hunt / GitHub / 每个 RSS 源最多 4 条
+    "max_policy": 3,         # 政策信号优先保留，最多 3 条
+    "max_cross_category": 3, # 本分类来源不足时，从通用中文媒体补充的候选数
+    "cross_sources": ["tmtpost", "ifanr", "sspai"],
+}
+
+_PUBLISHER_SUFFIX_RE = re.compile(r"\s[-–—]\s([^-–—]{2,32})\s*$")
+
+
 def _is_policy_signal(s: dict) -> bool:
     return str(s.get("source") or "").startswith("policy:")
 
 
-def pick_signals(signals: list[dict], cat_key: str, max_n: int) -> list[dict]:
-    """优先取 category_hint 匹配的线索，其中政策信号排在前面，不足时用其它近期线索补足。"""
+def _source_bucket(source: str) -> str:
+    """把来源归入候选配额桶。RSS 按具体媒体拆分，避免单一 feed 占满。"""
+    s = str(source or "")
+    if s.startswith("policy:"):
+        return "policy"
+    if s.startswith("gnews_"):
+        return "gnews"
+    if s.startswith("hn_"):
+        return "hackernews"
+    if s == "producthunt":
+        return "producthunt"
+    if s.startswith("github"):
+        return "github"
+    return f"rss:{s or 'rss'}"
+
+
+def _round_robin_buckets(buckets: dict[str, list[dict]], order: list[str],
+                         caps: dict[str, int], out: list[dict], max_n: int) -> None:
+    """按桶轮流取候选（每轮每桶至多 1 条），保证小来源也能进入候选池。"""
+    used = {id(s) for s in out}
+    idx = {k: 0 for k in order}
+    counts = {k: 0 for k in order}
+    while len(out) < max_n:
+        progressed = False
+        for k in order:
+            if len(out) >= max_n:
+                break
+            if counts[k] >= caps.get(k, 0):
+                continue
+            arr = buckets.get(k) or []
+            while idx[k] < len(arr) and id(arr[idx[k]]) in used:
+                idx[k] += 1
+            if idx[k] < len(arr):
+                item = arr[idx[k]]
+                idx[k] += 1
+                out.append(item)
+                used.add(id(item))
+                counts[k] += 1
+                progressed = True
+        if not progressed:
+            break
+
+
+def pick_signals(signals: list[dict], cat_key: str, max_n: int,
+                 diversity: dict | None = None) -> list[dict]:
+    """按分类取候选，并限制单一来源占比。
+
+    - 政策信号优先，其次 HN / Product Hunt / GitHub / 各 RSS 源轮流入选
+    - Google News 放在最后且每分类最多 max_gnews 条，避免挤掉其他来源
+    - 跨分类候选只从通用中文媒体白名单补充少量，且不再补充 Google News
+    """
+    cfg = dict(DEFAULT_DIVERSITY)
+    if diversity:
+        cfg.update({k: v for k, v in diversity.items() if v is not None})
     hinted = [s for s in signals if s.get("category_hint") == cat_key and s.get("url")]
-    # 同一分类内先放政策信号，再保持原有时间顺序
-    hinted.sort(key=lambda s: 0 if _is_policy_signal(s) else 1)
     rest = [s for s in signals if s.get("category_hint") != cat_key and s.get("url")]
-    out = hinted[:max_n]
-    if len(out) < max_n:
-        out += rest[: max_n - len(out)]
-    return out
+    if not hinted:
+        return []
+
+    buckets: dict[str, list[dict]] = {}
+    for s in hinted:
+        buckets.setdefault(_source_bucket(s.get("source")), []).append(s)
+
+    out: list[dict] = []
+    max_policy = int(cfg.get("max_policy", 3))
+    out.extend(buckets.get("policy", [])[:max_policy])
+    order = sorted(
+        [k for k in buckets if k not in ("policy", "gnews")],
+        key=lambda k: (0 if k == "hackernews" else 1 if k == "producthunt"
+                       else 2 if k == "github" else 3, k),
+    )
+    if "gnews" in buckets:
+        order.append("gnews")
+    caps = {}
+    for k in order:
+        if k == "gnews":
+            caps[k] = int(cfg.get("max_gnews", 6))
+        else:
+            caps[k] = int(cfg.get("max_per_bucket", 4))
+    _round_robin_buckets(buckets, order, caps, out, max_n)
+
+    # 选品/内容创作/轻副业这类分类往往只有 Google News 带 hint；
+    # 从通用中文媒体补充少量候选，避免候选池清一色是聚合新闻。
+    max_cross = int(cfg.get("max_cross_category", 3))
+    cross_sources = set(cfg.get("cross_sources") or [])
+    if len(out) < max_n and max_cross > 0 and cross_sources:
+        cross_buckets: dict[str, list[dict]] = {}
+        for s in rest:
+            src = str(s.get("source") or "")
+            if src in cross_sources:
+                cross_buckets.setdefault(src, []).append(s)
+        limit = min(max_cross, max_n - len(out))
+        if cross_buckets:
+            cross_order = sorted(cross_buckets)
+            cross_caps = {k: limit for k in cross_order}
+            _round_robin_buckets(cross_buckets, cross_order, cross_caps, out, len(out) + limit)
+    return out[:max_n]
+
+
+def _signal_source_entry(sig: dict, url: str) -> dict:
+    entry = {"name": sig.get("source", ""), "url": url,
+             "title": (sig.get("title") or "")[:120]}
+    if "news.google.com" in (url or ""):
+        m = _PUBLISHER_SUFFIX_RE.search(sig.get("title") or "")
+        if m:
+            entry["domain"] = m.group(1).strip()
+    return entry
 
 
 def _source_label(source: str) -> str:
@@ -86,7 +196,7 @@ def _heuristic_opps(cat: dict, signals: list[dict], count: int, issue_date: str)
             "target_audience": f"关注「{cat['name']}」方向的从业者与独立开发者",
             "monetization": "可结合自身资源，评估信息差、工具化或服务化切入点",
             "risks": "信息未经核实，请以原始来源为准并注意时效",
-            "sources": [{"name": s.get("source", ""), "url": s.get("url", ""), "title": title}],
+            "sources": [_signal_source_entry(s, s.get("url", ""))],
             "topics": topics,
             "analysis_method": "heuristic",
         })
@@ -116,8 +226,7 @@ def _normalize_llm_opps(raw: list[dict], cat: dict, candidates: list[dict], coun
         sources = []
         for u in valid_urls[:2]:
             sig = by_url.get(u, {})
-            sources.append({"name": sig.get("source", ""), "url": u,
-                            "title": (sig.get("title") or "")[:120]})
+            sources.append(_signal_source_entry(sig, u))
         topics = [str(t).strip()[:24] for t in (item.get("topics") or []) if str(t).strip()]
         if not topics:
             topics = [cat["short"]]
@@ -175,7 +284,8 @@ def generate_daily_issue(repo, cfg: dict, budget_cfg: dict | None = None,
         want = int(counts.get(key, 0))
         if want <= 0:
             continue
-        candidates = pick_signals(signals, key, max_signals)
+        candidates = pick_signals(
+            signals, key, max_signals, diversity=cfg.get("candidate_diversity"))
         if not candidates:
             cat_stats[key] = 0
             continue
