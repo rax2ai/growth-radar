@@ -12,6 +12,13 @@ counts:
 
 max_signals_per_category: 16
 signal_max_age_hours: 72
+# 候选池来源多样化：避免 Google News 占满每个分类的候选名额
+candidate_diversity:
+  max_gnews: 6
+  max_per_bucket: 4
+  max_policy: 3
+  max_cross_category: 3
+  cross_sources: ["tmtpost", "ifanr", "sspai"]
 
 sources:
   producthunt:
