@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0security 开源 AI 安全代理，自动发现并修复代码漏洞 · 机会信号</title>
+  <meta name="description" content="2027-01-01 AI 工具与软件产品机会：2026-12-30，Product Hunt 出现开源项目 0security，主打用 AI 智能体自动发现并修复安全漏洞。年初是安全审计预算和合规复检排期启动的窗口，这类自动修复工具正值关注高峰。">
+  <link rel="canonical" href="https://goi.giay.top/opportunities/2027-01-01-c2/">
+  <meta name="theme-color" content="#f6f1e8">
+  <meta name="robots" content="index,follow">
+  <meta name="google-site-verification" content="2cWzSq7-oQvv_9Lkl3THfrxirWPEcnK7JSlebe_-wN0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+  <link rel="stylesheet" href="/assets/style.css?v=8d161f51">
+  <meta property="og:title" content="0security 开源 AI 安全代理，自动发现并修复代码漏洞 · 机会信号">
+  <meta property="og:description" content="2027-01-01 AI 工具与软件产品机会：2026-12-30，Product Hunt 出现开源项目 0security，主打用 AI 智能体自动发现并修复安全漏洞。年初是安全审计预算和合规复检排期启动的窗口，这类自动修复工具正值关注高峰。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://goi.giay.top/">
+  <meta property="og:site_name" content="机会信号">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://goi.giay.top/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="机会信号">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="机会信号">
+  <meta name="twitter:description" content="每天自动扫描跨境选品、内容创作、AI 软件、轻副业与独立开发五条线的最新机会，标注来源与触发时间，30 天后公开回看。">
+  <meta name="twitter:image" content="https://goi.giay.top/assets/og.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"\u673a\u4f1a\u4fe1\u53f7","url":"https://goi.giay.top/","description":"\u6bcf\u5929\u81ea\u52a8\u626b\u63cf\u8de8\u5883\u9009\u54c1\u3001\u5185\u5bb9\u521b\u4f5c\u3001AI \u8f6f\u4ef6\u3001\u8f7b\u526f\u4e1a\u4e0e\u72ec\u7acb\u5f00\u53d1\u4e94\u6761\u7ebf\u7684\u6700\u65b0\u673a\u4f1a\uff0c\u6807\u6ce8\u6765\u6e90\u4e0e\u89e6\u53d1\u65f6\u95f4\uff0c30 \u5929\u540e\u516c\u5f00\u56de\u770b\u3002","inLanguage":"zh-CN"}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"\u673a\u4f1a\u4fe1\u53f7","url":"https://goi.giay.top/","logo":"https://goi.giay.top/assets/og.png"}
+  </script>
+  
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"0security \u5f00\u6e90 AI \u5b89\u5168\u4ee3\u7406\uff0c\u81ea\u52a8\u53d1\u73b0\u5e76\u4fee\u590d\u4ee3\u7801\u6f0f\u6d1e","description":"2026-12-30\uff0cProduct Hunt \u51fa\u73b0\u5f00\u6e90\u9879\u76ee 0security\uff0c\u4e3b\u6253\u7528 AI \u667a\u80fd\u4f53\u81ea\u52a8\u53d1\u73b0\u5e76\u4fee\u590d\u5b89\u5168\u6f0f\u6d1e\u3002\u5e74\u521d\u662f\u5b89\u5168\u5ba1\u8ba1\u9884\u7b97\u548c\u5408\u89c4\u590d\u68c0\u6392\u671f\u542f\u52a8\u7684\u7a97\u53e3\uff0c\u8fd9\u7c7b\u81ea\u52a8\u4fee\u590d\u5de5\u5177\u6b63\u503c\u5173\u6ce8\u9ad8\u5cf0\u3002","datePublished":"2027-01-01","dateModified":"2027-01-01","inLanguage":"zh-CN","mainEntityOfPage":"https://goi.giay.top/opportunities/2027-01-01-c2/","author":{"@type":"Organization","name":"\u673a\u4f1a\u4fe1\u53f7"},"publisher":{"@type":"Organization","name":"\u673a\u4f1a\u4fe1\u53f7","logo":{"@type":"ImageObject","url":"https://goi.giay.top/assets/og.png"}}}
+</script>
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F67KF3DHYT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', "G-F67KF3DHYT");
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="http"]') : null;
+      if (!a) return;
+      try {
+        var u = new URL(a.href, location.href);
+        if (u.hostname === location.hostname) return;
+        gtag('event', 'outbound_click', {
+          link_url: a.href,
+          link_text: (a.innerText || a.title || '').trim().slice(0, 80)
+        });
+      } catch (err) {}
+    }, true);
+  </script>
+  
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/"><span class="logo">机</span><span class="brandname">机会信号</span><span class="brandsub">每日机会简报</span></a>
+    <nav>
+      <a href="/issues/">往期归档</a>
+      
+      <a href="/categories/selection/">跨境选品</a>
+      
+      <a href="/categories/creator/">内容创作</a>
+      
+      <a href="/categories/software/">AI 软件</a>
+      
+      <a href="/categories/side_hustle/">轻副业</a>
+      
+      <a href="/categories/dev/">独立开发</a>
+      
+      <a href="/reviews/">效果回看</a>
+      <a href="/about/">方法说明</a>
+    </nav>
+    <a class="sub-btn" href="/subscribe/">邮件订阅</a>
+  </div>
+</header>
+<main class="narrow">
+
+<div class="banner cov-software">
+  <span class="pill">AI 工具与软件产品</span>
+  <span class="bdate">2027-01-01</span>
+  <span class="code">C2</span>
+</div>
+<p class="crumb"><a href="/">首页</a> / <a href="/issues/2027-01-01/">第 11 期 2027-01-01</a> / C2</p>
+<h1>0security 开源 AI 安全代理，自动发现并修复代码漏洞 <span class="stars">★★★★<span class="stars-off">☆</span></span></h1>
+<p class="meta">触发时间：2026-12-30 · 分类：AI 工具与软件产品</p>
+<article class="article-card">
+<ul class="deep-list">
+  <li><strong>触发背景：</strong>2026-12-30，Product Hunt 出现开源项目 0security，主打用 AI 智能体自动发现并修复安全漏洞。年初是安全审计预算和合规复检排期启动的窗口，这类自动修复工具正值关注高峰。</li>
+  <li><strong>数据与线索：</strong>线索摘要明确其为「Open source AI agents that find and fix security holes」；具体检测覆盖率和修复准确率未核实。可见的需求信号是中小团队普遍缺乏专职安全人员，漏洞扫描结果往往会积压、无法及时处理。</li>
+  <li><strong>供给与空档：</strong>现有方案以 Snyk、Dependabot 等规则型扫描和告警为主，常停在「报告」而不「修复」；AI agent 自动提交补丁并完成回归验证的闭环仍处于早期，且权限与人工确认流程尚未标准化。</li>
+  <li><strong>适合谁看：</strong>中小研发团队的技术负责人、DevSecOps 与安全托管服务商、独立开发者。</li>
+  <li><strong>可落地玩法：</strong>基于该项目做托管版扫描与修复服务，按仓库或按月订阅；或叠加人工复核，输出可直接提交给客户的安全审计报告，服务不设专职安全岗位的外包团队。</li>
+  <li><strong>风险提示：</strong>自动修复可能误改生产代码或引入回归问题，开源许可与企业代码外发合规需要先厘清，安全责任归属必须提前约定。</li>
+  <li><strong>信息来源：</strong>
+  <div class="source-list">
+    <a class="source-link" href="https://www.producthunt.com/products/0security" title="0security" rel="nofollow noopener" target="_blank">producthunt.com<span>↗</span></a>
+  </div>
+  </li>
+</ul>
+</article>
+
+<h2>相关主题</h2>
+<div class="topics"><a class="chip" href="/topics/t-d1cf51e3/">AI安全</a><a class="chip" href="/topics/t-e902282a/">开源工具</a></div>
+
+<p class="meta prevnext">
+  <a href="/opportunities/2027-01-01-c1/">← 上一条：Unsloth 上线本地创作工作室，图像、视频、音频一站式生成</a>
+  <a href="/opportunities/2027-01-01-c3/">下一条：Hongyan MCP 发布：把本地浏览器接给 AI 智能体 →</a>
+</p>
+<div class="cta"><strong>每天 9 点，一份新的机会简报</strong>：邮件订阅已上线，每期精选会直接发送到你的邮箱，免费订阅、可随时退订。<br><a href="/subscribe/">立即订阅 →</a></div>
+
+<h2>同类最新机会</h2>
+<div class="grid">
+<a class="card card-software" href="/opportunities/2027-01-01-c1/">
+  <div class="card-body">
+    <div class="card-kicker">
+      <span class="card-code">C1</span>
+      
+      <span class="stars" aria-label="推荐指数 4 / 5">★★★★<span class="stars-off">☆</span></span>
+    </div>
+    <div class="card-title">Unsloth 上线本地创作工作室，图像、视频、音频一站式生成</div>
+    <p class="card-excerpt">2026-12-31，微调工具团队 Unsloth 在 Product Hunt 发布 Unsloth Creative Studio，把原本面向模型微调的能力延伸到本地图像、视频和音频生成。年底正是团队压缩云端 AI 订阅预算、重新评估私有化部署的时间点，因此这个发布时机值得关注。</p>
+    <div class="card-meta"><span>2027-01-01</span></div>
+  </div>
+</a>
+
+<a class="card card-software" href="/opportunities/2027-01-01-c3/">
+  <div class="card-body">
+    <div class="card-kicker">
+      <span class="card-code">C3</span>
+      
+      <span class="stars" aria-label="推荐指数 4 / 5">★★★★<span class="stars-off">☆</span></span>
+    </div>
+    <div class="card-title">Hongyan MCP 发布：把本地浏览器接给 AI 智能体</div>
+    <p class="card-excerpt">2027-01-01，Hongyan MCP 发布，目标是为 AI 智能体搭建与本地浏览器之间的连接。MCP 生态正在快速扩张，而浏览器是智能体访问真实网页和登录态的关键入口，这条线索指向一个刚刚打开的接口层机会。</p>
+    <div class="card-meta"><span>2027-01-01</span></div>
+  </div>
+</a>
+
+<a class="card card-software" href="/opportunities/2027-01-01-c4/">
+  <div class="card-body">
+    <div class="card-kicker">
+      <span class="card-code">C4</span>
+      
+      <span class="stars" aria-label="推荐指数 3 / 5">★★★<span class="stars-off">☆☆</span></span>
+    </div>
+    <div class="card-title">VectorRabbit：浏览器内把位图转成可编辑 SVG</div>
+    <p class="card-excerpt">2027-01-01，VectorRabbit 在 Hacker News 的 Show HN 亮相，主打在浏览器中直接把位图转换为可编辑 SVGA。它是一款尚在早期的轻量工具，但切中的是设计、电商团队反复遇到的「图片转矢量」高频小需求。</p>
+    <div class="card-meta"><span>2027-01-01</span></div>
+  </div>
+</a>
+
+<a class="card card-software" href="/opportunities/2026-12-31-c1/">
+  <div class="card-body">
+    <div class="card-kicker">
+      <span class="card-code">C1</span>
+      
+      <span class="stars" aria-label="推荐指数 3 / 5">★★★<span class="stars-off">☆☆</span></span>
+    </div>
+    <div class="card-title">《集成电路布图设计保护条例》修订后于10月15日施行，芯片设计企业需重排布图登记与许可合规</div>
+    <p class="card-excerpt">国务院令第842号于2026年8月3日在政府网发布，修订后的《集成电路布图设计保护条例》于2026年7月23日公布、自2026年10月15日起施行；目前施行已过两个多月，企业正处在自查与补登记阶段。</p>
+    <div class="card-meta"><span>2026-12-31</span></div>
+  </div>
+</a>
+</div>
+<p class="meta"><a href="/categories/software/">查看AI 软件全部机会 →</a></p>
+
+
+</main>
+<footer>
+  <div class="foot">
+    <div><span class="fbrand">机会信号</span><br>每天自动整理值得动手的副业、产品与开发机会。每条标注来源与触发时间，未核实数字注明存疑，30 天后公开回看。</div>
+    <div><a href="/about/">方法说明</a> · <a href="/privacy/">隐私说明</a> · <a href="/topics/">主题</a> · <a href="/projects/">开源灵感</a> · <a href="/subscribe/">邮件订阅</a></div>
+  </div>
+</footer>
+</body>
+</html>
