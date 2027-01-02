@@ -96,6 +96,23 @@
 <h2>项目拆解</h2>
 
 <article class="article-card insight-card">
+  <p class="meta">2027-W00 · <span class="badge">继续观察</span></p>
+  
+  <section class="insight-callout">
+    <h3>副业启发</h3>
+    <div class="rich-text"><p>我可以先做一个纯内容、零成本的英文垂直周刊/账号，名字比如《Proof-Carrying Code Weekly》：每周花 1 小时，从 Rattle 以及 Verus、Lean 4、Aeneas 这类&#34;让代码可证明&#34;的仓库里挑 3 条进展，每条用 150 字讲清&#34;这对要交付给客户的工程师意味着什么&#34;，第一期的素材就是 Rattle 那个比 libdeflate 快 1.5x 的 verified zlib demo 和&#34;LLM 写代码时代为什么需要形式化验证&#34;这个叙事。</p><p>同时做一个单页静态站做落地页：把 Rattle 三个 demo 的效果做成一屏可读对比（zlib 解压基准、ray tracer、exprc），加一个订阅框，成本只是一张 HTML。</p><p>等内容攒到 10~15 期，就能打包成一本 9~19 美元的《给交付型工程师的合约式编程入门》PDF，或者卖给需要过审计的团队做&#34;规格撰写工作坊&#34;。关键纪律是：只把 Rattle 当话题和素材，不把任何产品或收入建立在它的编译器接口上——它自己说了不维护、不接受贡献、未审计。</p><p>如果 3~6 个月后出现维护信号（有外部 PR 被合并、有稳定发布、有真实下游项目），再把内容流量升级成工具（例如证明义务可读化转译器）。</p></div>
+  </section>
+  
+  <div class="insight-sections">
+    <section class="insight-section"><h3>解决的问题</h3><div class="rich-text"><p>Rattle 想解决的是&#34;当 LLM 写出大部分代码时，怎么还能相信这段代码是对的&#34;：它提供一门 Rust 风格、依赖类型的语言，函数上用 `requires`/`ensures` 写合约，合约被抬升为 MIR 上的证明义务，再由经过验证的后端降到 x86 Linux 可执行文件，并把&#34;前端源码到 MIR 的编译过程&#34;明确列为可信基（trusted base），同时用 x86 形式模型（Lean + AnTT）说明假设。</p><p>它同时追求三个通常互斥的目标：正确性（可证明到机器码字节）、编译速度（目标比 Rust 快 10x、增量 &lt;100ms）、二进制性能（自托管 O3 后端对标 LLVM O3），README 里给了 verified zlib（比 libdeflate 快约 1.5x 的初步基准）、verified ray tracer、verified exprc 三个 demo。</p><p>需求背后确实是可独立做的方向——&#34;让非形式化方法背景的工程师也能写规格、读证明、并让 LLM 帮忙填证明&#34;——这个&#34;规格撰写/证明审阅/验证结果解读&#34;的中间层，目前没有面向普通开发者的产品。</p><p>但要清楚：项目自述是 research preview、不维护、不接受贡献、未做安全审计，所以这个方向的机会在&#34;教育、规格与流程层&#34;，而不在&#34;围绕这个仓库做工具&#34;。</p></div></section>
+    <section class="insight-section"><h3>触发背景</h3><div class="rich-text"><p>两个趋势叠加。</p><ol class="point-list"><li>LLM 大量产码之后，正确性与可审计性成为瓶颈，README 明确写了它的设计意图是&#34;随模型变强，让更聪明的模型去机械化证明&#34;——即把形式化验证当成 LLM 时代的基础设施，这个叙事在 2026 年非常有传播力。</li><li>Anthropic 出品的 Rust 系语言本身带品牌与注意力红利：33272 star、折算 6134 star/周，对一个 2026-12-17 才创建、没有标签、简介为空的仓库来说，这个增速更像&#34;名人效应 + 新奇语言&#34;的注意力事件，而非真实需求爆发（issue 区里&#34;No Thanks&#34;&#34;test&#34;&#34;China could catch up&#34;以及大量灌水同步 issue 说明社区信号噪声极高，甚至有人直接评论它是&#34;unmaintained research code dump&#34;）。可复用的趋势不是&#34;再写一门语言&#34;，而是&#34;AI 生成 + 人类可验证&#34;的信任机制可以搬到任何垂直领域——合约条款、税务规则、SQL 查询、配置策略、数据管线，都能做轻量级的&#34;规格 + 断言 + 可读证明报告&#34;。</li></ol></div></section>
+    <section class="insight-section"><h3>形态可迁移点</h3><div class="rich-text"><p>可迁移的形态有三层，可靠程度依次下降：</p><ol class="point-list"><li>内容/教育层最稳——把学术型 README 降维成英文短内容：15 分钟看懂 verified zlib 为什么比 libdeflate 快、&#34;3 个 demo 的命令行复现步骤&#34;、Rattle vs Rust vs Verus vs Lean 的对比表、术语表（MIR、proof obligation、trusted base）；这一层不依赖项目 API，项目挂了内容仍成立。</li><li>轻量工具层——纯静态的语法高亮、VS Code 高亮扩展、demo 结果的可视化网页（把 ray tracer / zlib 的基准数字做成可交互对比页），成本低但会被语言语法频繁变动打破。</li><li>平台层——&#34;复杂 CLI → Web playground / 托管验证服务 / CI 插件&#34;这个常见迁移在这里基本不成立：项目不维护、无稳定接口、前端可信、无安全审计，任何托管版都要承担编译器随时变形的风险。</li></ol><p>另外它的定位（验证编译器 + 证明助手）天然适合做&#34;证明可读性&#34;的转译：把 AnTT 的证明义务翻成人类能读的英文断言列表，这在其他证明工具（Lean/Verus）上同样有需求。</p></div></section>
+    <section class="insight-section"><h3>盲区与切入口</h3><div class="rich-text"><p>最明显的盲区是入口：整个仓库面向证明工程师和编译器研究者，没有&#34;我是写后端/前端的，我为什么要看这个&#34;的入门路径；README 里连&#34;快速安装跑通&#34;的显眼入口都缺。</p><p>第二是治理风险——不维护、不接受贡献、无审计、前端可信基，加上 issue 区被灌水和测试 issue 淹没，真实用户反馈几乎为零，这意味着围绕它做产品是在流沙上盖房。第三是语言与人群单一：全英文、只覆盖系统编程/形式化方法人群，没有面向应用开发者、安全审计师、合规人员的翻译层。</p><p>第四是没有移动端、没有云端 playground（从现有证据看不到），也没有与 Rust/Lean/Verus 的迁移与对照材料。第五是缺乏&#34;商业化路径&#34;的表达：谁知道怎么用它赚钱、拿它过审计、把它接进 CI，这些内容完全空白。</p></div></section>
+    <section class="insight-section"><h3>单人可行性</h3><div class="rich-text"><p>每周 1~3 小时、预算极低的前提下：写编译器插件、做 LSP、fork 后自己维护、做 SaaS 托管验证——全部不可行，且违背项目&#34;不维护、不接受贡献&#34;的现实。可行的是内容型与极薄工具型切入点。</p><p>最小切入点（单次 1~3 小时可交付）：挑 README 里的一个 demo（建议 verified zlib，因为它有&#34;比最快的未验证库快 1.5x&#34;这个可讲的反直觉数字），写一篇 800~1200 词英文解释 + 一份可复现命令清单，配一张与 Rust/Lean/Verus 的对比表，发到个人站与 GitHub Pages，末尾放 newsletter 订阅；</p><p>第二周把同一素材剪成 3 条短帖。后续累积到 10~15 篇后可以打包成 9~19 美元的小册子（《Contracts for People Who Ship Code》），并接&#34;帮团队写第一版规格&#34;的小时级咨询。</p><p>注意事项：把它当素材与话题，不要当依赖；所有结论里要显式标注&#34;research preview，未审计，勿用于不可信代码&#34;，这反而会提升可信度。</p></div></section>
+  </div>
+</article>
+
+<article class="article-card insight-card">
   <p class="meta">2026-W51 · <span class="badge">继续观察</span></p>
   
   <section class="insight-callout">

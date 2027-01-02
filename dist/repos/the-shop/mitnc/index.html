@@ -96,6 +96,23 @@
 <h2>项目拆解</h2>
 
 <article class="article-card insight-card">
+  <p class="meta">2027-W00 · <span class="badge">值得做周边</span></p>
+  
+  <section class="insight-callout">
+    <h3>副业启发</h3>
+    <div class="rich-text"><p>我可以做一个英文的“AI Opt-Out Kit”：输入仓库或网站地址，一键生成 LICENSE/声明、README badge、robots.txt、HTML meta、TDM 保留片段和检查清单，并附带 GitHub Action 自动提交 PR。</p><p>它不卖法律效力，只卖“省 30 分钟、避免漏配”的确定性；先免费上线，靠 SEO 抓“no AI training license”“robots.txt for AI crawlers”“MIT vs MITNC”这类搜索词。</p><p>第二步做“AI 许可证采用榜/变更提醒”周报，收集邮件列表，再卖 9~19 美元的行业模板包或给开发者工具做赞助。目标用户从 GitHub 开发者扩展到博客作者、摄影师和小型内容团队，避开法律审查和取证这类单人做不了的重活。</p></div>
+  </section>
+  
+  <div class="insight-sections">
+    <section class="insight-section"><h3>解决的问题</h3><div class="rich-text"><p>它试图解决的是：公共代码与知识被 AI 实验室用于训练后，实验室却通过闭源、VIP 门控或限制公共研究来“捕获”这些知识，使贡献者既没有回报，也失去互惠。本质上，这是一份许可证层面的立场声明和社区动员工具，不是可运行软件；主要语言未知也说明它更像文本仓库。</p><p>这个需求背后有可独立做的方向，但不是“再写一个许可证”，而是围绕 AI 训练选择退出/授权声明的生成、解释、检查、变更提醒等周边工具；单人不应把核心放在法律效力承诺上。</p></div></section>
+    <section class="insight-section"><h3>触发背景</h3><div class="rich-text"><p>生成式 AI 训练数据争议、模型闭源和访问分层持续激怒开源社区；MITNC 用“No Claude”这种强对立命名把情绪压缩成可复制的许可证文本，传播成本极低，容易在 X、Hacker News、Reddit 和 GitHub 上形成事件型增长。</p><p>24719 star 和约 8965 star/周的增速更接近传播事件，不能直接等同于技术采用或付费需求。可复用的趋势是：创作者和开发者对“我的内容是否被训练、能否拒绝、如何声明”有普遍焦虑，EU TDM opt-out 等合规讨论也带来搜索需求；但热度不等于买单意愿。</p></div></section>
+    <section class="insight-section"><h3>形态可迁移点</h3><div class="rich-text"><p>许可证文本可以迁移成交互式许可证选择器/生成器；README badge 可以迁移成可复制、可检查的声明徽章；LICENSE 可以迁移成 GitHub Action，自动写入 LICENSE、robots.txt 爬虫清单、HTML meta 和 TDM 保留声明；</p><p>issue 中的争论可以迁移成对比文章、决策树和风险清单；star 增长可以迁移成“谁在采用 AI opt-out 许可证”的榜单或周报。</p><p>还可从代码仓库扩展到博客、文档站、图片站、Newsletter、数据集和模型权重等非代码资产，形成“AI 使用政策套件 + 检查清单 + 变更提醒”的形态。</p></div></section>
+    <section class="insight-section"><h3>盲区与切入口</h3><div class="rich-text"><p>它主要覆盖英文 GitHub 开发者和许可证文本本身；法律可执行性依赖司法辖区、举证和具体行为，且“无黑名单、无注册表”使合规状态难以判断；缺少落地工具，例如如何检测、通知、取证和撤回；</p><p>没有面向设计师、摄影师、作者、小团队等非技术创作者的入口；许可证增殖会让企业法务更保守；社区对 v1.0 的命名和 v1.1 的妥协已有明显分歧，issue 标题可见。</p><p>机会在于把复杂文本转成小白可用的生成器、许可证兼容性与风险解释、采用监控、到期/撤回提醒，以及面向垂直人群的 opt-out 套件。不要做法律意见、训练数据取证、执法或诉讼。</p></div></section>
+    <section class="insight-section"><h3>单人可行性</h3><div class="rich-text"><p>可行，但只能做轻工具。</p><p>每周 1~3 小时、预算极低时，最小切入是一个纯静态英文站加表单生成器：用户选择“仓库/博客/图片/数据集”，输出许可证模板与 MIT/Apache/CC 对比、README badge、robots.txt 爬虫清单、HTML meta、TDM 保留声明片段和 10 项检查清单；</p><p>用 GitHub Pages 或 Cloudflare Pages 托管，再提供一个 GitHub Action 一键提交 PR。3 个周末可上线 MVP，靠 SEO 和 GitHub 搜索流量获取用户。</p><p>不可行的是许可证法律审查、训练数据取证、执法/诉讼、企业合规 SaaS，这些需要律师、数据和持续维护，超出单人时间。变现可先做免费工具加邮件列表，再卖 9~19 美元的模板/清单或接赞助，但必须明确“非法律意见、不保证效力”。</p></div></section>
+  </div>
+</article>
+
+<article class="article-card insight-card">
   <p class="meta">2026-W51 · <span class="badge">继续观察</span></p>
   
   <section class="insight-callout">
